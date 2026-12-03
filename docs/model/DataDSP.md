@@ -23,6 +23,8 @@ Download the [DataDSP CSV template](https://github.com/mc2-center/data-models/ra
 
 {{ read_csv('sharingPlans/exampleColumn.csv', keep_default_na=False) }}
 
+See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
+
 
 ## Full Field Reference
 

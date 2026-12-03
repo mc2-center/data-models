@@ -24,6 +24,8 @@ Download the [DatasetView CSV template](https://github.com/mc2-center/data-model
 
 {{ read_csv('dataset/exampleColumn.csv', keep_default_na=False) }}
 
+See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
+
 
 ## Full Field Reference
 

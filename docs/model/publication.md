@@ -3,7 +3,7 @@ A **Publication** entry documents key information about scientific articles, res
 
 ## Why You Should Contribute Publication Entries
 
-A publication entry links a paper to its grants, datasets, and tools. Researchers can then move from a paper to the data and tools behind it. Funders can see the papers that each grant produced.
+A publication entry links a paper to its grants and datasets. Tool entries link back to the paper. Researchers can then move from a paper to the data and tools behind it. Funders can see the papers that each grant produced.
 
 
 ### Who Should Be Contributing Publication Entries?

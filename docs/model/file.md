@@ -27,6 +27,8 @@ Download the [FileView CSV template](https://github.com/mc2-center/data-models/r
 
 {{ read_csv('file/exampleColumn.csv', keep_default_na=False) }}
 
+See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
+
 
 ## Full Field Reference
 
