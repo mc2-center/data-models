@@ -15,10 +15,6 @@ Contributing Visium RNA Level 4 entries ensures that downstream spatial analysis
 
 ## Download Template
 
-You can download the [VisiumRNALevel4 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/VisiumRNALevel4.csv) to streamline data entry.
+<!-- template-link -->
 
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('visiumRNALevel4/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

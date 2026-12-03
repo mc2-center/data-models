@@ -18,11 +18,7 @@ Contributing Imaging Level 2 entries ensures that the technical structure of eac
 
 ## Download Template
 
-You can download the [ImagingLevel2 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel2.csv) to streamline data entry.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('imagingLevel2/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

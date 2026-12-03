@@ -18,11 +18,7 @@ Contributing imaging entries ensures that the raw scan images underlying a GeoMx
 
 ## Download Template
 
-You can download the [NanoStringGeoMxDSPImaging CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxDSPImaging.csv) to streamline data entry.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('geomxImaging/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

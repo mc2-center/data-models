@@ -1,20 +1,29 @@
-Attribute,Example
-File Description,"""CSV file containing gene expression data for breast cancer"""
-File Design,"""Gene expression values derived from RNA sequencing of tumor and normal tissue samples, processed using STAR aligner and featureCounts. Samples collected from 100 patients at diagnosis."""
-File Url,[https://www.example.com/files/breast_cancer_expression_data.csv](https://www.example.com/files/breast_cancer_expression_data.csv)
-File Assay,RNA Sequencing
-File Level,"Level 3"
-File Species,Human
-File Tumor Type,Breast Carcinoma
-File Tissue,Breast
-File View,List View
-FileView_id,"""SynapseID_123456"""
-File Longitudinal Group,"Patient Cohort A - Baseline"
-File Longitudinal Event Type,"Baseline"
-File Longitudinal Sequence Identifier,10-9876543210-12
-File Longitudinal Time Elapsed Unit,Seconds
-File Longitudinal Sequential Time Elapsed,"""9900s"""
-File Longitudinal Total Time Elapsed,"""990000s"""
-File Format,CSV
-File Alias,"""SynapseID_123456"""
-File Anatomic Site,"Brain stem, Cervix uteri"
+"Attribute","Example"
+"FileView_id","syn23456789"
+"Biospecimen Key","LUNG-B001"
+"Study Key","STUDY_CA202177_01"
+"DatasetView Key","GSE56789"
+"Filename","lung_carcinoma_counts.csv"
+"File Alias","syn23456789"
+"File Description","CSV file with gene expression counts for 200 lung carcinoma samples."
+"File Design","One row for each gene and one column for each sample."
+"File Batch Identifier","BATCH_01"
+"File Level","Level 3"
+"Assay","RNA Sequencing"
+"Species","Human"
+"Tissue","Lung"
+"Tumor Type","Lung Carcinoma"
+"File Url","https://www.example.com/files/lung_carcinoma_counts.csv"
+"File Format","CSV"
+"File Assay Category","RNA Sequencing"
+"File Data Use Codes","DUO:0000042"
+"File Longitudinal Group","Lung carcinoma cohort A"
+"File Longitudinal Event Type","Baseline"
+"File Longitudinal Sequence Identifier","1"
+"File Longitudinal Time Elapsed Unit","Days"
+"File Longitudinal Total Time Elapsed","0"
+"File Data Category","Transcriptome Profiling"
+"File Data Checksum Type","md5sum"
+"File Data Checksum Value","6c4f316a2c94aa86ef13bb1cfc36b595"
+"File Data Compression Status","Uncompressed"
+"File Data Size","5242880"

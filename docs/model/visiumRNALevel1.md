@@ -15,10 +15,6 @@ Contributing Visium RNA Level 1 entries ensures that raw spatial sequencing read
 
 ## Download Template
 
-You can download the [VisiumRNALevel1 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/VisiumRNALevel1.csv) to streamline data entry.
+<!-- template-link -->
 
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('visiumRNALevel1/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

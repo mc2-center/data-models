@@ -5,7 +5,7 @@ The attributes in this model describe key metadata about each file, including it
 
 ## Why You Should Contribute File Entries
 
-Contributing file entries ensures that critical data files are accessible, organized, and easily retrievable. By documenting your files with key metadata, you enhance their usability in research workflows and support data sharing and collaboration. Accurate and detailed file entries also help prevent data loss, streamline future analyses, and facilitate compliance with research data management policies.
+A file entry describes one file, with its format, assay, species, and parent dataset. Researchers use these fields to find a file and to know how to open it. The entry also links the file to its dataset and study. This link lets teams trace each file to its source.
 
 
 ### Who Should Be Contributing File Entries?
@@ -19,34 +19,15 @@ Contributing file entries ensures that critical data files are accessible, organ
 
 ## Download Template
 
-Use the [file entry template](https://github.com/mc2-center/data-models/raw/main/templates/FileView.csv) to streamline your data entry process. The template contains pre-defined required fields.
+<!-- template-link -->
 
 
 ## Example Data Entry
 
-The table below includes sample values to demonstrate proper attribute usage.
+
+{{ read_csv('file/exampleColumn.csv', keep_default_na=False) }}
+
+See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
 
 
-### Example Data Entry (Biology-Focused)
-
-| **Attribute** | **Example Value** |
-|---|---|
-| File Description | CSV file containing gene expression data for breast cancer samples |
-| File Design | CSV (Comma-separated values) |
-| File Url | [https://www.example.com/files/breast_cancer_expression_data.csv](https://www.example.com/files/breast_cancer_expression_data.csv) |
-| Assay | RNA Sequencing |
-| File Level | Level 3: Processed summary data, like gene expression counts or coverage statistics (e.g., CSV files) |
-| Species | Human |
-| Tumor Type | Breast Carcinoma |
-| Tissue | Breast |
-| File View | List View |
-| FileView_id | FileView_789012 |
-| File Format | CSV |
-| File Alias | Breast_Cancer_Gene_Expression.csv |
-
-
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('file/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

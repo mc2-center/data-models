@@ -1,18 +1,18 @@
-Attribute,Example
-Publication Doi,10.1016/j.cell.2016.02.013
-Publication Journal,"The New England Journal of Medicine"
-Pubmed Id,26571401
-Pubmed Url,https://www.ncbi.nlm.nih.gov/pubmed/12345678
-Publication Title,"The New York Times"
-Publication Year,2018
-Publication Keywords,"Cancer Pathways, Inflammation, Tumor Microenvironment"
-Publication Authors,"Dr. Sarah Johnson, Dr. Michael Lee, Prof. Amanda Carter"
-Publication Abstract,Nan
-Publication Assay,In Vivo Bioluminescence
-Publication Tumor Type,Acute Lymphoblastic Leukemia
-Publication Tissue,Brain
-Publication Accessibility,Open Access
-Publication View,Online
-Publication Grant Number,CA202123
-Publication Dataset Alias,"GSE45678"
-PublicationView_id,PublicationView_45678
+"Attribute","Example"
+"PublicationView_id","12345678"
+"Study Key","STUDY_CA202177_01"
+"GrantView Key","CA202177"
+"Publication Doi","https://doi.org/10.5555/example.lung.2021"
+"Publication Journal","Journal of Example Oncology"
+"Pubmed Id","12345678"
+"Pubmed Url","https://www.ncbi.nlm.nih.gov/pubmed/12345678"
+"Publication Title","Gene Expression Profiles of Lung Carcinoma Samples"
+"Publication Year","2021"
+"Publication Keywords","lung carcinoma, RNA sequencing, gene expression"
+"Publication Authors","Jane Doe, Richard Roe"
+"Publication Abstract","This study compares gene expression in tumor and adjacent normal lung tissue from 200 samples."
+"Assay","RNA Sequencing"
+"Tumor Type","Lung Carcinoma"
+"Tissue","Lung"
+"Publication Accessibility","Open Access"
+"Publication Dataset Alias","GSE56789"

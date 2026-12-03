@@ -3,10 +3,10 @@ A **Tool** entry documents software applications, utilities, or platforms design
 
 ## Why You Should Contribute Tool Entries
 
-Contributing tool entries supports collaboration, reproducibility, and innovation by helping researchers and teams discover and use essential software for data analysis, visualization, and processing. Accurate documentation ensures tools are accessible and impactful across projects.
+A tool entry records the operation, input data, output data, and version of a software tool. Researchers use these fields to find a tool that works with their data. The entry also links the tool to its publication and grant. This link shows people how to cite the tool.
 
 
-#### Who Should Be Contributing Tool Entries?
+### Who Should Be Contributing Tool Entries?
 
 1. **Developers** – Share tools to boost adoption and integration.
 2. **Researchers** – Document tools for replicability and collaboration.
@@ -17,33 +17,12 @@ Contributing tool entries supports collaboration, reproducibility, and innovatio
 
 ## Download Template
 
-You can download the [ToolView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ToolView.csv) to streamline data entry.
+<!-- template-link -->
 
 
 ## Example Data Entry
 
-The table below includes sample values to demonstrate proper attribute usage.
-
-| **Attribute** | **Example Value** |
-|---|---|
-| Tool Name | Adobe Photoshop |
-| Tool Description | "A photo editing tool with advanced image manipulation features, supporting multiple file formats and layers." |
-| Tool Release Date | January 5, 2022 |
-| Tool Entity Role | Developer, Maintainer |
-| Tool Entity Type | Organization |
-| Tool Input Data | DNA Sequence |
-| Tool Output Data | Gene ID (NCBI): NM_001282392.1 |
-| GrantView Key | CA209975 |
-| Tool Documentation Url | https://docs.example.com/tool-guide.html |
-| Tool Operating System | Windows, MacOS |
-| Tool Version | 3.2.1 |
-| Tool View | Detail View |
-| PublicationView Key | 26760201 |
-| License | Apache-2.0 |
+{{ read_csv('tool/exampleColumn.csv', keep_default_na=False) }}
 
 
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('tool/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

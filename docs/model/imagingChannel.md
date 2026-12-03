@@ -18,11 +18,7 @@ Contributing Imaging Channel entries ensures that the antibodies, probes, and de
 
 ## Download Template
 
-You can download the [ImagingChannel CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingChannel.csv) to streamline data entry.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('imagingChannel/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

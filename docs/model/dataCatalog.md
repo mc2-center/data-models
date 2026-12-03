@@ -12,8 +12,7 @@ The Cancer Complexity Knowledge Portal (CCKP)'s knowledge-graph pipeline reads t
 
 Whoever manages the corresponding Synapse Dataset entity — typically the same Principal Investigators, Data Managers, and Research Staff who host or index the dataset's files on Synapse. Keeping these annotations current on the Dataset entity (rather than in a separate submission) ensures the CCKP knowledge graph reflects accurate licensing, access, and provenance information for the dataset.
 
-## Full Field Reference
+See [Data Use Codes (DUO)](duo.md) for the codes in the `dataCatalogDataUseModifiers` field.
 
-Below is the full field reference table with attributes and their descriptions.
 
-{{ read_csv('dataCatalog/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

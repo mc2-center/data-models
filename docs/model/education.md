@@ -5,7 +5,7 @@ This model defines attributes to describe each resource, including its title, to
 
 ## Why You Should Contribute Educational Resource Entries
 
-Contributing educational resource entries helps expand access to valuable learning materials and supports knowledge sharing across the research and educational community. By documenting your resources thoroughly, you increase their discoverability, usability, and impact. Well-structured educational entries also provide opportunities for collaboration, curriculum development, and outreach, ensuring your work benefits a broader audience.
+An educational resource entry records the topic, format, audience, and educational level of a learning material. Teachers and learners use these fields to find material that fits their needs. The entry also links the material to related grants, datasets, and tools.
 
 
 ### Who Should Be Contributing Educational Resource Entries?
@@ -19,34 +19,12 @@ Contributing educational resource entries helps expand access to valuable learni
 
 ## Download Template
 
-Use the [educational resource template](https://github.com/mc2-center/data-models/raw/main/templates/EducationalResource.csv) to streamline your data entry process. The template contains pre-defined required fields.
+<!-- template-link -->
 
 
 ## Example Data Entry
 
-The table below includes sample values to demonstrate proper attribute usage.
-
-| **Attribute** | **Example Value** |
-|---|---|
-| Educational Resource | Online Tutoring Platform |
-| Resource Title | Introduction to Biology |
-| Resource Link | [https://www.example.com/resource_page.html](https://www.example.com/resource_page.html) |
-| Resource Topic | Metabolism |
-| Resource Activity Type | Simulation |
-| Resource Primary Format | Video |
-| Resource Intended Use | Curriculum/Instruction |
-| Resource Primary Audience | Teacher |
-| Resource Educational Level | High School |
-| Resource Description | This comprehensive e-book offers insights into the world of Biology |
-| Resource Origin Institution | Smithsonian Institution |
-| Resource Language | en |
-| Resource Contributors | John Smith, Jane Doe, XYZ Corporation |
-| GrantView Key | CA217655 |
-| EducationalResource_id | ER_4567 |
+{{ read_csv('education/exampleColumn.csv', keep_default_na=False) }}
 
 
-## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
-
-{{ read_csv('education/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->
