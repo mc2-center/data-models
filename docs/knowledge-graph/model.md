@@ -47,7 +47,7 @@ One function mints every instance IRI. Every script that points at an existing r
 
 A row with a real Synapse id gets the Synapse IRI for that id. governanceDUO and sagebrain-model use the same base. The graphs therefore join with no translation. A row with no Synapse id gets a placeholder IRI that this pipeline owns.
 
-Dataset and Grant use a declared identifier slot (`datasetId`, `grantId`). The other three classes use a fallback field for each class. If that field is empty, the pipeline makes a synthetic id. The synthetic id is a hash of the fallback fields that have values:
+Dataset and Grant use a declared identifier slot (`datasetId`, `grantId`). The other three classes use one or two fallback fields for each class. If these fields are empty, the pipeline makes a synthetic id. It hashes the fields in the "Last resort, hashed" column:
 
 | Class | Falls back to | Last resort, hashed |
 |---|---|---|

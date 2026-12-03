@@ -4,9 +4,9 @@ This page describes how the model and live Synapse data become a validated merge
 
 ## The stage pipeline
 
-![Six build steps in a row: 2 Extract, 3 Harmonize, 4 Build triples, 5 Validate, Optional link, merge and check, and Publish.](../assets/knowledge-graph/kg-build-pipeline.png)
+![Six build steps in a row: 2 Extract, 3 Harmonize, 4 Build triples, 5 Validate, Link, merge and check, and Publish.](../assets/knowledge-graph/kg-build-pipeline.png)
 
-The Stage numbers are the numbers in the kg-pipeline README. Steps with no number in the README are "Optional".
+The Stage numbers are the numbers in the kg-pipeline README. The README gives no number to the optional stages or to the merge. You must run the merge before you publish.
 
 | Stage | Make target | Script | Input | Output |
 |---|---|---|---|---|
@@ -15,11 +15,11 @@ The Stage numbers are the numbers in the kg-pipeline README. Steps with no numbe
 | 2 | `make extract` | `scripts/extract_cckp_tables.py` | Synapse: 5 CCKP View tables | `data/raw/*.csv`, `data_sources.yaml` |
 | 3 | `make harmonize` | `scripts/harmonize.py` | `data/raw/*.csv`, CVs from this repo | `data/harmonized/*_harmonized.csv`, `mappings/sssom/*.sssom.tsv` |
 | 4 | `make triples` | `scripts/build_triples.py` | Harmonized CSVs, schema TTLs | `data/rdf/{Class}.ttl`, merged into `cckp_kg.ttl` |
-| 5 | `make validate` | `scripts/validate_graph.py` | `data/harmonized/unmapped_terms.csv`, `data/rdf/cckp_kg.ttl` | Pass or fail result (see Validation below) |
+| 5 | `make validate` | `scripts/validate_graph.py` | `data/harmonized/unmapped_terms.csv`, `data/rdf/*.ttl` | Pass or fail result (see Validation below) |
 | Optional | `make triples-datacatalog` | `scripts/build_datacatalog_triples.py` | Native Synapse Dataset annotations | `data/rdf/DataCatalog.ttl` |
 | Optional | `make link-scdm` | `scripts/link_scdm.py` | Reviewed crosswalk rows | `data/rdf/scdm_links.ttl` |
 | Optional | `make link-ontology-crosswalk` | `scripts/link_ontology_crosswalk.py` | Reviewed ontology-crosswalk rows | `data/rdf/ontology_crosswalk_links.ttl` |
-| Optional | `make full-kg` | `scripts/merge_ttl.py` | All of the above | `data/rdf/cckp_kg_full.ttl` |
+| Merge | `make full-kg` | `scripts/merge_ttl.py` | All of the above | `data/rdf/cckp_kg_full.ttl` |
 | 6 | `make manifest` | `scripts/build_manifest.py` | The merged graph, git metadata | `data/rdf/manifest.ttl` |
 
 `make full-kg` rebuilds every input into a separate output file. It does not change `cckp_kg.ttl` in place. See "Consuming the graph" in the kg-pipeline README.
