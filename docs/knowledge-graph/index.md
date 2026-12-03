@@ -45,7 +45,9 @@ The graph has four layers:
 
 A separate, private assay-metadata layer covers file-level facts. Details are in Model and identifiers and Build and validation.
 
-## 4. Last verified build (2026-09-29)
+## 4. Last verified build
+
+The last verified build ran on 2026-09-29.
 
 | | |
 |---|---|

@@ -44,14 +44,7 @@ The command `make suggest-mappings` turns unresolved values into a worklist for 
 
 The commands `make crosswalk-ontology` and `make crosswalk-scdm` propose a second kind of crosswalk. These crosswalks map the CVs of this pipeline to the ontologies that sagebrain-model and SCDM use for the same concepts. The kg-pipeline README has details.
 
-| Crosswalk | Target |
-|---|---|
-| `consortium_to_scdm_program.tsv` | `sagecdm:Program` |
-| Ontology crosswalks (MONDO and UBERON) | `link_ontology_crosswalk.py` |
-| `institution_to_scdm_organization.tsv` | `sagecdm:Organization` |
-| `investigatorRef`/`contributorRef` Person stubs | `sagecdm:Person` |
-
-The [Overview](index.md#4-last-verified-build-2026-09-29) status table gives the review gate and the status of each crosswalk.
+The [Overview status table](index.md#4-last-verified-build) gives the review gate and the status of each crosswalk.
 
 Each gated crosswalk has a `reviewed` column. The default is false. Only a row with `reviewed=true` becomes an edge. The gate survives regeneration of the crosswalk.
 

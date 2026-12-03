@@ -1,6 +1,6 @@
 # Federation and sagebrain-model
 
-kg-pipeline links to two sibling repositories for two different reasons. [Build and validation](build.md) describes how the SCDM and ontology-crosswalk layers are built. The [Overview](index.md#4-last-verified-build-2026-09-29) status table gives the review gate and status of each link.
+kg-pipeline links to two sibling repositories for two different reasons. [Build and validation](build.md) describes how the SCDM and ontology-crosswalk layers are built. The [Overview](index.md#4-last-verified-build) status table gives the review gate and status of each link.
 
 | Partner | Kind | What kg-pipeline links to it |
 |---|---|---|
