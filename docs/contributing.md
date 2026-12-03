@@ -68,6 +68,14 @@ The Data Models Explorer uses [MkDocs], [mkdocs-table-reader-plugin], and the
     Create a Markdown file in `docs`, then add the page to the list in
     `nav.yml`.
 
+- **To use the placeholders on a model page:**
+
+    Pages in `docs/model` use two placeholders. Write `<!-- template-link -->`
+    to add the sentence that links to the CSV template of the model. Write
+    `<!-- full-reference -->` to add the "Full Field Reference" heading and
+    table. The build finds the model from the file name of the page. The
+    build fails if the template file is not in `templates`.
+
 - **To test your changes:**
 
     Build a local docs site that will auto-reload with any changes:

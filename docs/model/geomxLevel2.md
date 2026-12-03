@@ -18,9 +18,7 @@ Contributing Level 2 entries ensures that the read-processing and alignment step
 
 ## Download Template
 
-Download the [NanoStringGeoMxDSPLevel2 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxDSPLevel2.csv) to enter your data.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-{{ read_csv('geomxLevel2/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

@@ -18,9 +18,7 @@ Contributing auxiliary file entries ensures that the configuration and worksheet
 
 ## Download Template
 
-Download the [NanoStringGeoMxAuxiliaryFiles CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxAuxiliaryFiles.csv) to enter your data.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-{{ read_csv('geomxAux/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

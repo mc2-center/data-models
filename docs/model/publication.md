@@ -17,7 +17,7 @@ A publication entry links a paper to its grants and datasets. Tool entries link 
 
 ## Download Template
 
-Download the [PublicationView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/PublicationView.csv) to enter your data.
+<!-- template-link -->
 
 
 ## Example Data Entry
@@ -25,6 +25,4 @@ Download the [PublicationView CSV template](https://github.com/mc2-center/data-m
 {{ read_csv('publication/exampleColumn.csv', keep_default_na=False) }}
 
 
-## Full Field Reference
-
-{{ read_csv('publication/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

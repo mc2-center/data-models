@@ -18,7 +18,7 @@ A dataset entry lists your data on the Cancer Complexity Knowledge Portal (CCKP)
 
 ## Download Template
 
-Download the [DatasetView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/DatasetView.csv) to enter your data.
+<!-- template-link -->
 
 ## Example Data Entry
 
@@ -27,6 +27,4 @@ Download the [DatasetView CSV template](https://github.com/mc2-center/data-model
 See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
 
 
-## Full Field Reference
-
-{{ read_csv('dataset/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

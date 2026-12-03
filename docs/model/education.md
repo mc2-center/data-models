@@ -19,7 +19,7 @@ An educational resource entry records the topic, format, audience, and education
 
 ## Download Template
 
-Download the [EducationalResource CSV template](https://github.com/mc2-center/data-models/raw/main/templates/EducationalResource.csv) to enter your data.
+<!-- template-link -->
 
 
 ## Example Data Entry
@@ -27,6 +27,4 @@ Download the [EducationalResource CSV template](https://github.com/mc2-center/da
 {{ read_csv('education/exampleColumn.csv', keep_default_na=False) }}
 
 
-## Full Field Reference
-
-{{ read_csv('education/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

@@ -16,7 +16,7 @@ A DataDSP entry states what data you plan to share, in which format, and when yo
 
 ## Download Template
 
-Download the [DataDSP CSV template](https://github.com/mc2-center/data-models/raw/main/templates/DataDSP.csv) to enter your data.
+<!-- template-link -->
 
 
 ## Example Data Entry
@@ -26,6 +26,4 @@ Download the [DataDSP CSV template](https://github.com/mc2-center/data-models/ra
 See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
 
 
-## Full Field Reference
-
-{{ read_csv('sharingPlans/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

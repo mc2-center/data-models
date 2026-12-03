@@ -15,8 +15,6 @@ Contributing Sequencing RNA Level 1 entries ensures that raw RNA sequencing outp
 
 ## Download Template
 
-Download the [SequencingRNALevel1 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/SequencingRNALevel1.csv) to enter your data.
+<!-- template-link -->
 
-## Full Field Reference
-
-{{ read_csv('sequencingRNALevel1/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

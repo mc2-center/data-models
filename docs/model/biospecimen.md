@@ -18,9 +18,7 @@ Contributing biospecimen entries ensures that every downstream dataset (imaging,
 
 ## Download Template
 
-Download the [Biospecimen CSV template](https://github.com/mc2-center/data-models/raw/main/templates/Biospecimen.csv) to enter your data.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-{{ read_csv('biospecimen/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

@@ -16,34 +16,14 @@ All five are string-list attributes. You can enter more than one value. Most val
 
 ## DUOPlus terms: Sage Bionetworks extensions to DUO
 
-DUO does not have terms for a few governance concepts this model needs to track (deidentification method, data tier, license, etc.), so Sage Bionetworks defined seven extension terms, `DUOPlus1` through `DUOPlus7`, that this model uses alongside the real DUO terms:
-
-| DUOPlus Term | Governance Concept | Companion Field |
-|---|---|---|
-| DUOPlus1 | Source geography | `sourceGeography` |
-| DUOPlus2 | Study population | `populationType` |
-| DUOPlus3 | Data deidentification | `deidentificationType` |
-| DUOPlus4 | Data permission | `dataPermission` |
-| DUOPlus5 | Data tier | `dataTier` |
-| DUOPlus6 | License | `License` |
-| DUOPlus7 | Attribution | `attribution` |
+DUO does not have terms for a few governance concepts this model needs to track (deidentification method, data tier, license, etc.), so Sage Bionetworks defined seven extension terms, `DUOPlus1` through `DUOPlus7`, that this model uses alongside the real DUO terms. The table in the next section lists them with the DUO terms that need a companion field.
 
 ## How conditionally required fields are surfaced
 
-Most DUO terms (e.g. `DUO:0000042`/General Research Use, `DUO:0000006`/Health or Medical or Biomedical Research) are self-contained labels — selecting one doesn't require anything else. A subset of terms, however, indicate that additional detail must be provided alongside the code. For these terms, the model links the code to a **companion field**: a separate attribute where the contributor records that detail. In the templates whose DUO attribute uses the controlled list (see the table above), selecting the code makes its companion field conditionally required; all other companion fields remain optional.
+Most DUO terms (e.g. `DUO:0000042`/General Research Use, `DUO:0000006`/Health or Medical or Biomedical Research) are self-contained labels — selecting one doesn't require anything else. A subset of terms, however, indicate that additional detail must be provided alongside the code. For these terms, the model links the code to a **companion field**: a separate attribute where the contributor records that detail. In the templates whose DUO attribute uses the controlled list, selecting the code makes its companion field conditionally required; all other companion fields remain optional.
 
-This conditional relationship is declared directly in `modules/shared/annotationProperty.csv`: each of these DUO/DUOPlus terms also appears there as its own `Attribute` row, and that row's `DependsOn` column names the companion field it requires. When the model is compiled to JSON Schema, each of these rows becomes an `if`/`then` rule on the DUO attribute — e.g. `DataUseCodes` containing `DUO:0000026` requires `UserSpecificRestriction` to be filled in. `json_schemas/Study.json` has 14 such rules, one for each term below except `DUOPlus6`: Study always includes `License`, so it needs no rule.
+This conditional relationship is declared directly in `modules/shared/annotationProperty.csv`: each of these DUO/DUOPlus terms also appears there as its own `Attribute` row, and that row's `DependsOn` column names the companion field it requires. When the model is compiled to JSON Schema, each of these rows becomes an `if`/`then` rule on the DUO attribute — e.g. `DataUseCodes` containing `DUO:0000026` requires `UserSpecificRestriction` to be filled in. The Study JSON Schema has a rule for each term in the table below, except `DUOPlus6`. Study always includes `License`, so `DUOPlus6` needs no rule there. The DataDSP JSON Schema has a rule for every term in the table.
 
-| DUO Term | Meaning | Companion Field (conditionally required) |
-|---|---|---|
-| DUO:0000007 | Disease-specific research | `diseaseSpecificResearch` (MONDO ID) |
-| DUO:0000012 | Research-specific restrictions | `researchSpecificRestrictions` |
-| DUO:0000020 | Collaboration required | `collaborationRequired` (PI contact email) |
-| DUO:0000022 | Geographical restriction | `geographicalRestriction` (country code) |
-| DUO:0000024 | Publication moratorium | `publicationMoratorium` (end date) |
-| DUO:0000025 | Time limit on use | `timeLimitOnUse` (number of months) |
-| DUO:0000026 | User-specific restriction | `userSpecificRestriction` |
-| DUO:0000028 | Institution-specific restriction | `institutionSpecificRestriction` (ROR ID) |
-| DUOPlus1–DUOPlus7 | Sage Bionetworks DUOPlus governance extensions (see table above) | `sourceGeography`, `populationType`, `deidentificationType`, `dataPermission`, `dataTier`, `License`, `attribution` |
+{{ read_csv('.valid_values_cache/duo_companions.csv', keep_default_na=False) }}
 
 For example, a Study entry with `Data Use Codes` set to `DUO:0000024, DUO:0000022` must also provide values for `publicationMoratorium` (the moratorium end date) and `geographicalRestriction` (the applicable country code(s)) — but can leave every other companion field blank, since none of the other DUO/DUOPlus terms were selected.

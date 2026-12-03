@@ -15,8 +15,6 @@ Contributing Visium RNA Level 2 entries ensures that the alignment and barcode-t
 
 ## Download Template
 
-Download the [VisiumRNALevel2 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/VisiumRNALevel2.csv) to enter your data.
+<!-- template-link -->
 
-## Full Field Reference
-
-{{ read_csv('visiumRNALevel2/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

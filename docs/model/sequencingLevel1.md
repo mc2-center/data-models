@@ -15,8 +15,6 @@ Contributing Sequencing Level 1 entries ensures that raw sequencing outputs are 
 
 ## Download Template
 
-Download the [SequencingLevel1 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/SequencingLevel1.csv) to enter your data.
+<!-- template-link -->
 
-## Full Field Reference
-
-{{ read_csv('sequencingLevel1/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

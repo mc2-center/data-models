@@ -18,9 +18,7 @@ Contributing Imaging Level 1 entries ensures that raw imaging outputs are proper
 
 ## Download Template
 
-Download the [ImagingLevel1 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel1.csv) to enter your data.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-{{ read_csv('imagingLevel1/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

@@ -23,7 +23,7 @@ Other entries, such as datasets and files, point to a study entry through the St
 
 ## Download Template
 
-Download the [Study CSV template](https://github.com/mc2-center/data-models/raw/main/templates/Study.csv) to enter your data.
+<!-- template-link -->
 
 
 ## Example Data Entry
@@ -33,6 +33,4 @@ Download the [Study CSV template](https://github.com/mc2-center/data-models/raw/
 See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
 
 
-## Full Field Reference
-
-{{ read_csv('study/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

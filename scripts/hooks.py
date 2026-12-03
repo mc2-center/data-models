@@ -6,6 +6,7 @@ from os.path import getsize, isfile, join
 
 import pandas as pd
 import yaml
+from mkdocs.plugins import event_priority
 
 # --- Configuration ---
 
@@ -97,6 +98,21 @@ NO_ONTOLOGY_PLACEHOLDER = "Not available"
 # one CV file (e.g. shared/tumorType.csv) commonly backs several models'
 # valid-values pages and shouldn't be rewritten once per model.
 VALID_VALUES_CACHE_DIR = join("modules", ".valid_values_cache")
+
+# DUO terms (duo.csv) that need a companion field, merged into one table for
+# docs/model/duo.md. Written to the cache dir above.
+SHARED_MODULE = "shared"
+DUO_FILENAME = "duo.csv"
+DUO_COMPANIONS_FILENAME = "duo_companions.csv"
+DUO_TERM_RE = re.compile(r"^(DUO:|DUOPlus)(\d+)$")
+
+# Placeholders for docs/model/<page>.md, expanded by on_page_markdown().
+TEMPLATE_LINK_PLACEHOLDER = "<!-- template-link -->"
+FULL_REFERENCE_PLACEHOLDER = "<!-- full-reference -->"
+TEMPLATES_DIR = "templates"
+TEMPLATE_URL = "https://github.com/mc2-center/data-models/raw/main/templates"
+# Model pages whose file name differs from their DATA_MODELS key.
+PAGE_TO_MODEL = {"DataDSP": "sharingPlans"}
 
 
 # --- Helper Functions ---
@@ -384,6 +400,54 @@ def generate_valid_values_markdown(model: str):
             )
 
 
+def _duo_sort_key(term: str) -> tuple:
+    """Sort DUO terms by number first, then DUOPlus terms by number."""
+    prefix, number = DUO_TERM_RE.match(term).groups()
+    return (prefix != "DUO:", int(number))
+
+
+def generate_duo_companions_table():
+    """Write one CSV of every DUO/DUOPlus term that needs a companion field.
+
+    A term needs a companion field when its own row in the shared
+    annotationProperty.csv has a DependsOn value. Meaning comes from duo.csv
+    (without its "If providing this term..." sentence, which the "What to
+    enter" column replaces); What to enter is the companion attribute's
+    Description in mc2.model.csv.
+    """
+    shared = join("modules", SHARED_MODULE)
+    terms = pd.read_csv(
+        join(shared, ANNOTATIONS_FILENAME), quoting=1, dtype=str, keep_default_na=False
+    )
+    terms = terms[terms["Attribute"].str.match(DUO_TERM_RE) & (terms["DependsOn"] != "")]
+    meanings = pd.read_csv(
+        join(shared, DUO_FILENAME), quoting=1, dtype=str, keep_default_na=False
+    ).set_index("Attribute")["Description"]
+    descriptions = (
+        pd.read_csv(MODEL_CSV_FILENAME, quoting=1, dtype=str, keep_default_na=False)
+        .drop_duplicates(subset="Attribute", keep="first")
+        .set_index("Attribute")["Description"]
+    )
+
+    rows = []
+    for term in sorted(terms["Attribute"], key=_duo_sort_key):
+        companion = terms.loc[terms["Attribute"] == term, "DependsOn"].iloc[0].strip()
+        rows.append({
+            "Term": term,
+            "Meaning": meanings[term].split(" If providing")[0].strip(),
+            "Companion field": f"`{companion}`",
+            "What to enter": descriptions[companion].strip(),
+        })
+
+    os.makedirs(VALID_VALUES_CACHE_DIR, exist_ok=True)
+    pd.DataFrame(rows).to_csv(join(VALID_VALUES_CACHE_DIR, DUO_COMPANIONS_FILENAME), index=False)
+
+
+def _template_stem(model: str) -> str:
+    """The file name (without .csv) of a model's template in templates/."""
+    return SCHEMA_COMPONENT.get(model, model[0].upper() + model[1:])
+
+
 # --- MkDocs event hooks ---
 def on_pre_build(config):
     """Pre-process docs setup for the data models of interest.
@@ -402,6 +466,47 @@ def on_pre_build(config):
     # pages link "View" for these attributes to it (see _extra_vocab_owners).
     for key in _extra_vocab_owners():
         generate_valid_values_markdown(key)
+
+    generate_duo_companions_table()
+
+
+@event_priority(100)  # run before table-reader, which expands read_csv
+def on_page_markdown(markdown, page, config, files):
+    """Expand the template-link and full-reference placeholders on model pages.
+
+    The model comes from the page's file name (docs/model/<model>.md, see
+    PAGE_TO_MODEL). The priority above makes this hook run before the
+    table-reader plugin, so that plugin also expands the read_csv macro that
+    this hook adds.
+    """
+    if TEMPLATE_LINK_PLACEHOLDER not in markdown and FULL_REFERENCE_PLACEHOLDER not in markdown:
+        return markdown
+
+    # Other pages (e.g. contributing.md) can mention the placeholders as text.
+    if os.path.dirname(page.file.src_path) != "model":
+        return markdown
+
+    page_name = os.path.splitext(os.path.basename(page.file.src_path))[0]
+    model = PAGE_TO_MODEL.get(page_name, page_name)
+    if model not in DATA_MODELS:
+        raise ValueError(f"{page.file.src_path}: placeholders are only valid on data model pages")
+
+    if TEMPLATE_LINK_PLACEHOLDER in markdown:
+        stem = _template_stem(model)
+        if not isfile(join(TEMPLATES_DIR, f"{stem}.csv")):
+            raise FileNotFoundError(
+                f"{page.file.src_path}: template file {TEMPLATES_DIR}/{stem}.csv does not exist"
+            )
+        link = (
+            f"Download the [{stem} CSV template]({TEMPLATE_URL}/{stem}.csv) to enter your data."
+        )
+        markdown = markdown.replace(TEMPLATE_LINK_PLACEHOLDER, link)
+
+    reference = (
+        "## Full Field Reference\n\n"
+        "{{ read_csv('" + model + "/" + REFERENCE_FILENAME + "', keep_default_na=False) }}"
+    )
+    return markdown.replace(FULL_REFERENCE_PLACEHOLDER, reference)
 
 
 def on_files(_, config):

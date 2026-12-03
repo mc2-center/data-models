@@ -19,7 +19,7 @@ A file entry describes one file, with its format, assay, species, and parent dat
 
 ## Download Template
 
-Download the [FileView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/FileView.csv) to enter your data.
+<!-- template-link -->
 
 
 ## Example Data Entry
@@ -30,6 +30,4 @@ Download the [FileView CSV template](https://github.com/mc2-center/data-models/r
 See [Data Use Codes (DUO)](duo.md) for the codes that this template uses.
 
 
-## Full Field Reference
-
-{{ read_csv('file/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

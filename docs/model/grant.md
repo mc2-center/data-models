@@ -20,7 +20,7 @@ These roles use grant records:
 
 ## Download Template
 
-Download the [GrantView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/GrantView.csv) to enter your data.
+<!-- template-link -->
 
 
 ## Example Data Entry
@@ -30,6 +30,4 @@ It is important to note that where these examples can generally guide you on the
 {{ read_csv('grant/exampleColumn.csv', keep_default_na=False) }}
 
 
-## Full Field Reference
-
-{{ read_csv('grant/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

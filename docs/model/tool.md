@@ -17,7 +17,7 @@ A tool entry records the operation, input data, output data, and version of a so
 
 ## Download Template
 
-Download the [ToolView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ToolView.csv) to enter your data.
+<!-- template-link -->
 
 
 ## Example Data Entry
@@ -25,6 +25,4 @@ Download the [ToolView CSV template](https://github.com/mc2-center/data-models/r
 {{ read_csv('tool/exampleColumn.csv', keep_default_na=False) }}
 
 
-## Full Field Reference
-
-{{ read_csv('tool/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

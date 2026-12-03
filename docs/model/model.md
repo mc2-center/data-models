@@ -18,9 +18,7 @@ Contributing model entries ensures that experimental findings generated from mou
 
 ## Download Template
 
-Download the [Model CSV template](https://github.com/mc2-center/data-models/raw/main/templates/Model.csv) to enter your data.
+<!-- template-link -->
 
 
-## Full Field Reference
-
-{{ read_csv('model/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

@@ -15,8 +15,6 @@ Contributing Visium RNA Level 3 entries ensures that per-spot quality and summar
 
 ## Download Template
 
-Download the [VisiumRNALevel3 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/VisiumRNALevel3.csv) to enter your data.
+<!-- template-link -->
 
-## Full Field Reference
-
-{{ read_csv('visiumRNALevel3/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

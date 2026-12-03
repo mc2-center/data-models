@@ -15,6 +15,4 @@ Whoever manages the corresponding Synapse Dataset entity — typically the same 
 See [Data Use Codes (DUO)](duo.md) for the codes in the `dataCatalogDataUseModifiers` field.
 
 
-## Full Field Reference
-
-{{ read_csv('dataCatalog/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->

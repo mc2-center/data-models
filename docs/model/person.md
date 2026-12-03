@@ -25,6 +25,4 @@ To submit a Person entry, complete the [Person Entry Submission Form](https://do
 {{ read_csv('person/exampleColumn.csv', keep_default_na=False) }}
 
 
-## Full Field Reference
-
-{{ read_csv('person/reference.csv', keep_default_na=False) }}
+<!-- full-reference -->
