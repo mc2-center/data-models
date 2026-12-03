@@ -1,6 +1,4 @@
-Thank you for contributing to the MC2 Center data models project! This page
-will guide you through our development workflow, data model release process, 
-and how to update this docs site.
+Thank you for contributing to the MC2 Center data models project!
 
 ### Development process
 
@@ -16,19 +14,20 @@ Generally, you should:
 2. **Branch off `main` and develop your contribution(s)**. Ensure `main` is
    up-to-date in your local project before creating a new feature branch.
 
-3. **Push changes** to the feature branch.  For best practice:
+3. **Before you push model changes, run `make all`** in your local project.
+   This command updates `mc2.model.csv`, `mc2.model.jsonld`, the JSON
+   Schemas, and the CSV templates. Commit the files that it changes.
+
+4. **Push changes** to the feature branch.  For best practice:
       - commit related changes together
       - commit often
       - avoid committing half-done work
       - write git messages that are brief enough to read but detailed
         enough to understand
 
-4. **Open a PR to (upstream) `main` once ready.** Follow our PR template.
+5. **Open a PR to (upstream) `main` once ready.** Follow our PR template.
    Someone from the MC2 Center internal data team will then review, and either
-   approve + merge or ask for futher discussion.
-
-5. Once the changes are merged into `main`, a workflow will run to auto-generate
-   a new `mc2.model.csv` and `mc2.model.jsonld` directly into the main project.
+   approve + merge or ask for further discussion.
 
 ### Releasing a new version
 
@@ -43,6 +42,8 @@ release. Specifically:
 - any PR labeled with `major` will increment `x`
 - any PR labeled with `minor` will increment `y`
 - any PR labeled with `patch` will increment `z`
+
+Use the `non-release` label for a PR that is not about the data models.
 
 !!!note
     Only _one_ number will increment, where `x` will take precedence, followed
@@ -64,20 +65,15 @@ The Data Models Explorer uses [MkDocs], [mkdocs-table-reader-plugin], and the
 
 - **To add a new page:**
 
-    Create a Markdown file in `docs`, then add the page to the `nav`
-    setting in `mkdocs.yml`.
+    Create a Markdown file in `docs`, then add the page to the list in
+    `nav.yml`.
 
 - **To test your changes:**
 
     Build a local docs site that will auto-reload with any changes:
 
     ```console
-    $ mkdocs serve
-    INFO    -  Building documentation...
-    INFO    -  Cleaning site directory
-    INFO    -  Documentation built in 0.51 seconds
-    INFO    -  [10:20:58] Watching paths for changes: 'docs', 'mkdocs.yml'
-    INFO    -  [10:20:58] Serving on http://127.0.0.1:8000/
+    mkdocs serve
     ```
 
     This will serve the documentation on http://127.0.0.1:8000. Enter Ctrl + C
@@ -87,9 +83,9 @@ The Data Models Explorer uses [MkDocs], [mkdocs-table-reader-plugin], and the
     (ideally in a virtual environment), e.g.
 
     ```console
-    conda create -n mc2-data-docs python=3.12
-    conda activate mc2-data-docs
-    pip install mkdocs mkdocs-material mkdocs-table-reader-plugin pandas
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
     ```
 
 ### I want to contribute something else...

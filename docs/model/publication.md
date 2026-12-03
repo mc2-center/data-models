@@ -1,9 +1,9 @@
-A **Publication** entry documents key information about scientific articles, research studies, and related materials. Properly recording publications ensures that data is easily traceable, searchable, and meets compliance standards. This section explains how to create a valid publication entry using required fields, templates, and example data for guidance.
+A **Publication** entry documents key information about scientific articles, research studies, and related materials. Properly recording publications ensures that data is easily traceable, searchable, and meets compliance standards.
 
 
 ## Why You Should Contribute Publication Entries
 
-Contributing publication entries helps highlight research achievements, supports compliance with funding and reporting requirements, and ensures the discoverability of research outputs. Accurate publication records promote transparency, facilitate citation tracking, and showcase the impact of research to stakeholders. Including comprehensive details such as PubMed IDs, keywords, and grant numbers enables efficient data organization and cross-referencing within research ecosystems.
+A publication entry links a paper to its grants, datasets, and tools. Researchers can then move from a paper to the data and tools behind it. Funders can see the papers that each grant produced.
 
 
 ### Who Should Be Contributing Publication Entries?
@@ -17,35 +17,14 @@ Contributing publication entries helps highlight research achievements, supports
 
 ## Download Template
 
-Download the [publication entry template](https://github.com/mc2-center/data-models/raw/main/templates/PublicationView.csv) to streamline data entry and ensure required fields are completed.
+Download the [PublicationView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/PublicationView.csv) to enter your data.
 
 
 ## Example Data Entry
 
-The table below includes sample values to demonstrate proper attribute usage.
+{{ read_csv('publication/exampleColumn.csv', keep_default_na=False) }}
 
-| **Attribute** | **Example Value** |
-|---|---|
-| Publication Doi | [10.1016/j.cell.2016.02.013](https://doi.org/10.1016/j.cell.2016.02.013) |
-| Publication Journal | *Nature Medicine* |
-| Pubmed Id | 12345678 |
-| Pubmed Url | [PubMed Link](https://www.ncbi.nlm.nih.gov/pubmed/12345678) |
-| Publication Title | Role of Inflammatory Pathways in Cancer Progression |
-| Publication Year | 2023 |
-| Publication Keywords | Cancer Pathways, Inflammation, Tumor Microenvironment |
-| Publication Authors | Dr. Sarah Johnson, Dr. Michael Lee, Prof. Amanda Carter |
-| Publication Abstract | This study investigates inflammatory pathways and their impact on tumor progression and metastasis. |
-| Assay | RNA Sequencing, In Vivo Bioluminescence |
-| Tumor Type | Lung Carcinoma, Breast Carcinoma |
-| Tissue | Lung, Breast |
-| Publication Accessibility | Open Access |
-| Publication View | Online |
-| GrantView Key | CA302123, CA301987 |
-| Publication Dataset Alias | GSE45678, DOI:10.1000/exampledataset |
-| PublicationView_id | PublicationView_45678 |
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('publication/reference.csv', keep_default_na=False) }}

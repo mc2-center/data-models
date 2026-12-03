@@ -15,10 +15,8 @@ Contributing Visium Auxiliary Files entries ensures that the images, scale facto
 
 ## Download Template
 
-You can download the [VisiumAuxiliaryFiles CSV template](https://github.com/mc2-center/data-models/raw/main/templates/VisiumAuxiliaryFiles.csv) to streamline data entry.
+Download the [VisiumAuxiliaryFiles CSV template](https://github.com/mc2-center/data-models/raw/main/templates/VisiumAuxiliaryFiles.csv) to enter your data.
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('visiumRNAAux/reference.csv', keep_default_na=False) }}

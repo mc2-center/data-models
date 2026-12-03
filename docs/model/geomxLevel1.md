@@ -18,11 +18,9 @@ Contributing Level 1 entries ensures that raw GeoMx sequencing outputs are prope
 
 ## Download Template
 
-You can download the [NanoStringGeoMxDSPLevel1 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxDSPLevel1.csv) to streamline data entry.
+Download the [NanoStringGeoMxDSPLevel1 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxDSPLevel1.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('geomxLevel1/reference.csv', keep_default_na=False) }}

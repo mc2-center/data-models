@@ -18,11 +18,9 @@ Contributing Level 3 entries ensures that processed count data is documented wit
 
 ## Download Template
 
-You can download the [NanoStringGeoMxDSPLevel3 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxDSPLevel3.csv) to streamline data entry.
+Download the [NanoStringGeoMxDSPLevel3 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxDSPLevel3.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('geomxLevel3/reference.csv', keep_default_na=False) }}

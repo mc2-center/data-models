@@ -18,11 +18,9 @@ Contributing Imaging Level 4 entries ensures that derived, object-level feature 
 
 ## Download Template
 
-You can download the [ImagingLevel4 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel4.csv) to streamline data entry.
+Download the [ImagingLevel4 CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel4.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('imagingLevel4/reference.csv', keep_default_na=False) }}

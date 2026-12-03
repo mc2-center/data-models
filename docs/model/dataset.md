@@ -5,9 +5,7 @@ This model outlines key attributes that describe and manage datasets, including 
 
 ## Why You Should Contribute Dataset Entries
 
-Contributing dataset entries ensures that your data is easily discoverable, accurately documented, and compliant with research standards. Well-structured metadata enhances collaboration opportunities, increases data citation potential, and reduces administrative overhead for reporting and compliance. Additionally, dataset entries are required for sharing through the Cancer Complexity Knowledge Portal (CCKP).
-
-You can submit dataset entries for data stored both within and outside of Synapse, including repositories like the Gene Expression Omnibus (GEO), Database of Genotypes and Phenotypes (dbGaP), and Zenodo, allowing them to be listed on the CCKP. Well-documented datasets help other researchers and stakeholders effectively use your data, maximizing its long-term impact.
+A dataset entry lists your data on the Cancer Complexity Knowledge Portal (CCKP). You can list data stored in Synapse or in a repository such as GEO, dbGaP, or Zenodo. The entry records assay, species, tumor type, and tissue, so researchers can find and cite the data. Dataset entries are required to share data through the CCKP.
 
 
 ### Who Should Be Contributing Dataset Entries?
@@ -20,32 +18,13 @@ You can submit dataset entries for data stored both within and outside of Synaps
 
 ## Download Template
 
-You can download the [dataset entry template](https://github.com/mc2-center/data-models/raw/main/templates/DatasetView.csv), which includes all required fields, to streamline the data entry process.
+Download the [DatasetView CSV template](https://github.com/mc2-center/data-models/raw/main/templates/DatasetView.csv) to enter your data.
 
 ## Example Data Entry
 
-The table below includes sample values to demonstrate proper attribute usage.
-
-| **Attribute** | **Example Value** |
-|---|---|
-| Dataset Name | RNA Sequencing of Lung Cancer Samples 2021 |
-| Dataset Alias | GSE56789 |
-| Dataset Description | This dataset contains RNA sequencing data from 200 lung cancer samples, including gene expression profiles and patient clinical data. It is designed to study differential gene expression and mutation burden across tumor stages. |
-| Dataset Url | https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56789 |
-| Assay | RNA Sequencing |
-| Species | Human |
-| Tumor Type | Glioblastoma |
-| Tissue | Lung |
-| Dataset File Formats | CSV, PDF |
-| Dataset Data Use Codes | DUO:0000042 |
-| GrantView Key | CA209971 |
-| PublicationView Key | 12345678 |
-| Dataset View | Table |
-| DatasetView_id | DatasetView_12345 |
+{{ read_csv('dataset/exampleColumn.csv', keep_default_na=False) }}
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('dataset/reference.csv', keep_default_na=False) }}

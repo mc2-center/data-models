@@ -18,11 +18,9 @@ Contributing Imaging Level 3 (Segments) entries ensures that segmentation output
 
 ## Download Template
 
-You can download the [ImagingLevel3Segments CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel3Segments.csv) to streamline data entry.
+Download the [ImagingLevel3Segments CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel3Segments.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('imagingLevel3Segments/reference.csv', keep_default_na=False) }}

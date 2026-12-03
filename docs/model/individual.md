@@ -24,11 +24,9 @@ Before uploading data to Synapse, be sure that the information is de-identified 
 
 ## Download Template
 
-You can download the [Individual entry template](https://github.com/mc2-center/data-models/raw/main/templates/Individual.csv), which includes all required fields, to streamline the data entry process.
+Download the [Individual CSV template](https://github.com/mc2-center/data-models/raw/main/templates/Individual.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('individual/reference.csv', keep_default_na=False) }}

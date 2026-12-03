@@ -18,11 +18,9 @@ Contributing ROI/segment annotation entries ensures that the spatial location, q
 
 ## Download Template
 
-You can download the [NanoStringGeoMXROISegmentAnnotation CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMXROISegmentAnnotation.csv) to streamline data entry.
+Download the [NanoStringGeoMXROISegmentAnnotation CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMXROISegmentAnnotation.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('geomxRoi/reference.csv', keep_default_na=False) }}

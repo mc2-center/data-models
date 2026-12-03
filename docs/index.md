@@ -14,7 +14,7 @@ The MC<sup>2</sup> Center Data Models Explorer enables structured, standardized 
 This platform is designed to support **researchers**, **developers**, and **data contributors** by enhancing collaboration, reproducibility, and data discovery through clear metadata standards. Documenting key attributes of datasets, studies, publications, and more ensures that research outputs remain accessible and reusable across teams and projects.
 
 ### **What Can You Do Here?**  
-The platform supports the documentation and upload of a variety of resource types. Choose the resource relevant to your work from the table below:
+You can document many resource types. Choose the type that fits your work:
 
 | **Resource Type**         | **Description**                                                                                       |
 |---------------------------|---------------------------------------------------------------------------------------------------------|
@@ -33,36 +33,15 @@ The platform supports the documentation and upload of a variety of resource type
 | **Sequencing**            | Bulk and single-cell sequencing data, including RNA-specific library metadata and processed matrices.  |
 | **Visium**                | 10x Genomics Visium spatial transcriptomics data, from slide/capture-area metadata through processed levels. |
 
-By documenting your resources here, you make your work more discoverable, reproducible, and impactful.
-
-### **Who Should Use This Platform?**
-
-The MC<sup>2</sup> Data Models Explorer is tailored to meet the needs of various users. Whether you're managing datasets or contributing software tools, here's how it benefits you:
+### **Who Benefits?**
 
 | **User Type**          | **How You Benefit**                                                                                     |
 |------------------------|----------------------------------------------------------------------------------------------------------|
-| **Researchers**        | Increase visibility and reproducibility of your studies and datasets.                                    |
-| **Developers**         | Share and document tools that streamline research workflows.                                              |
-| **Data Scientists**    | Catalog critical data resources to advance discovery and innovation.                                      |
-| **Project Managers**   | Maintain consistency and traceability of research resources over time.                                    |
-| **Educators**          | Disseminate tutorials and training materials to enhance learning and skill-building.                      |
-
-By contributing metadata and resources, you support a robust knowledge network that accelerates scientific progress.
-
-
-### **Why Contribute Resources?**
-
-Contributing resources benefits both you and the wider research community. Here’s why it matters:
-
-| **Benefit**             | **Description**                                                                                           |
-|-------------------------|------------------------------------------------------------------------------------------------------------|
-| **Visibility**          | Your work becomes more discoverable, potentially attracting new collaborators and citations.                |
-| **Reproducibility**     | Comprehensive metadata enables others to replicate or extend your research findings.                        |
-| **Collaboration**       | Sharing resources opens opportunities to connect with researchers tackling similar challenges.              |
-| **Data Longevity**      | Properly documented data remains accessible and useful for long-term projects and evolving technologies.    |
-| **Recognition**         | Demonstrating your commitment to open science enhances your professional reputation and credibility.         |
-
-Your contributions make a difference by fostering openness, innovation, and collaboration.
+| **Researchers**        | Your work is easier to find and to reproduce, and it can attract new collaborators and citations.        |
+| **Developers**         | You share and document tools that improve research workflows.                                            |
+| **Data Scientists**    | You catalog data resources, and documented data stays useful over time.                                  |
+| **Project Managers**   | You keep research resources consistent and traceable.                                                    |
+| **Educators**          | You share tutorials and training materials with more learners.                                           |
 
 **Ready to contribute your resources?** Visit our [portal docs](https://help.cancercomplexity.synapse.org/cancer-complexity-knowledge-portal-docs/contribute-to-the-cckp) for a step-by-step guide.
 

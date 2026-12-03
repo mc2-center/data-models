@@ -1,21 +1,25 @@
-Attribute,Example
-DataDSP,NaN
-DSP Dataset Name,DSP_Dataset_Lung_Research_2021
-DSP Dataset Assay,3D Bioprinting
-DSP Dataset Species,Asian Elephant
-DSP Dataset Tumor Type,Lung Carcinoma
-DSP Dataset Tissue,Brain
-DSP Dataset File Formats,CSV
-DataDSP_id,CA261717-DSP-1
-DSP Dataset Level,Level 3
-DSP Number of Files,25
-DSP Number of Samples,50000
-DSP Number of Participants,12
-DSP Storage Size,16 GB
-DSP Planned Upload Date,2022-12-01
-DSP Planned Release Date,01/25/2023
-DSP Dataset Grant Number,CA209971
-DSP Data Use Codes,"If a research institution is using certain data for health and medicine-based studies, then their DSP Data Use Codes could be ""HMB""."
-DSP IRB Form,"DSP IRB Form V2.0, 2020"
-DSP Dataset Description,A quick description of your data sharing plan.
-DSP Dataset Destination,"Synapse"
+"Attribute","Example"
+"DataDSP_id","CA202177-DSP-01"
+"GrantView Key","CA202177"
+"Study Key","STUDY_CA202177_01"
+"DatasetView Key","GSE56789"
+"DSP Dataset Alias","GSE56789"
+"DSP Dataset Name","RNA Sequencing of Lung Carcinoma Samples 2021"
+"DSP Dataset Url","https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56789"
+"DSP Dataset Assay","RNA Sequencing"
+"DSP Dataset Level","Level 3"
+"DSP Dataset Species","Human"
+"DSP Dataset Tumor Type","Lung Carcinoma"
+"DSP Dataset Tissue","Lung"
+"DSP Dataset File Formats","csv, tsv"
+"DSP Number of Files","400"
+"DSP Number of Samples","200"
+"DSP Number of Participants","150"
+"DSP Storage Size","50"
+"DSP Dataset Description","RNA sequencing data from 200 lung carcinoma samples, with gene expression counts and clinical data."
+"DSP Planned Upload Date","2022-12-01"
+"DSP Planned Release Date","2023-06-01"
+"DSP Data Use Codes","DUO:0000042"
+"DSP IRB Form","syn23456789"
+"DSP Dataset Destination","Gene Expression Omnibus (GEO)"
+"DSP Dataset Metadata","https://www.example.com/templates/rnaseq_metadata.csv"

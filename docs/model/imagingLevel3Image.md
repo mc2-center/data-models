@@ -18,11 +18,9 @@ Contributing Imaging Level 3 (Image) entries ensures that quality-controlled and
 
 ## Download Template
 
-You can download the [ImagingLevel3Image CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel3Image.csv) to streamline data entry.
+Download the [ImagingLevel3Image CSV template](https://github.com/mc2-center/data-models/raw/main/templates/ImagingLevel3Image.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('imagingLevel3Image/reference.csv', keep_default_na=False) }}

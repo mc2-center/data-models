@@ -18,11 +18,9 @@ Contributing auxiliary file entries ensures that the configuration and worksheet
 
 ## Download Template
 
-You can download the [NanoStringGeoMxAuxiliaryFiles CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxAuxiliaryFiles.csv) to streamline data entry.
+Download the [NanoStringGeoMxAuxiliaryFiles CSV template](https://github.com/mc2-center/data-models/raw/main/templates/NanoStringGeoMxAuxiliaryFiles.csv) to enter your data.
 
 
 ## Full Field Reference
-
-Below is the full field reference table with attributes and their descriptions.
 
 {{ read_csv('geomxAux/reference.csv', keep_default_na=False) }}
