@@ -1,14 +1,8 @@
 # Querying the graph
 
-A cookbook of example SPARQL from `queries/examples/*.rq` — domain
-questions, not the pass/fail checks in [Build and validation](build.md).
-Run with `make query-examples`; each was re-run against the live build
-(see the Overview's last verified build table for graph size).
+This page is a cookbook of example SPARQL queries from `queries/examples/*.rq`. They answer domain questions. They are not the pass/fail checks in [Build and validation](build.md). Run them with `make query-examples`. Each query was run against the live build. The last verified build in the Overview gives the graph size.
 
-**Datasets tagged with a specific ontology-resolved tumor type** (breast
-carcinoma, `NCIT:C4872`), with their DOI — answered via the resolved term
-rather than a free-text guess at how "breast cancer" is spelled in the
-source data (174 rows):
+**Datasets tagged with a specific ontology-resolved tumor type**, with their DOI. The tumor type here is breast carcinoma, `NCIT:C4872`. The query uses the resolved term. It does not guess how the source data spells "breast cancer":
 
 ```sparql
 PREFIX cckp: <https://w3id.org/mc2-center/cckp-portal/>
@@ -21,9 +15,7 @@ SELECT ?dataset ?name ?doi WHERE {
 }
 ```
 
-**Every Publication linked to a Dataset**, with the Publication's resolved
-PubMed IRI — a real resolvable link instead of a bare numeric PubMed ID
-(394 rows):
+**Every Publication linked to a Dataset**, with the resolved PubMed IRI of the Publication. This is a real link that resolves. It is not a bare numeric PubMed ID:
 
 ```sparql
 PREFIX cckp: <https://w3id.org/mc2-center/cckp-portal/>
@@ -36,10 +28,7 @@ SELECT ?pub ?title ?pubmedIri ?dataset WHERE {
 }
 ```
 
-**Per-SCDM-Program output rollup**, via the `cckp:consortiumRef`
-federation edges `link_scdm.py` mints — a cross-silo question the base
-portal tables alone can't answer (26 rows, one per Program × class with at
-least one row):
+**Output count for each SCDM Program.** The query uses the `cckp:consortiumRef` federation edges that `link_scdm.py` mints. The base portal tables alone cannot answer this question. The query returns one row for each Program and class that has at least one row:
 
 ```sparql
 PREFIX cckp: <https://w3id.org/mc2-center/cckp-portal/>
@@ -54,6 +43,4 @@ SELECT ?programName ?type (COUNT(?s) AS ?n) WHERE {
 } GROUP BY ?programName ?type ORDER BY ?programName ?type
 ```
 
-> A performance note: rdflib's engine handles several independent
-> `OPTIONAL` blocks badly at this graph's size. The single-join-plus-
-> `VALUES` form above runs in well under a second.
+> Performance note: rdflib is slow with several independent `OPTIONAL` blocks on a graph of this size. Use a single join with `VALUES`, as in the query above.
