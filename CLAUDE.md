@@ -58,6 +58,14 @@ Each domain lives in `modules/<domain>/`:
 
 `make collate` then concatenates all `annotationProperty.csv` files into `mc2.model.csv` (the header comes from the consortium module, body from all others via `tail -n +2`).
 
+### JSON Schema post-processing
+
+`create_json_from_model.py` runs curator's `generate_jsonschema`, then two passes over the files it wrote:
+1. `scripts/enum_display_labels.py` rewrites enum values from squashed class labels (`RNASequencing`) back to display labels (`RNA Sequencing`).
+2. `scripts/enum_descriptions.py` rewrites each property's own enum (`enum` or `items.enum`) into `oneOf` entries `{"const", "title", "description"}`, taking each value's `Description` from its CV CSV (found through `modules/mapping.yaml`). This is the shape `linkml-curator` generates for NAM Hub, and what the Curator grid's forms read. An enum with no described values stays `enum`; enums inside `if`/`then` conditional branches are not touched.
+
+`scripts/check_json_schemas.py` checks values written either way against each attribute's `Valid Values`.
+
 ### CSV conventions
 - All columns read/written as `dtype=str` — `TRUE`/`FALSE` must not become `True`/`False`
 - No NaN — use empty strings (`keep_default_na=False`)

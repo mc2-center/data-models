@@ -48,6 +48,7 @@ from typing import Any, Dict, List, Optional, Tuple
 # sure the repo root is on sys.path before importing our sibling module.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts.enum_descriptions import iter_value_lists
 from scripts.enum_display_labels import (
     EnumMaps,
     build_enum_maps,
@@ -55,7 +56,6 @@ from scripts.enum_display_labels import (
     iter_properties_blocks,
     load_jsonld_graph,
     strip_prefix,
-    walk_enum_containers,
 )
 
 
@@ -171,9 +171,12 @@ def check_enum_display_form(
     branches legitimately narrow a property to a handful of its values on
     purpose (e.g. "DataUseCodes includes DUO:0000007"), so only values
     foreign to the attribute's Valid Values are flagged there, not omissions.
+
+    An enum written as ``oneOf`` ``const`` entries (see
+    ``scripts/enum_descriptions.py``) is checked the same way as ``enum``.
     """
     failures = []
-    for key, container, field_name, in_conditional in walk_enum_containers(schema):
+    for key, values, in_conditional in iter_value_lists(schema):
         valid_map = get_valid_display_values(key, maps)
         if valid_map is None:
             failures.append(
@@ -191,7 +194,7 @@ def check_enum_display_form(
             continue
 
         expected = set(valid_map.values())
-        actual = set(container[field_name])
+        actual = set(values)
 
         unexpected = sorted(actual - expected)
         missing = sorted(expected - actual) if not in_conditional else []

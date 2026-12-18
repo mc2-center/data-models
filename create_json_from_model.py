@@ -2,9 +2,14 @@ from synapseclient import Synapse
 from synapseclient.extensions.curator import generate_jsonschema
 import sys
 
+from scripts.enum_descriptions import (
+    postprocess_schema_files as postprocess_enum_descriptions,
+)
 from scripts.enum_display_labels import postprocess_schema_files
 
 DATA_MODEL_SOURCE = "mc2.model.csv"
+MAPPING_SOURCE = "modules/mapping.yaml"
+MODULES_DIRECTORY = "modules"
 DATA_TYPE = sys.argv[1:] if len(sys.argv) > 1 else None
 OUTPUT_DIRECTORY = "./json_schemas"
 JSONLD_SOURCE = "mc2.model.jsonld"
@@ -39,3 +44,16 @@ if fallback_used:
     )
     for schema_name, key, value in fallback_used:
         print(f"  schema={schema_name!r} key={key!r} value={value!r}")
+
+# Curator writes each enum as a bare list of values. Rewrite each property's
+# enum into oneOf/const entries carrying the value's Description from its CV
+# CSV under modules/, the same shape linkml-curator generates, so the Curator
+# grid and Curie can show what each value means (mc2-center-dcc#162). Must run
+# after the display-label step above.
+described = postprocess_enum_descriptions(
+    file_paths, mapping_path=MAPPING_SOURCE, modules_dir=MODULES_DIRECTORY
+)
+print(
+    f"Added value descriptions to {sum(map(len, described.values()))} enum "
+    f"properties across {len(described)} schemas."
+)

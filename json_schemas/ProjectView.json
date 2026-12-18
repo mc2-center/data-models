@@ -44,9 +44,17 @@
     },
     "ProjectType": {
       "description": "Type of project",
-      "enum": [
-        "Core",
-        "Project"
+      "oneOf": [
+        {
+          "const": "Core",
+          "description": "A shared resource or service component of a grant that supports multiple projects (e.g., a data management or administrative core).",
+          "title": "Core"
+        },
+        {
+          "const": "Project",
+          "description": "An individual research project component of a grant.",
+          "title": "Project"
+        }
       ],
       "title": "Project Type"
     },

@@ -11,53 +11,237 @@
     "DiseaseType": {
       "description": "The type of tumor associated with the individual, biospecimen, or model. Multiple values permitted, comma separated.",
       "items": {
-        "enum": [
-          "Acinar Cell Neoplasms",
-          "Adenomas and Adenocarcinomas",
-          "Adnexal and Skin Appendage Neoplasms",
-          "Basal Cell Neoplasms",
-          "Blood Vessel Tumors",
-          "Complex Mixed and Stromal Neoplasms",
-          "Cystic; Mucinous and Serous Neoplasms",
-          "Ductal and Lobular Neoplasms",
-          "Epithelial Neoplasms; NOS",
-          "Fibroepithelial Neoplasms",
-          "Fibromatous Neoplasms",
-          "Germ Cell Neoplasms",
-          "Giant Cell Tumors",
-          "Gliomas",
-          "Granular Cell Tumors and Alveolar Soft Part Sarcomas",
-          "Immunoproliferative Diseases",
-          "Leukemias",
-          "Lipomatous Neoplasms",
-          "Lymphatic Vessel Tumors",
-          "Mast Cell Neoplasm",
-          "Meningiomas",
-          "Mesothelial Neoplasms",
-          "Miscellaneous Bone Tumors",
-          "Miscellaneous Tumors",
-          "Mucoepidermoid Neoplasms",
-          "Myelodysplastic Syndromes",
-          "Myomatous Neoplasms",
-          "Myxomatous Neoplasms",
-          "Neoplasms; NOS",
-          "Nerve Sheath Tumors",
-          "Neuroepitheliomatous Neoplasms",
-          "Nevi and Melanomas",
-          "Not Applicable",
-          "Not Otherwise Specified",
-          "Not Reported",
-          "Odontogenic Tumors",
-          "Osseous and Chondromatous Neoplasms",
-          "Paragangliomas and Glomus Tumors",
-          "Plasma Cell Neoplasm",
-          "Soft Tissue Tumors and Sarcomas; NOS",
-          "Squamous Cell Neoplasms",
-          "Synovial-like Neoplasms",
-          "Thymic Epithelial Neoplasms",
-          "Transitional Cell Papillomas and Carcinomas",
-          "Trophoblastic neoplasms",
-          "Unknown"
+        "oneOf": [
+          {
+            "const": "Acinar Cell Neoplasms",
+            "description": "A neoplasm with acinar cell differentiation, arising from the secretory cells of exocrine glands such as the pancreas, salivary glands, or lungs.",
+            "title": "Acinar Cell Neoplasms"
+          },
+          {
+            "const": "Adenomas and Adenocarcinomas",
+            "description": "A neoplasm arising from or exhibiting the features of glandular epithelium; encompasses a broad morphological category including adenomas, adenocarcinomas, and related glandular tumors.",
+            "title": "Adenomas and Adenocarcinomas"
+          },
+          {
+            "const": "Adnexal and Skin Appendage Neoplasms",
+            "description": "A neoplasm arising from skin appendage structures, including hair follicles, sebaceous glands, and eccrine or apocrine sweat glands.",
+            "title": "Adnexal and Skin Appendage Neoplasms"
+          },
+          {
+            "const": "Basal Cell Neoplasms",
+            "description": "A neoplastic proliferation of basal cells in the epidermis or other anatomic sites (most frequently the salivary glands); the epidermal proliferation results in basal cell carcinomas, while the salivary gland proliferation can be benign (basal cell adenoma) or malignant (basal cell adenocarcinoma).",
+            "title": "Basal Cell Neoplasms"
+          },
+          {
+            "const": "Blood Vessel Tumors",
+            "description": "An ICD-O-3 morphology category comprising benign and malignant neoplasms that arise from blood vessels, such as hemangioma, hemangioendothelioma, and angiosarcoma.",
+            "title": "Blood Vessel Tumors"
+          },
+          {
+            "const": "Complex Mixed and Stromal Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms with complex mixed epithelial and stromal or mesenchymal components, such as adenomyoma, adenofibroma, and mixed mesodermal (Mullerian) tumors.",
+            "title": "Complex Mixed and Stromal Neoplasms"
+          },
+          {
+            "const": "Cystic; Mucinous and Serous Neoplasms",
+            "description": "A benign or malignant neoplasm that contains a single or multiple cystic spaces. Examples include cystadenoma, mucinous cystadenocarcinoma, and serous cystadenocarcinoma.",
+            "title": "Cystic; Mucinous and Serous Neoplasms"
+          },
+          {
+            "const": "Ductal and Lobular Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms that arise from the ductal or lobular epithelium of glandular organs, most commonly the breast, including ductal carcinoma in situ, invasive ductal carcinoma, and lobular carcinoma.",
+            "title": "Ductal and Lobular Neoplasms"
+          },
+          {
+            "const": "Epithelial Neoplasms; NOS",
+            "description": "A neoplasm derived from epithelial cells, the cells lining the surfaces and cavities of the body.",
+            "title": "Epithelial Neoplasms; NOS"
+          },
+          {
+            "const": "Fibroepithelial Neoplasms",
+            "description": "A benign, borderline, or malignant neoplasm characterized by the presence of an epithelial and a fibrous component. Representative examples are fibroadenoma and phyllodes tumor.",
+            "title": "Fibroepithelial Neoplasms"
+          },
+          {
+            "const": "Fibromatous Neoplasms",
+            "description": "A poorly circumscribed neoplasm arising from the soft tissues, characterized by the presence of spindle-shaped fibroblasts and an infiltrative growth pattern.",
+            "title": "Fibromatous Neoplasms"
+          },
+          {
+            "const": "Germ Cell Neoplasms",
+            "description": "A neoplasm arising from germ cells, the primordial cells that give rise to eggs and sperm.",
+            "title": "Germ Cell Neoplasms"
+          },
+          {
+            "const": "Giant Cell Tumors",
+            "description": "A neoplasm characterized by the presence of multinucleated giant cells intermixed with mononuclear stromal cells.",
+            "title": "Giant Cell Tumors"
+          },
+          {
+            "const": "Gliomas",
+            "description": "A neoplasm arising from glial cells of the central nervous system, including astrocytes, oligodendrocytes, and ependymal cells.",
+            "title": "Gliomas"
+          },
+          {
+            "const": "Granular Cell Tumors and Alveolar Soft Part Sarcomas",
+            "description": "An ICD-O-3 morphology category comprising granular cell tumors, which are composed of cells with abundant granular eosinophilic cytoplasm, and alveolar soft part sarcoma, a rare malignant soft tissue neoplasm with a distinctive alveolar growth pattern.",
+            "title": "Granular Cell Tumors and Alveolar Soft Part Sarcomas"
+          },
+          {
+            "const": "Immunoproliferative Diseases",
+            "description": "A category of disorders characterized by the abnormal, uncontrolled proliferation of cells of the immune system, including conditions such as heavy chain disease and Waldenstrom macroglobulinemia.",
+            "title": "Immunoproliferative Diseases"
+          },
+          {
+            "const": "Leukemias",
+            "description": "A malignant clonal hematologic disorder involving hematopoietic stem cells, characterized by the presence of primitive or atypical myeloid or lymphoid cells in the bone marrow and blood.",
+            "title": "Leukemias"
+          },
+          {
+            "const": "Lipomatous Neoplasms",
+            "description": "A neoplasm arising from adipose (fat) tissue, ranging from benign lipomas to malignant liposarcomas.",
+            "title": "Lipomatous Neoplasms"
+          },
+          {
+            "const": "Lymphatic Vessel Tumors",
+            "description": "A benign or malignant neoplasm arising from the lymphatic vessels.",
+            "title": "Lymphatic Vessel Tumors"
+          },
+          {
+            "const": "Mast Cell Neoplasm",
+            "description": "A heterogeneous group of disorders characterized by the abnormal growth and accumulation of mast cells in one or more organ systems; most variants of mast cell neoplasms are clonal disorders. (WHO, 2001)",
+            "title": "Mast Cell Neoplasm"
+          },
+          {
+            "const": "Meningiomas",
+            "description": "A usually benign neoplasm arising from the meninges, the membranes that cover and protect the brain and spinal cord.",
+            "title": "Meningiomas"
+          },
+          {
+            "const": "Mesothelial Neoplasms",
+            "description": "A neoplasm arising from mesothelial cells, which line the body cavities including the pleura, peritoneum, and pericardium.",
+            "title": "Mesothelial Neoplasms"
+          },
+          {
+            "const": "Miscellaneous Bone Tumors",
+            "description": "An ICD-O-3 morphology category comprising bone-derived neoplasms that do not fit into the major osseous, chondromatous, or fibrous tumor categories, such as adamantinoma of long bones and chordoma.",
+            "title": "Miscellaneous Bone Tumors"
+          },
+          {
+            "const": "Miscellaneous Tumors",
+            "description": "An ICD-O-3 morphology category comprising a heterogeneous group of neoplasms that do not fit into other defined histologic categories.",
+            "title": "Miscellaneous Tumors"
+          },
+          {
+            "const": "Mucoepidermoid Neoplasms",
+            "description": "Neoplasms morphologically characterized by the presence of cuboidal mucous cells, goblet-like mucous cells, squamoid cells, cystic changes, and a fibrotic stromal formation; they can occur in several anatomic sites, including the parotid gland, oral cavity, paranasal sinus, skin, breast, lung, larynx, and lacrimal ducts.",
+            "title": "Mucoepidermoid Neoplasms"
+          },
+          {
+            "const": "Myelodysplastic Syndromes",
+            "description": "A heterogeneous group of clonal hematopoietic stem cell disorders characterized by ineffective blood cell production, peripheral blood cytopenias, and risk of progression to acute myeloid leukemia.",
+            "title": "Myelodysplastic Syndromes"
+          },
+          {
+            "const": "Myomatous Neoplasms",
+            "description": "A neoplasm arising from or exhibiting differentiation toward muscle tissue, encompassing tumors of smooth, skeletal, or cardiac muscle.",
+            "title": "Myomatous Neoplasms"
+          },
+          {
+            "const": "Myxomatous Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising benign and malignant neoplasms characterized by an abundant myxoid (mucin-rich) stroma, such as myxoma and myxosarcoma.",
+            "title": "Myxomatous Neoplasms"
+          },
+          {
+            "const": "Neoplasms; NOS",
+            "description": "An abnormal tissue growth resulting from uncontrolled and progressive cell proliferation; may be benign or malignant.",
+            "title": "Neoplasms; NOS"
+          },
+          {
+            "const": "Nerve Sheath Tumors",
+            "description": "A benign or malignant neoplasm arising from the perineural cells in the sheaths surrounding the nerves. Representative examples include neurofibroma, schwannoma, and malignant peripheral nerve sheath tumor.",
+            "title": "Nerve Sheath Tumors"
+          },
+          {
+            "const": "Neuroepitheliomatous Neoplasms",
+            "description": "A neoplasm of the nervous system that arises from the neuroepithelial tissues. Representative examples include astrocytic tumors, oligodendroglial tumors, ependymal tumors, and primitive neuroectodermal tumors.",
+            "title": "Neuroepitheliomatous Neoplasms"
+          },
+          {
+            "const": "Nevi and Melanomas",
+            "description": "A neoplasm arising from melanocytes, the pigment-producing cells found primarily in the skin and eye; includes both benign lesions (nevi) and malignant melanomas.",
+            "title": "Nevi and Melanomas"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Determination of a value is not relevant in the current context.",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Not Otherwise Specified",
+            "description": "A term used to indicate that a specific type or category is not more precisely described or classified.",
+            "title": "Not Otherwise Specified"
+          },
+          {
+            "const": "Not Reported",
+            "description": "Not provided or available at the time of data submission.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "Odontogenic Tumors",
+            "description": "A neoplasm arising from tissues involved in tooth formation, including enamel organ, dental papilla, and dental follicle, most commonly arising in the jaw.",
+            "title": "Odontogenic Tumors"
+          },
+          {
+            "const": "Osseous and Chondromatous Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms of bone (osseous) and cartilage (chondromatous) origin, such as osteoma, osteosarcoma, chondroma, and chondrosarcoma.",
+            "title": "Osseous and Chondromatous Neoplasms"
+          },
+          {
+            "const": "Paragangliomas and Glomus Tumors",
+            "description": "A neoplasm arising from paraganglia, specialized clusters of neuroendocrine cells that are part of the autonomic nervous system, located at various sites outside the adrenal medulla.",
+            "title": "Paragangliomas and Glomus Tumors"
+          },
+          {
+            "const": "Plasma Cell Neoplasm",
+            "description": "A neoplasm characterized by the clonal proliferation of plasma cells, the antibody-secreting terminally differentiated B-cells.",
+            "title": "Plasma Cell Neoplasm"
+          },
+          {
+            "const": "Soft Tissue Tumors and Sarcomas; NOS",
+            "description": "A neoplasm arising from the non-epithelial, non-osseous supporting tissues of the body, including fat, fibrous tissue, muscle, peripheral nerves, and blood and lymph vessels.",
+            "title": "Soft Tissue Tumors and Sarcomas; NOS"
+          },
+          {
+            "const": "Squamous Cell Neoplasms",
+            "description": "A neoplasm arising from or exhibiting the features of squamous epithelium, ranging from benign squamous papillomas to squamous cell carcinomas.",
+            "title": "Squamous Cell Neoplasms"
+          },
+          {
+            "const": "Synovial-like Neoplasms",
+            "description": "A neoplasm arising from the synovial tissue lining joint cavities, tendon sheaths, and bursae.",
+            "title": "Synovial-like Neoplasms"
+          },
+          {
+            "const": "Thymic Epithelial Neoplasms",
+            "description": "A neoplasm arising from the epithelial cells of the thymus gland, spanning a spectrum from thymoma to thymic carcinoma.",
+            "title": "Thymic Epithelial Neoplasms"
+          },
+          {
+            "const": "Transitional Cell Papillomas and Carcinomas",
+            "description": "An ICD-O-3 morphology category comprising benign transitional cell papillomas and malignant transitional cell (urothelial) carcinomas, which typically arise from the transitional epithelium lining the urinary tract.",
+            "title": "Transitional Cell Papillomas and Carcinomas"
+          },
+          {
+            "const": "Trophoblastic neoplasms",
+            "description": "A group of pregnancy-related proliferative disorders including non-neoplastic conditions and trophoblastic neoplasms such as invasive hydatidiform mole, gestational choriocarcinoma, and epithelioid trophoblastic tumor.",
+            "title": "Trophoblastic neoplasms"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          }
         ],
         "type": "string"
       },
@@ -113,13 +297,37 @@
     },
     "IndividualGender": {
       "description": "Text designations that identify gender. Gender is described as the assemblage of properties that distinguish people on the basis of their societal roles. Identification of gender is based upon self-report and may come from a form, questionnaire, interview, etc.",
-      "enum": [
-        "Female",
-        "Intersex",
-        "Male",
-        "Not Reported",
-        "Unknown",
-        "Unspecified"
+      "oneOf": [
+        {
+          "const": "Female",
+          "description": "An individual who belongs to the sex that normally produces ova.",
+          "title": "Female"
+        },
+        {
+          "const": "Intersex",
+          "description": "Refers to an individual who was born with genitalia, chromosomes, or reproductive organs that do not fit typical definitions for either male or female.",
+          "title": "Intersex"
+        },
+        {
+          "const": "Male",
+          "description": "An individual who belongs to the sex that normally produces sperm.",
+          "title": "Male"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "Unspecified",
+          "description": "Not stated explicitly or in detail.",
+          "title": "Unspecified"
+        }
       ],
       "title": "Individual Gender"
     },
@@ -137,59 +345,243 @@
     },
     "IndividualMetastasisStage": {
       "description": "Extent of the distant metastasis for the cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.",
-      "enum": [
-        "cM0 (i+)",
-        "M0",
-        "M1",
-        "M1a",
-        "M1b",
-        "M1c",
-        "MX",
-        "Not Reported",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "M0",
+          "description": "No distant metastasis (cancer has not spread to other parts of the body)",
+          "title": "M0"
+        },
+        {
+          "const": "M1",
+          "description": "A clinical and/or pathologic distant metastasis TNM finding indicating the spread of cancer to distant anatomic sites.",
+          "title": "M1"
+        },
+        {
+          "const": "M1a",
+          "description": "A distant metastasis TNM finding indicating the spread of cancer to a single distant organ or site; the specific meaning varies by cancer type.",
+          "title": "M1a"
+        },
+        {
+          "const": "M1b",
+          "description": "A distant metastasis TNM finding indicating the spread of cancer to multiple distant organs or sites; the specific meaning varies by cancer type.",
+          "title": "M1b"
+        },
+        {
+          "const": "M1c",
+          "description": "A distant metastasis TNM finding indicating the spread of cancer to additional distant anatomic sites; the specific meaning varies by cancer type.",
+          "title": "M1c"
+        },
+        {
+          "const": "MX",
+          "description": "A distant metastasis TNM finding indicating that the status of distant metastasis cannot be assessed.",
+          "title": "MX"
+        },
+        {
+          "const": "Not Reported",
+          "description": "An indication that the required information was not provided.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "cM0 (i+)",
+          "description": "A distant metastasis TNM finding indicating that there is no evidence of distant metastasis clinically or by radiologic studies, but there are small numbers of cells detected by special studies in the blood and bone marrow, or there is tiny metastasis (no larger than 0.2 mm) detected in nonregional lymph nodes.",
+          "title": "cM0 (i+)"
+        }
       ],
       "title": "Individual Metastasis Stage"
     },
     "IndividualPrimaryTumorStage": {
       "description": "Extent of the primary cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.",
-      "enum": [
-        "Not Reported",
-        "T0",
-        "T1",
-        "T1a",
-        "T1a1",
-        "T1a2",
-        "T1b",
-        "T1b1",
-        "T1b2",
-        "T1c",
-        "T1mi",
-        "T2",
-        "T2a",
-        "T2a1",
-        "T2a2",
-        "T2b",
-        "T2c",
-        "T2d",
-        "T3",
-        "T3a",
-        "T3b",
-        "T3c",
-        "T3d",
-        "T4",
-        "T4a",
-        "T4b",
-        "T4c",
-        "T4d",
-        "T4e",
-        "T5",
-        "TX",
-        "Ta",
-        "Tis",
-        "Tis (DCIS)",
-        "Tis (LCIS)",
-        "Tis (Paget's)",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "T0",
+          "description": "No evidence of primary tumor",
+          "title": "T0"
+        },
+        {
+          "const": "T1",
+          "description": "A clinical and/or pathologic primary tumor TNM finding indicating that the cancer is limited to the site of growth.",
+          "title": "T1"
+        },
+        {
+          "const": "T1a",
+          "description": "A general term that refers to a TNM finding of a primary tumor limited to the site of growth; the specific definition of T1a depends on the type of cancer.",
+          "title": "T1a"
+        },
+        {
+          "const": "T1a1",
+          "description": "A general term that refers to a TNM finding of a primary tumor limited to the site of growth; the specific definition of T1a1 depends on the type of cancer.",
+          "title": "T1a1"
+        },
+        {
+          "const": "T1a2",
+          "description": "A general term that refers to a TNM finding of a primary tumor limited to the site of growth; the specific definition of T1a2 depends on the type of cancer.",
+          "title": "T1a2"
+        },
+        {
+          "const": "T1b",
+          "description": "A general term that refers to a TNM finding of a primary tumor limited to the site of growth; the specific definition of T1b depends on the type of cancer.",
+          "title": "T1b"
+        },
+        {
+          "const": "T1b1",
+          "description": "A general term that refers to a TNM finding of a primary tumor limited to the site of growth; the specific definition of T1b1 depends on the type of cancer.",
+          "title": "T1b1"
+        },
+        {
+          "const": "T1b2",
+          "description": "A general term that refers to a TNM finding of a primary tumor limited to the site of growth; the specific definition of T1b2 depends on the type of cancer.",
+          "title": "T1b2"
+        },
+        {
+          "const": "T1c",
+          "description": "A general term that refers to a TNM finding of a primary tumor limited to the site of growth; the specific definition of T1c depends on the type of cancer.",
+          "title": "T1c"
+        },
+        {
+          "const": "T1mi",
+          "description": "A term that refers to a TNM finding of a primary tumor limited to the site of growth and indicates microinvasion only.",
+          "title": "T1mi"
+        },
+        {
+          "const": "T2",
+          "description": "A general term that refers to a TNM finding of primary tumor growth beyond the level of in situ cancer, minimal subepithelial invasion, or minimal greatest diameter; the specific definition depends on the type of cancer.",
+          "title": "T2"
+        },
+        {
+          "const": "T2a",
+          "description": "A general term that refers to a TNM finding of primary tumor growth beyond the level of in situ cancer; the specific definition of T2a depends on the type of cancer.",
+          "title": "T2a"
+        },
+        {
+          "const": "T2a1",
+          "description": "A general term that refers to a TNM finding of a primary tumor; the specific definition of T2a1 depends on the type of cancer.",
+          "title": "T2a1"
+        },
+        {
+          "const": "T2a2",
+          "description": "A general term that refers to a TNM finding of a primary tumor; the specific definition of T2a2 depends on the type of cancer.",
+          "title": "T2a2"
+        },
+        {
+          "const": "T2b",
+          "description": "A general term that refers to a TNM finding of primary tumor growth beyond the level of in situ cancer; the specific definition of T2b depends on the type of cancer.",
+          "title": "T2b"
+        },
+        {
+          "const": "T2c",
+          "description": "A general term that refers to a TNM finding of primary tumor growth beyond the level of in situ cancer; the specific definition of T2c depends on the type of cancer.",
+          "title": "T2c"
+        },
+        {
+          "const": "T2d",
+          "description": "A TNM stage finding term for ophthalmic sites melanoma staging, indicating tumor size category 2 with specific extension or caruncular criteria.",
+          "title": "T2d"
+        },
+        {
+          "const": "T3",
+          "description": "A clinical and/or pathologic primary tumor TNM finding usually indicating that the cancer is locally invasive, without infiltration of adjacent structures.",
+          "title": "T3"
+        },
+        {
+          "const": "T3a",
+          "description": "A general term that refers to a TNM finding of a primary tumor usually indicating that the cancer is locally invasive; the specific definition of T3a depends on the type of cancer.",
+          "title": "T3a"
+        },
+        {
+          "const": "T3b",
+          "description": "A general term that refers to a TNM finding of a primary tumor usually indicating that the cancer is locally invasive; the specific definition of T3b depends on the type of cancer.",
+          "title": "T3b"
+        },
+        {
+          "const": "T3c",
+          "description": "A general term that refers to a TNM finding of a primary tumor usually indicating that the cancer is locally invasive; the specific definition of T3c depends on the type of cancer.",
+          "title": "T3c"
+        },
+        {
+          "const": "T3d",
+          "description": "A TNM finding term for melanoma or retinoblastoma staging, indicating tumor size category 3 with ciliary body involvement, specific conjunctival extension, or scleral invasion criteria.",
+          "title": "T3d"
+        },
+        {
+          "const": "T4",
+          "description": "A clinical and/or pathologic primary tumor TNM finding indicating direct invasion of adjacent structures by cancer.",
+          "title": "T4"
+        },
+        {
+          "const": "T4a",
+          "description": "A general term that refers to a TNM finding of a primary tumor with direct invasion of adjacent structures; the specific definition of T4a depends on the type of cancer.",
+          "title": "T4a"
+        },
+        {
+          "const": "T4b",
+          "description": "A general term that refers to a TNM finding of a primary tumor with direct invasion of adjacent structures; the specific definition of T4b depends on the type of cancer.",
+          "title": "T4b"
+        },
+        {
+          "const": "T4c",
+          "description": "A general term that refers to a TNM finding of a primary tumor with direct invasion of adjacent structures; the specific definition of T4c depends on the type of cancer.",
+          "title": "T4c"
+        },
+        {
+          "const": "T4d",
+          "description": "A general term that refers to a TNM finding of a primary tumor with direct invasion of adjacent structures; the specific definition of T4d depends on the type of cancer.",
+          "title": "T4d"
+        },
+        {
+          "const": "T4e",
+          "description": "A general term that refers to a TNM finding of a primary tumor with direct invasion of adjacent structures; the specific definition of T4e depends on the type of cancer.",
+          "title": "T4e"
+        },
+        {
+          "const": "T5",
+          "description": "An antiquated primary tumor finding term that refers to colorectal cancer which has spread by direct extension beyond the immediately adjacent organs or tissues (AJCC 1st Ed.).",
+          "title": "T5"
+        },
+        {
+          "const": "TX",
+          "description": "Primary tumor cannot be evaluated",
+          "title": "TX"
+        },
+        {
+          "const": "Ta",
+          "description": "A term that refers to a TNM finding of a primary, non-invasive papillary carcinoma.",
+          "title": "Ta"
+        },
+        {
+          "const": "Tis",
+          "description": "Carcinoma in situ (early cancer that has not spread to neighboring tissue)",
+          "title": "Tis"
+        },
+        {
+          "const": "Tis (DCIS)",
+          "description": "Breast cancer with a finding of ductal carcinoma in situ.",
+          "title": "Tis (DCIS)"
+        },
+        {
+          "const": "Tis (LCIS)",
+          "description": "Breast cancer with a finding of lobular carcinoma in situ (per AJCC 6th and 7th editions; LCIS was removed from TNM staging in the 8th edition).",
+          "title": "Tis (LCIS)"
+        },
+        {
+          "const": "Tis (Paget's)",
+          "description": "Paget disease of the nipple not associated with invasive carcinoma and/or carcinoma in situ in the underlying breast parenchyma.",
+          "title": "Tis (Paget's)"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Individual Primary Tumor Stage"
     },
@@ -201,14 +593,42 @@
     },
     "IndividualRecurrenceStatus": {
       "description": "Yes/No/Unknown indicator to identify whether a patient has had a new tumor event after initial treatment.",
-      "enum": [
-        "Censored",
-        "No",
-        "Not Allowed to Collect",
-        "Not Applicable",
-        "Not Reported",
-        "Unknown",
-        "Yes"
+      "oneOf": [
+        {
+          "const": "Censored",
+          "description": "When information on time-to-event is not available due to loss to follow-up or non-occurrence of outcome event before the trial end.",
+          "title": "Censored"
+        },
+        {
+          "const": "No",
+          "description": "The non-affirmative response to a question.",
+          "title": "No"
+        },
+        {
+          "const": "Not Allowed to Collect",
+          "description": "An indicator that specifies that a collection event was not permitted.",
+          "title": "Not Allowed to Collect"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "Yes",
+          "description": "The affirmative response to a question.",
+          "title": "Yes"
+        }
       ],
       "title": "Individual Recurrence Status"
     },
@@ -248,44 +668,168 @@
     },
     "IndividualTumorLymphNodeStage": {
       "description": "Extent of the regional lymph node involvement for the cancer based on evidence obtained from clinical assessment parameters determined prior to treatment.",
-      "enum": [
-        "N0",
-        "N0 (i+)",
-        "N0 (i-)",
-        "N0 (mol+)",
-        "N0 (mol-)",
-        "N1",
-        "N1a",
-        "N1b",
-        "N1bI",
-        "N1bII",
-        "N1bIII",
-        "N1bIV",
-        "N1c",
-        "N1mi",
-        "N2",
-        "N2a",
-        "N2b",
-        "N2c",
-        "N3",
-        "N3a",
-        "N3b",
-        "N3c",
-        "N4",
-        "NX",
-        "Not Reported",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "N0",
+          "description": "No regional lymph node involvement (no cancer found in the lymph nodes)",
+          "title": "N0"
+        },
+        {
+          "const": "N0 (i+)",
+          "description": "A regional lymph node TNM finding indicating that there are malignant cells in regional lymph node(s) no greater than 0.2 mm and are detected by hematoxylin and eosin stain or immunohistochemistry.",
+          "title": "N0 (i+)"
+        },
+        {
+          "const": "N0 (i-)",
+          "description": "A regional lymph node TNM finding indicating that there is no evidence of regional lymph node metastasis histologically, and immunohistochemistry is negative.",
+          "title": "N0 (i-)"
+        },
+        {
+          "const": "N0 (mol+)",
+          "description": "A regional lymph node TNM finding indicating that there is no evidence of regional lymph node metastasis histologically and by immunohistochemistry, but the molecular analysis (RT-PCR) is positive.",
+          "title": "N0 (mol+)"
+        },
+        {
+          "const": "N0 (mol-)",
+          "description": "A regional lymph node TNM finding indicating that there is no evidence of regional lymph node metastasis histologically and molecular analysis (RT-PCR) is negative.",
+          "title": "N0 (mol-)"
+        },
+        {
+          "const": "N1",
+          "description": "A general term that refers to a TNM finding of cancer metastases usually in a limited number of regional lymph nodes.",
+          "title": "N1"
+        },
+        {
+          "const": "N1a",
+          "description": "A general term that refers to a TNM finding of cancer metastases usually in a limited number of regional lymph nodes, subclassified as N1a.",
+          "title": "N1a"
+        },
+        {
+          "const": "N1b",
+          "description": "A general term that refers to a TNM finding of cancer metastases usually in a limited number of regional lymph nodes, subclassified as N1b.",
+          "title": "N1b"
+        },
+        {
+          "const": "N1bI",
+          "description": "A regional lymph node TNM finding indicating that there is metastasis to 1-3 nodes. The metastasis is greater than 2 mm and all are less than 20 mm.",
+          "title": "N1bI"
+        },
+        {
+          "const": "N1bII",
+          "description": "A regional lymph node TNM finding indicating that there is metastasis to four or more nodes. The metastasis is greater than 2 mm and all are less than 20 mm.",
+          "title": "N1bII"
+        },
+        {
+          "const": "N1bIII",
+          "description": "A regional lymph node TNM finding indicating that the tumor extends beyond the lymph node capsule and is less than 20 mm.",
+          "title": "N1bIII"
+        },
+        {
+          "const": "N1bIV",
+          "description": "A regional lymph node TNM finding indicating that the metastases to the lymph nodes are more than 20 mm.",
+          "title": "N1bIV"
+        },
+        {
+          "const": "N1c",
+          "description": "A general term that refers to a TNM finding of cancer metastases usually in a limited number of regional lymph nodes, subclassified as N1c.",
+          "title": "N1c"
+        },
+        {
+          "const": "N1mi",
+          "description": "A regional lymph node TNM finding indicating the presence of micrometastases (greater than 0.2 mm and/or more than 200 cells, but none greater than 2.0 mm).",
+          "title": "N1mi"
+        },
+        {
+          "const": "N2",
+          "description": "A general term that refers to a TNM finding of cancer metastases in several regional lymph nodes.",
+          "title": "N2"
+        },
+        {
+          "const": "N2a",
+          "description": "A general term that refers to a TNM finding of cancer metastases in several regional lymph nodes, subclassified as N2a.",
+          "title": "N2a"
+        },
+        {
+          "const": "N2b",
+          "description": "A general term that refers to a TNM finding of cancer metastases in several regional lymph nodes, subclassified as N2b.",
+          "title": "N2b"
+        },
+        {
+          "const": "N2c",
+          "description": "A general term that refers to a TNM finding of cancer metastases in several regional lymph nodes, subclassified as N2c.",
+          "title": "N2c"
+        },
+        {
+          "const": "N3",
+          "description": "A general term that refers to a TNM finding of cancer metastases in multiple lymph nodes.",
+          "title": "N3"
+        },
+        {
+          "const": "N3a",
+          "description": "A general term that refers to a TNM finding of cancer metastases in multiple lymph nodes, subclassified as N3a.",
+          "title": "N3a"
+        },
+        {
+          "const": "N3b",
+          "description": "A general term that refers to a TNM finding of cancer metastases in multiple lymph nodes, subclassified as N3b.",
+          "title": "N3b"
+        },
+        {
+          "const": "N3c",
+          "description": "A general term that refers to a TNM finding of cancer metastases in multiple lymph nodes, subclassified as N3c.",
+          "title": "N3c"
+        },
+        {
+          "const": "N4",
+          "description": "A general term that refers to a TNM finding of cancer metastases in multiple lymph nodes, subclassified as N4.",
+          "title": "N4"
+        },
+        {
+          "const": "NX",
+          "description": "Regional lymph nodes cannot be evaluated",
+          "title": "NX"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Individual Tumor Lymph Node Stage"
     },
     "IndividualVitalStatus": {
       "description": "Text term that describes the patient's current vital status.",
-      "enum": [
-        "Alive",
-        "Dead",
-        "Not reported",
-        "Unknown",
-        "Unspecified"
+      "oneOf": [
+        {
+          "const": "Alive",
+          "description": "Showing characteristics of life; displaying signs of life.",
+          "title": "Alive"
+        },
+        {
+          "const": "Dead",
+          "description": "The cessation of life.",
+          "title": "Dead"
+        },
+        {
+          "const": "Not reported",
+          "description": "Not provided or available.",
+          "title": "Not reported"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "Unspecified",
+          "description": "Not stated explicitly or in detail.",
+          "title": "Unspecified"
+        }
       ],
       "title": "Individual Vital Status"
     },
@@ -321,18 +865,62 @@
     },
     "LastKnownDiseaseStatus": {
       "description": "Text term that describes the last known disease status of the individual, biospecimen donor, or model.",
-      "enum": [
-        "Biochemical evidence of disease without structural correlate",
-        "Distant Metastasis",
-        "Localized Disease",
-        "New Tumor Event",
-        "Not Allowed To Collect",
-        "Not Applicable",
-        "Not Reported",
-        "Regional Disease",
-        "Tumor Free",
-        "Unknown",
-        "With Tumor"
+      "oneOf": [
+        {
+          "const": "Biochemical evidence of disease without structural correlate",
+          "description": "An indication that biochemical markers of a disease are present but morphological markers are absent.",
+          "title": "Biochemical evidence of disease without structural correlate"
+        },
+        {
+          "const": "Distant Metastasis",
+          "description": "The presence of cancer cells that have spread from the primary tumor site and been detected at a distal anatomic site.",
+          "title": "Distant Metastasis"
+        },
+        {
+          "const": "Localized Disease",
+          "description": "A disease that is confined to a specific organ or tissue and has not spread to other anatomic sites.",
+          "title": "Localized Disease"
+        },
+        {
+          "const": "New Tumor Event",
+          "description": "The presence of a primary, recurrent or metastatic neoplasm which has not been previously noted.",
+          "title": "New Tumor Event"
+        },
+        {
+          "const": "Not Allowed To Collect",
+          "description": "An indication that specifies that a collection event was not permitted.",
+          "title": "Not Allowed To Collect"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Regional Disease",
+          "description": "A disease or condition that extends beyond the site of origin and spreads into adjacent tissues and regional lymph nodes.",
+          "title": "Regional Disease"
+        },
+        {
+          "const": "Tumor Free",
+          "description": "There is no evidence of a tumor in the individual.",
+          "title": "Tumor Free"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "With Tumor",
+          "description": "There is evidence of a tumor in an individual.",
+          "title": "With Tumor"
+        }
       ],
       "title": "Last Known Disease Status"
     },
@@ -349,10 +937,22 @@
     },
     "Sex": {
       "description": "Biological sex associated with the individual, biospecimen donor, or model.",
-      "enum": [
-        "Female",
-        "Male",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Female",
+          "description": "An individual who belongs to the sex that normally produces ova.",
+          "title": "Female"
+        },
+        {
+          "const": "Male",
+          "description": "An individual who belongs to the sex that normally produces sperm.",
+          "title": "Male"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Sex"
     },
@@ -383,66 +983,274 @@
     },
     "TreatmentResponse": {
       "description": "Text term that describes the final outcome after a treatment was administered to the individual, biospecimen donor, or model.",
-      "enum": [
-        "Complete Response",
-        "Less than Partial Response",
-        "No Evidence of Disease",
-        "No Response",
-        "Not Applicable",
-        "Not Assessed",
-        "Not Evaluable",
-        "Not Reported",
-        "Partial Response",
-        "Persistent Disease",
-        "Progressive Disease",
-        "Stable Disease",
-        "Too Early",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Complete Response",
+          "description": "The disappearance of all signs of cancer in response to treatment.",
+          "title": "Complete Response"
+        },
+        {
+          "const": "Less than Partial Response",
+          "description": "Less than Partial Clinical Response",
+          "title": "Less than Partial Response"
+        },
+        {
+          "const": "No Evidence of Disease",
+          "description": "Diagnostic tests fail to detect presence of disease.",
+          "title": "No Evidence of Disease"
+        },
+        {
+          "const": "No Response",
+          "description": "No apparent pathologic and/or clinical changes resulting from treatment.",
+          "title": "No Response"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Assessed",
+          "description": "NOT ASSESSED",
+          "title": "Not Assessed"
+        },
+        {
+          "const": "Not Evaluable",
+          "description": "Indicates that an assessment was not performed.",
+          "title": "Not Evaluable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Partial Response",
+          "description": "A finding indicating that there is a decrease in the size and the extent of tissue involvement by a malignant tumor in a patient.",
+          "title": "Partial Response"
+        },
+        {
+          "const": "Persistent Disease",
+          "description": "The persistence of tumor cells in the body following cancer treatment.",
+          "title": "Persistent Disease"
+        },
+        {
+          "const": "Progressive Disease",
+          "description": "A clinical, pathologic, and/or molecular finding indicating that the course of a disease is worsening.",
+          "title": "Progressive Disease"
+        },
+        {
+          "const": "Stable Disease",
+          "description": "A disease that is neither decreasing nor increasing in extent or severity.",
+          "title": "Stable Disease"
+        },
+        {
+          "const": "Too Early",
+          "description": "Too Early to be Assessed",
+          "title": "Too Early"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Treatment Response"
     },
     "TreatmentType": {
       "description": "Text term that describes the kind of treatment administered to the individual, biospecimen donor, or model.",
       "items": {
-        "enum": [
-          "3-Dimensional Conformal Radiation Therapy",
-          "Ablation Therapy",
-          "Allogeneic Hematopoietic Stem Cell Transplantation",
-          "Autologous Stem Cell Transplantation",
-          "Brachytherapy",
-          "Cellular Therapy",
-          "Chemotherapy",
-          "Concurrent Chemoradiation",
-          "Conditioning Therapy",
-          "Control",
-          "Conventional Radiotherapy",
-          "Electron Beam Radiation Therapy",
-          "External Beam Radiation Therapy",
-          "High-Dose Rate Brachytherapy",
-          "Hormone Therapy",
-          "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant",
-          "Immunotherapy",
-          "Intensity-Modulated Radiation Therapy",
-          "Low-Dose Rate Brachytherapy",
-          "Not Reported",
-          "Oncolytic Virus Therapy",
-          "Organ Transplantation",
-          "Palliative Care",
-          "Pharmacotherapy",
-          "Photon Beam Radiation Therapy",
-          "Post-Transplant Salvage Therapy",
-          "Proton Beam Radiation Therapy",
-          "Radiation Therapy",
-          "Radiofrequency Ablation",
-          "Radiopharmaceutical",
-          "Stem Cell Transplant",
-          "Stereotactic Body Radiation Therapy",
-          "Stereotactic Radiosurgery",
-          "Surgical Procedure",
-          "Targeted Molecular Therapy",
-          "Targeted Therapy",
-          "Unknown",
-          "Vaccine Therapy"
+        "oneOf": [
+          {
+            "const": "3-Dimensional Conformal Radiation Therapy",
+            "description": "A process by which a dose of radiation is automatically shaped to closely conform to the entire volume of the tumor, so that surrounding normal tissue is spared and treatment toxicity is decreased.",
+            "title": "3-Dimensional Conformal Radiation Therapy"
+          },
+          {
+            "const": "Ablation Therapy",
+            "description": "Removal, separation, detachment, extirpation, or eradication of a body part, pathway, or function by surgery, chemical destruction, morbid process, or noxious substance.",
+            "title": "Ablation Therapy"
+          },
+          {
+            "const": "Allogeneic Hematopoietic Stem Cell Transplantation",
+            "description": "A clinical treatment in which hematopoietic stem cells (HSCs) are transferred from one genetically dissimilar individual to another.",
+            "title": "Allogeneic Hematopoietic Stem Cell Transplantation"
+          },
+          {
+            "const": "Autologous Stem Cell Transplantation",
+            "description": "Stem cell transfer or transplantation in which the patient is their own donor.",
+            "title": "Autologous Stem Cell Transplantation"
+          },
+          {
+            "const": "Brachytherapy",
+            "description": "A type of radiation therapy in which radioactive material is placed inside the body, into a tumor or body cavity.",
+            "title": "Brachytherapy"
+          },
+          {
+            "const": "Cellular Therapy",
+            "description": "Utilization of specific cells, modified or not, for treatment of diseases. Donor lymphocyte infusion is a type of cellular therapy.",
+            "title": "Cellular Therapy"
+          },
+          {
+            "const": "Chemotherapy",
+            "description": "The use of synthetic or naturally-occurring chemicals for the treatment of diseases.",
+            "title": "Chemotherapy"
+          },
+          {
+            "const": "Concurrent Chemoradiation",
+            "description": "Treatment in which radiation therapy is administered at the same time as chemotherapy.",
+            "title": "Concurrent Chemoradiation"
+          },
+          {
+            "const": "Conditioning Therapy",
+            "description": "Administration of high doses of chemotherapy or radiation therapy, as well as immunosuppressive therapy, to a transplant recipient prior to a bone marrow or hematopoietic stem cell transplant.",
+            "title": "Conditioning Therapy"
+          },
+          {
+            "const": "Control",
+            "description": "A negative control in which the subject or specimen received no active treatment, used as a comparator.",
+            "title": "Control"
+          },
+          {
+            "const": "Conventional Radiotherapy",
+            "description": "A course of radiotherapy where minimal imaging support (i.e. X-ray films) is used to determine the positioning of radiotherapy.",
+            "title": "Conventional Radiotherapy"
+          },
+          {
+            "const": "Electron Beam Radiation Therapy",
+            "description": "Radiation therapy using an electron beam.",
+            "title": "Electron Beam Radiation Therapy"
+          },
+          {
+            "const": "External Beam Radiation Therapy",
+            "description": "Radiation therapy in which high-energy beams are delivered to the tumor from outside of the body.",
+            "title": "External Beam Radiation Therapy"
+          },
+          {
+            "const": "High-Dose Rate Brachytherapy",
+            "description": "Internal radiation treatment that targets a cancerous tissue with accurate, high doses of radiation through the use of inserted temporary implants.",
+            "title": "High-Dose Rate Brachytherapy"
+          },
+          {
+            "const": "Hormone Therapy",
+            "description": "Various treatment modalities that produce the desired therapeutic effect by means of a change of hormone/hormones level.",
+            "title": "Hormone Therapy"
+          },
+          {
+            "const": "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant",
+            "description": "Graft versus host disease prophylaxis or therapy administered in the context of a transplant.",
+            "title": "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant"
+          },
+          {
+            "const": "Immunotherapy",
+            "description": "Therapy designed to induce changes in a patient's immune status in order to treat disease.",
+            "title": "Immunotherapy"
+          },
+          {
+            "const": "Intensity-Modulated Radiation Therapy",
+            "description": "An advanced form of 3-Dimensional Conformal Radiation Therapy (3D CRT) that involves the use of varying intensities of small radiation beams to produce dosage distributions that are more precise than those possible with 3D CRT.",
+            "title": "Intensity-Modulated Radiation Therapy"
+          },
+          {
+            "const": "Low-Dose Rate Brachytherapy",
+            "description": "Internal radiation treatment that targets a cancerous tissue with low doses of radiation through the use of inserted temporary or permanent implants.",
+            "title": "Low-Dose Rate Brachytherapy"
+          },
+          {
+            "const": "Not Reported",
+            "description": "Not provided or available.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "Oncolytic Virus Therapy",
+            "description": "A targeted therapy that uses viral infection to cause the lysis of tumor cells.",
+            "title": "Oncolytic Virus Therapy"
+          },
+          {
+            "const": "Organ Transplantation",
+            "description": "The transfer of an organ, organ part, or tissue from one body to another, for the purpose of replacing the recipient's damaged or failing organ with a working one from the donor. Donors can be living, or cadaveric (dead).",
+            "title": "Organ Transplantation"
+          },
+          {
+            "const": "Palliative Care",
+            "description": "The patient- and family-centered active holistic care of patients with advanced, progressive disease, encompassing pain and symptom control, communication about treatment and prognosis, and psychosocial and spiritual support, with the goal of achieving the best quality of life for patients and their families.",
+            "title": "Palliative Care"
+          },
+          {
+            "const": "Pharmacotherapy",
+            "description": "Treatment of disease through the use of drugs.",
+            "title": "Pharmacotherapy"
+          },
+          {
+            "const": "Photon Beam Radiation Therapy",
+            "description": "Radiation therapy using a photon beam.",
+            "title": "Photon Beam Radiation Therapy"
+          },
+          {
+            "const": "Post-Transplant Salvage Therapy",
+            "description": "Treatment administered after a transplant when standard therapy has failed or a relapse has occurred.",
+            "title": "Post-Transplant Salvage Therapy"
+          },
+          {
+            "const": "Proton Beam Radiation Therapy",
+            "description": "A type of external beam radiation therapy using a beam of protons. It has the advantage of precisely localizing the radiation dose on the targeted tissue and avoiding damage to the healthy surrounding tissue.",
+            "title": "Proton Beam Radiation Therapy"
+          },
+          {
+            "const": "Radiation Therapy",
+            "description": "Treatment of a disease by means of exposure of the target or the whole body to radiation. Radiation therapy is often used as part of curative therapy and occasionally as a component of palliative treatment for cancer.",
+            "title": "Radiation Therapy"
+          },
+          {
+            "const": "Radiofrequency Ablation",
+            "description": "A therapeutic procedure to kill tissue using radiowaves to generate heat. The procedure is performed by the insertion of an electrode into a target tissue; electrical energy delivered to the electrode heats and destroys the tissue.",
+            "title": "Radiofrequency Ablation"
+          },
+          {
+            "const": "Radiopharmaceutical",
+            "description": "An agent that contains a radioactive isotope and is used for diagnostic or therapeutic purposes.",
+            "title": "Radiopharmaceutical"
+          },
+          {
+            "const": "Stem Cell Transplant",
+            "description": "A therapeutic procedure that involves the transplantation of hematopoietic stem cells, either with the patient as their own donor or from a donor to the patient, used for the treatment of malignant and non-malignant diseases.",
+            "title": "Stem Cell Transplant"
+          },
+          {
+            "const": "Stereotactic Body Radiation Therapy",
+            "description": "Stereotactic radiation therapy in which one or several maximum dose radiation treatments are delivered targeting cancers of the body, excluding the brain or spine.",
+            "title": "Stereotactic Body Radiation Therapy"
+          },
+          {
+            "const": "Stereotactic Radiosurgery",
+            "description": "A non-surgical procedure that was developed to deliver one or several maximum dose targeted radiation treatments for cancers in the brain or spine.",
+            "title": "Stereotactic Radiosurgery"
+          },
+          {
+            "const": "Surgical Procedure",
+            "description": "A diagnostic or treatment procedure performed by manual and/or instrumental means, often involving an incision and the removal or replacement of a diseased organ or tissue.",
+            "title": "Surgical Procedure"
+          },
+          {
+            "const": "Targeted Molecular Therapy",
+            "description": "Cancer therapies designed to act upon specific molecules in metabolic pathways or processes involved in carcinogenesis, tumor growth, or tumor spread.",
+            "title": "Targeted Molecular Therapy"
+          },
+          {
+            "const": "Targeted Therapy",
+            "description": "A type of cancer treatment that uses testing and medication to more precisely identify and treat cancer, targeting genes or proteins necessary to the proliferation of cancer cells.",
+            "title": "Targeted Therapy"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          },
+          {
+            "const": "Vaccine Therapy",
+            "description": "Immunotherapy using a preparation that stimulates the immune system to destroy pathogenic microorganisms or tumor cells.",
+            "title": "Vaccine Therapy"
+          }
         ],
         "type": "string"
       },
@@ -451,16 +1259,52 @@
     },
     "TumorGrade": {
       "description": "Numeric value to express the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness.",
-      "enum": [
-        "G1 Low Grade",
-        "G2 Intermediate Grade",
-        "G3 High Grade",
-        "G4 Anaplastic",
-        "GB Borderline",
-        "GX Grade Cannot Be Assessed",
-        "Not Applicable",
-        "Not Reported",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "G1 Low Grade",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is well differentiated (Grade 1).",
+          "title": "G1 Low Grade"
+        },
+        {
+          "const": "G2 Intermediate Grade",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is moderately differentiated (Grade 2).",
+          "title": "G2 Intermediate Grade"
+        },
+        {
+          "const": "G3 High Grade",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is poorly differentiated (Grade 3).",
+          "title": "G3 High Grade"
+        },
+        {
+          "const": "G4 Anaplastic",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is undifferentiated (Grade 4).",
+          "title": "G4 Anaplastic"
+        },
+        {
+          "const": "GB Borderline",
+          "description": "A morphologic qualifier indicating that a neoplasm is of borderline malignancy.",
+          "title": "GB Borderline"
+        },
+        {
+          "const": "GX Grade Cannot Be Assessed",
+          "description": "A morphologic qualifier indicating that the grade of a neoplasm cannot be assessed.",
+          "title": "GX Grade Cannot Be Assessed"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Tumor Grade"
     },

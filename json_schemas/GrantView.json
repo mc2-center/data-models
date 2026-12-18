@@ -264,25 +264,97 @@
     "GrantThemeName": {
       "description": "Theme(s) associated with the grant. 1...*",
       "items": {
-        "enum": [
-          "Computational Model Development",
-          "Computational Resource",
-          "Drug Resistance/Sensitivity",
-          "Epigenetics",
-          "Evolution",
-          "Experimental Model Development",
-          "Heterogeneity",
-          "Immunotherapy",
-          "Mechano-genetics",
-          "Mechano-resistance",
-          "Metabolism",
-          "Metastasis",
-          "Method/Assay Development",
-          "Microenvironment",
-          "Oncogenic Stress",
-          "Platform Development",
-          "Tumor-Immune",
-          "Tumor Progression"
+        "oneOf": [
+          {
+            "const": "Computational Model Development",
+            "description": "Research theme focused on building computational or mathematical models to simulate, predict, or explain biological/cancer-related processes.",
+            "title": "Computational Model Development"
+          },
+          {
+            "const": "Computational Resource",
+            "description": "Research theme focused on developing software tools, databases, or computational infrastructure for the cancer research community.",
+            "title": "Computational Resource"
+          },
+          {
+            "const": "Drug Resistance/Sensitivity",
+            "description": "Mechanisms, functions, activities, or processes exhibited by tumors or pathogens to withstand previously toxic drugs.",
+            "title": "Drug Resistance/Sensitivity"
+          },
+          {
+            "const": "Epigenetics",
+            "description": "Topic concerning the study of heritable changes, for example in gene expression or phenotype, caused by mechanisms other than changes in the DNA sequence.",
+            "title": "Epigenetics"
+          },
+          {
+            "const": "Evolution",
+            "description": "The process by which organism populations change over successive generations that is influenced by gene mutation and natural selection.",
+            "title": "Evolution"
+          },
+          {
+            "const": "Experimental Model Development",
+            "description": "Research theme focused on creating or characterizing new experimental (wet-lab) model systems, such as cell lines, organoids, or animal models.",
+            "title": "Experimental Model Development"
+          },
+          {
+            "const": "Heterogeneity",
+            "description": "The quality or state of consisting of elements that are not of the same kind or nature.",
+            "title": "Heterogeneity"
+          },
+          {
+            "const": "Immunotherapy",
+            "description": "Therapy designed to induce changes in a patient's immune status in order to treat disease.",
+            "title": "Immunotherapy"
+          },
+          {
+            "const": "Mechano-genetics",
+            "description": "Research theme focused on how mechanical forces influence gene expression and genetic regulation within cells and tissues.",
+            "title": "Mechano-genetics"
+          },
+          {
+            "const": "Mechano-resistance",
+            "description": "Research theme focused on how mechanical properties of cells or tissues contribute to resistance against therapies or disease progression.",
+            "title": "Mechano-resistance"
+          },
+          {
+            "const": "Metabolism",
+            "description": "Organic processes in a cell or organism that are necessary to sustain life, encompassing both anabolism (construction of complex molecules) and catabolism (breakdown of complex substances).",
+            "title": "Metabolism"
+          },
+          {
+            "const": "Metastasis",
+            "description": "The spread or migration of cancer cells from one part of the body (the organ in which it first appeared) to another. The secondary tumor contains cells that are like those in the original (primary) tumor.",
+            "title": "Metastasis"
+          },
+          {
+            "const": "Method/Assay Development",
+            "description": "Research theme focused on creating or improving experimental methods, assays, or protocols.",
+            "title": "Method/Assay Development"
+          },
+          {
+            "const": "Microenvironment",
+            "description": "The cellular and molecular environment immediately surrounding a tumor, including blood vessels, immune cells, fibroblasts, signaling molecules, and extracellular matrix, that interacts with and influences tumor growth and progression.",
+            "title": "Microenvironment"
+          },
+          {
+            "const": "Oncogenic Stress",
+            "description": "Research theme focused on cellular stress responses induced by oncogenic events, such as DNA damage response or replication stress.",
+            "title": "Oncogenic Stress"
+          },
+          {
+            "const": "Platform Development",
+            "description": "Research theme focused on developing new experimental or technological platforms for cancer research.",
+            "title": "Platform Development"
+          },
+          {
+            "const": "Tumor Progression",
+            "description": "A pathologic process in which alterations at the molecular level result in a more aggressive cytologic and phenotypic profile and clinical course of a neoplasm.",
+            "title": "Tumor Progression"
+          },
+          {
+            "const": "Tumor-Immune",
+            "description": "Interactions of the immune system and tumor cells.",
+            "title": "Tumor-Immune"
+          }
         ],
         "type": "string"
       },
@@ -291,13 +363,37 @@
     },
     "GrantType": {
       "description": "Type of grant",
-      "enum": [
-        "R01",
-        "R21",
-        "R37",
-        "U01",
-        "U24",
-        "U54"
+      "oneOf": [
+        {
+          "const": "R01",
+          "description": "NIH Research Project Grant: supports a discrete, specified, circumscribed research project in an area representing the specific interests and competencies of the investigator(s).",
+          "title": "R01"
+        },
+        {
+          "const": "R21",
+          "description": "NIH Exploratory/Developmental Research Grant: supports the early and conceptual stages of project development, encouraging new, exploratory, and high-risk/high-reward research.",
+          "title": "R21"
+        },
+        {
+          "const": "R37",
+          "description": "NIH Method to Extend Research in Time (MERIT) Award: extended, non-competing funding provided to investigators with an R01 who have demonstrated superior competence and productivity.",
+          "title": "R37"
+        },
+        {
+          "const": "U01",
+          "description": "NIH Research Project Cooperative Agreement: supports a discrete, specified research project in which substantial programmatic involvement by NIH staff is anticipated.",
+          "title": "U01"
+        },
+        {
+          "const": "U24",
+          "description": "NIH Resource-Related Research Projects Cooperative Agreement: supports research and development of resources that will enhance the capability of researchers to conduct research.",
+          "title": "U24"
+        },
+        {
+          "const": "U54",
+          "description": "NIH Specialized Center Cooperative Agreement: supports a multi-project, multi-disciplinary research center with substantial NIH programmatic involvement.",
+          "title": "U54"
+        }
       ],
       "title": "Grant Type"
     },
