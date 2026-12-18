@@ -5,17 +5,57 @@
   "properties": {
     "BiospecimenAcquisitionMethod": {
       "description": "Records the method of acquisition or source for the specimen under consideration.",
-      "enum": [
-        "Aspiration",
-        "Blood Draw",
-        "Bone Marrow Aspiration",
-        "Excisional Biopsy",
-        "Incisional Biopsy",
-        "Needle Biopsy",
-        "Not Reported",
-        "Other",
-        "Surgical Resection",
-        "Tumor Resection"
+      "oneOf": [
+        {
+          "const": "Aspiration",
+          "description": "Procedure using suction, usually with a thin needle and syringe, to remove bodily fluid or tissue.",
+          "title": "Aspiration"
+        },
+        {
+          "const": "Blood Draw",
+          "description": "A small volume of blood removed for testing or storage.",
+          "title": "Blood Draw"
+        },
+        {
+          "const": "Bone Marrow Aspiration",
+          "description": "Aspiration of immature hematopoietic elements and blood from the bone marrow. It is done for the evaluation of hematopoietic disorders and for the evaluation of infectious diseases and cytogenetic studies.",
+          "title": "Bone Marrow Aspiration"
+        },
+        {
+          "const": "Excisional Biopsy",
+          "description": "A surgical procedure in which an entire lesion is removed for microscopic examination.",
+          "title": "Excisional Biopsy"
+        },
+        {
+          "const": "Incisional Biopsy",
+          "description": "A surgical procedure in which part of a lesion is removed for microscopic examination.",
+          "title": "Incisional Biopsy"
+        },
+        {
+          "const": "Needle Biopsy",
+          "description": "The removal of a tissue sample using a needle, for microscopic examination.",
+          "title": "Needle Biopsy"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Other",
+          "description": "Different than the one(s) previously specified or mentioned.",
+          "title": "Other"
+        },
+        {
+          "const": "Surgical Resection",
+          "description": "The surgical removal of all or part of an organ or tissue structure that may include a lesion.",
+          "title": "Surgical Resection"
+        },
+        {
+          "const": "Tumor Resection",
+          "description": "A surgical procedure in which cancerous tissue is surgically removed.",
+          "title": "Tumor Resection"
+        }
       ],
       "title": "Biospecimen Acquisition Method"
     },
@@ -58,18 +98,62 @@
     "BiospecimenComposition": {
       "description": "The text term used to describe the type(s) of tissue contained in the biospecimen. Multiple values permitted, comma separated.",
       "items": {
-        "enum": [
-          "Metastatic",
-          "Not Applicable",
-          "Not Reported",
-          "Premalignant",
-          "Primary",
-          "Prior Primary",
-          "Progression",
-          "Recurrent",
-          "Synchronous Primary",
-          "Unknown",
-          "Xenograft"
+        "oneOf": [
+          {
+            "const": "Metastatic",
+            "description": "A tumor that has spread from its original site of growth to another anatomic site.",
+            "title": "Metastatic"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Determination of a value is not relevant in the current context.",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Not Reported",
+            "description": "An indication that the required information was not provided.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "Premalignant",
+            "description": "A pathological process that precedes and often leads to the development of cancer.",
+            "title": "Premalignant"
+          },
+          {
+            "const": "Primary",
+            "description": "A tumor at the original site at which it arose.",
+            "title": "Primary"
+          },
+          {
+            "const": "Prior Primary",
+            "description": "Recurrent Disease, Primary Site",
+            "title": "Prior Primary"
+          },
+          {
+            "const": "Progression",
+            "description": "Progressive Disease",
+            "title": "Progression"
+          },
+          {
+            "const": "Recurrent",
+            "description": "The return of a disease after a period of remission.",
+            "title": "Recurrent"
+          },
+          {
+            "const": "Synchronous Primary",
+            "description": "Malignant Neoplasm of Multiple Primary Sites",
+            "title": "Synchronous Primary"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          },
+          {
+            "const": "Xenograft",
+            "description": "A transplantation of cancer cells derived from an established cancer cell line into an immunodeficient mouse.",
+            "title": "Xenograft"
+          }
         ],
         "type": "string"
       },
@@ -114,17 +198,57 @@
     "BiospecimenEmbeddingMedium": {
       "description": "The name of the material that infiltrates and supports the specimen and preserves its shape and structure for sectioning and microscopy.",
       "items": {
-        "enum": [
-          "Agar embedding",
-          "Carbowax",
-          "Celloidin media",
-          "Epoxy Resin (Araldite)",
-          "Gelatin",
-          "Methacrylate",
-          "None",
-          "Other",
-          "Paraffin wax",
-          "Unknown"
+        "oneOf": [
+          {
+            "const": "Agar embedding",
+            "description": "Use of agar, a gelatinous polysaccharide extracted from red algae, as a supporting medium to consolidate small, fragmented, or friable tissue specimens prior to histological processing and sectioning.",
+            "title": "Agar embedding"
+          },
+          {
+            "const": "Carbowax",
+            "description": "A trade name for polyethylene glycol (PEG), a water-soluble, wax-like polymer historically used as an embedding medium for light microscopy that allows sections to be stained without prior dewaxing.",
+            "title": "Carbowax"
+          },
+          {
+            "const": "Celloidin media",
+            "description": "A purified nitrocellulose (collodion) solution in ether and alcohol; historically used as an embedding medium for sectioning large, hard, or heterogeneous specimens (e.g., whole organs, decalcified bone) that are poorly suited to paraffin embedding.",
+            "title": "Celloidin media"
+          },
+          {
+            "const": "Epoxy Resin (Araldite)",
+            "description": "A class of thermosetting polymer resins (e.g., Araldite) formed by curing epoxide monomers with a hardener; used as a hard, transparent embedding medium for ultrathin sectioning in transmission electron microscopy.",
+            "title": "Epoxy Resin (Araldite)"
+          },
+          {
+            "const": "Gelatin",
+            "description": "A translucent, colorless, water-soluble protein derived from collagen; used as an embedding medium for cryosectioning and to orient or support small, friable tissue specimens.",
+            "title": "Gelatin"
+          },
+          {
+            "const": "Methacrylate",
+            "description": "A methyl ester of methacrylic acid; a reactive resin used as cement in dentistry, orthopaedic surgery, and ophthalmology, and as a hard plastic embedding medium for electron microscopy.",
+            "title": "Methacrylate"
+          },
+          {
+            "const": "None",
+            "description": "No person or thing, nobody, not any.",
+            "title": "None"
+          },
+          {
+            "const": "Other",
+            "description": "Different than the one(s) previously specified or mentioned.",
+            "title": "Other"
+          },
+          {
+            "const": "Paraffin wax",
+            "description": "A common name for a group of high molecular weight alkane hydrocarbons; a white, odorless, tasteless, waxy solid widely used as an embedding medium for tissue processing in histology.",
+            "title": "Paraffin wax"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          }
         ],
         "type": "string"
       },
@@ -139,37 +263,129 @@
     },
     "BiospecimenIncidenceType": {
       "description": "Text term describing a change in disease status associated with the collection of this specimen.",
-      "enum": [
-        "Metastasis",
-        "No Disease",
-        "Primary",
-        "Progression",
-        "Recurrence",
-        "Remission"
+      "oneOf": [
+        {
+          "const": "Metastasis",
+          "description": "The spread of a neoplasm from the original site of growth to another site.",
+          "title": "Metastasis"
+        },
+        {
+          "const": "No Disease",
+          "description": "Diagnostic tests fail to detect presence of disease.",
+          "title": "No Disease"
+        },
+        {
+          "const": "Primary",
+          "description": "Occurring first in time or sequence; original; of greatest rank or importance or value.",
+          "title": "Primary"
+        },
+        {
+          "const": "Progression",
+          "description": "A clinical, pathologic, and/or molecular finding indicating that the course of a disease is worsening in terms of extent or severity.",
+          "title": "Progression"
+        },
+        {
+          "const": "Recurrence",
+          "description": "The return of a disease after a period of remission.",
+          "title": "Recurrence"
+        },
+        {
+          "const": "Remission",
+          "description": "A state in which the signs and symptoms of a disease are reduced or absent.",
+          "title": "Remission"
+        }
       ],
       "title": "Biospecimen Incidence Type"
     },
     "BiospecimenPreservationMedium": {
       "description": "The kind of substance holding another substance in solution or suspension to maintain a specimen in a viable state, such as a fixative compound used to preserve tissues and cells for microscopic study (renamed from 'Fixative' to align with the CRDC required-CDE terminology).",
       "items": {
-        "enum": [
-          "Desiccant",
-          "EDTA",
-          "FFPE",
-          "Formalin Fixed - Buffered",
-          "Formalin Fixed - Unbuffered",
-          "Formalin Fixed Tissue",
-          "Glutaraldehyde",
-          "Isopentane",
-          "Liquid Nitrogen",
-          "Liquid Nitrogen Vapor",
-          "Not Applicable",
-          "Not Reported",
-          "OCT",
-          "Paraffin Block",
-          "RNALater",
-          "TRIzol",
-          "Unknown"
+        "oneOf": [
+          {
+            "const": "Desiccant",
+            "description": "A material that absorbs moisture from its surrounding environment.",
+            "title": "Desiccant"
+          },
+          {
+            "const": "EDTA",
+            "description": "Edetic Acid",
+            "title": "EDTA"
+          },
+          {
+            "const": "FFPE",
+            "description": "Formalin-Fixed Paraffin-Embedded",
+            "title": "FFPE"
+          },
+          {
+            "const": "Formalin Fixed - Buffered",
+            "description": "Buffered Formalin Fixation",
+            "title": "Formalin Fixed - Buffered"
+          },
+          {
+            "const": "Formalin Fixed - Unbuffered",
+            "description": "Unbuffered Formalin Fixation",
+            "title": "Formalin Fixed - Unbuffered"
+          },
+          {
+            "const": "Formalin Fixed Tissue",
+            "description": "Formalin-Fixed Tissue",
+            "title": "Formalin Fixed Tissue"
+          },
+          {
+            "const": "Glutaraldehyde",
+            "description": "A water-soluble oily liquid, C5H8O2, containing two aldehyde groups, used as a disinfectant and as a fixative for biological tissues.",
+            "title": "Glutaraldehyde"
+          },
+          {
+            "const": "Isopentane",
+            "description": "An organic, branched-chain alkane with five carbon atoms.",
+            "title": "Isopentane"
+          },
+          {
+            "const": "Liquid Nitrogen",
+            "description": "Nitrogen in a liquid state, having been super-cooled to -196 degrees Celsius.",
+            "title": "Liquid Nitrogen"
+          },
+          {
+            "const": "Liquid Nitrogen Vapor",
+            "description": "The gaseous state of liquid nitrogen with a temperature of -167 degrees Celsius.",
+            "title": "Liquid Nitrogen Vapor"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Not applicable",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Not Reported",
+            "description": "Not provided or available.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "OCT",
+            "description": "Optimal Cutting Temperature Compound",
+            "title": "OCT"
+          },
+          {
+            "const": "Paraffin Block",
+            "description": "Paraffin Embedded Tissue",
+            "title": "Paraffin Block"
+          },
+          {
+            "const": "RNALater",
+            "description": "Trade name for an aqueous, non-toxic tissue storage reagent that rapidly permeates tissues to stabilize and protect cellular RNA.",
+            "title": "RNALater"
+          },
+          {
+            "const": "TRIzol",
+            "description": "Phenol and Guanidine Isothiocyanate Solution",
+            "title": "TRIzol"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          }
         ],
         "type": "string"
       },
@@ -178,21 +394,77 @@
     },
     "BiospecimenPreservationMethod": {
       "description": "Text term that represents the method used to preserve the sample.",
-      "enum": [
-        "Cryopreserved",
-        "Cytospin Slide",
-        "Fixation",
-        "Fresh",
-        "Fresh Dissociated",
-        "Fresh Dissociated and Single Cell Sorted",
-        "Fresh Dissociated and Single Cell Sorted into Plates",
-        "Frozen",
-        "Not Applicable",
-        "Not Reported",
-        "Refrigerated",
-        "Refrigerated Vacuum Chamber",
-        "Snap Frozen",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Cryopreserved",
+          "description": "Preservation of cells, tissues, organs, or embryos by storage at low temperatures.",
+          "title": "Cryopreserved"
+        },
+        {
+          "const": "Cytospin Slide",
+          "description": "A slide prepared by centrifuging a cell suspension to concentrate cells onto the slide surface.",
+          "title": "Cytospin Slide"
+        },
+        {
+          "const": "Fixation",
+          "description": "The chemical preservation of a substance to maintain structural and/or molecular features of that substance as they exist in the living entity.",
+          "title": "Fixation"
+        },
+        {
+          "const": "Fresh",
+          "description": "Tissue which has not been exposed to a fixative solution.",
+          "title": "Fresh"
+        },
+        {
+          "const": "Fresh Dissociated",
+          "description": "A tissue preparation process that takes fresh tissue and dissociates it into single cell suspensions.",
+          "title": "Fresh Dissociated"
+        },
+        {
+          "const": "Fresh Dissociated and Single Cell Sorted",
+          "description": "A tissue preparation process that separates fresh dissociated tissue cells into cell populations by single cell sorting.",
+          "title": "Fresh Dissociated and Single Cell Sorted"
+        },
+        {
+          "const": "Fresh Dissociated and Single Cell Sorted into Plates",
+          "description": "A tissue preparation process that takes dissociated, sorted cells and distributes them into cell propagation plates.",
+          "title": "Fresh Dissociated and Single Cell Sorted into Plates"
+        },
+        {
+          "const": "Frozen",
+          "description": "A tissue sample that has been frozen prior to analysis.",
+          "title": "Frozen"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "An indication that the required information was not provided.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Refrigerated",
+          "description": "A specimen that has been kept or preserved at a low temperature in a refrigerator.",
+          "title": "Refrigerated"
+        },
+        {
+          "const": "Refrigerated Vacuum Chamber",
+          "description": "A device designed to maintain a vacuum at a below-ambient temperature.",
+          "title": "Refrigerated Vacuum Chamber"
+        },
+        {
+          "const": "Snap Frozen",
+          "description": "To freeze rapidly so as to preserve structure and prevent ice crystal formation.",
+          "title": "Snap Frozen"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Biospecimen Preservation Method"
     },
@@ -220,13 +492,37 @@
     },
     "BiospecimenStain": {
       "description": "Any of the various methods that use a dye, reagent, or other material for producing coloration in tissues or microorganisms for microscopic examination.",
-      "enum": [
-        "H&E",
-        "IHC",
-        "In situ hybridization",
-        "mIHC",
-        "Other",
-        "Wright-Giemsa"
+      "oneOf": [
+        {
+          "const": "H&E",
+          "description": "Hematoxylin-and-eosin staining: a routine staining procedure of tissue sections using two dyes to stain the nucleus and the cytoplasm/connective tissue separately.",
+          "title": "H&E"
+        },
+        {
+          "const": "IHC",
+          "description": "Immunohistochemical staining that visualizes antigens via sequential application of a primary antibody, a secondary antibody, and a chromogenic enzyme complex.",
+          "title": "IHC"
+        },
+        {
+          "const": "In situ hybridization",
+          "description": "Use of a DNA or RNA probe to detect the presence of complementary sequences in chromosomes, cells, or tissues.",
+          "title": "In situ hybridization"
+        },
+        {
+          "const": "Other",
+          "description": "Different than the one(s) previously specified or mentioned.",
+          "title": "Other"
+        },
+        {
+          "const": "Wright-Giemsa",
+          "description": "A polychromatic stain that permits differentiation of cells present in hematopoietic tissues and demonstration of certain microorganisms.",
+          "title": "Wright-Giemsa"
+        },
+        {
+          "const": "mIHC",
+          "description": "A method that enables simultaneous detection of multiple biomarkers on a single tissue section using immunohistochemistry techniques.",
+          "title": "mIHC"
+        }
       ],
       "title": "Biospecimen Stain"
     },
@@ -1423,157 +1719,681 @@
     },
     "BiospecimenTumorStatus": {
       "description": "Normal or Tumor Sample Pathology Indicator",
-      "enum": [
-        "Normal",
-        "Not Reported",
-        "Peritumoral",
-        "Tumor",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Normal",
+          "description": "Tissue sample with cellular composition and architectural patterns expected for the particular anatomic site in which it belongs. There is no evidence of abnormal cellular infiltrates or tumor mass formation.",
+          "title": "Normal"
+        },
+        {
+          "const": "Not Reported",
+          "description": "An indication that the required information was not provided.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Peritumoral",
+          "description": "Located in tissues surrounding a tumor.",
+          "title": "Peritumoral"
+        },
+        {
+          "const": "Tumor",
+          "description": "Tissue sample that contains an abnormal cellular infiltrate forming a solid mass.",
+          "title": "Tumor"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Biospecimen Tumor Status"
     },
     "BiospecimenType": {
       "description": "The type of biospecimen",
-      "enum": [
-        "Additional - New Primary",
-        "Additional Metastatic",
-        "Analyte",
-        "Benign Neoplasms",
-        "Blood Buffy Coat",
-        "Blood Clot",
-        "Blood Derived Cancer - Bone Marrow",
-        "Blood Derived Cancer - Bone Marrow; Post-treatment",
-        "Blood Derived Cancer - Peripheral Blood",
-        "Blood Derived Cancer - Peripheral Blood; Post-treatment",
-        "Blood Derived Liquid Biopsy",
-        "Blood Derived Normal",
-        "Body Fluid",
-        "Bone Marrow Normal",
-        "Buccal Cell Normal",
-        "Cell",
-        "Cell Line Derived Xenograft Tissue",
-        "Cell Lines",
-        "Control Analyte",
-        "DNA",
-        "EBV Immortalized Normal",
-        "Expanded Next Generation Cancer Model",
-        "FFPE Recurrent",
-        "FFPE Scrolls",
-        "Fibroblasts from Bone Marrow Normal",
-        "GenomePlex (Rubicon) Amplified DNA",
-        "Granulocytes",
-        "Human Tumor Original Cells",
-        "In Situ Neoplasms",
-        "Lymphoid Normal",
-        "Metastatic",
-        "Mixed Adherent Suspension",
-        "Mononuclear Cells from Bone Marrow Normal",
-        "Neoplasms of Uncertain and Unknown Behavior",
-        "Next Generation Cancer Model",
-        "Next Generation Cancer Model Expanded Under Non-conforming Conditions",
-        "Not Allowed To Collect",
-        "Not Reported",
-        "Pleural Effusion",
-        "Post neo-adjuvant therapy",
-        "Primary Blood Derived Cancer - Bone Marrow",
-        "Primary Blood Derived Cancer - Peripheral Blood",
-        "Primary Tumor",
-        "Primary Xenograft Tissue",
-        "RNA",
-        "Recurrent Blood Derived Cancer - Bone Marrow",
-        "Recurrent Blood Derived Cancer - Peripheral Blood",
-        "Recurrent Tumor",
-        "Repli-G (Qiagen) DNA",
-        "Repli-G X (Qiagen) DNA",
-        "Saliva",
-        "Slides",
-        "Solid Tissue Normal",
-        "Tissue",
-        "Total RNA",
-        "Tumor",
-        "Tumor Adjacent Normal - Post Neo-adjuvant Therapy",
-        "Unknown",
-        "Whole Animal",
-        "Whole Blood",
-        "Xenograft Tissue"
+      "oneOf": [
+        {
+          "const": "Additional - New Primary",
+          "description": "A biospecimen collected from a new primary malignancy that arose in a patient in addition to a previously diagnosed primary tumor.",
+          "title": "Additional - New Primary"
+        },
+        {
+          "const": "Additional Metastatic",
+          "description": "A biospecimen derived from an additional metastatic tumor site, collected separately from the first-sampled metastatic lesion.",
+          "title": "Additional Metastatic"
+        },
+        {
+          "const": "Analyte",
+          "description": "A substance or chemical constituent extracted or purified from a biospecimen that serves as the target of an analytical procedure, such as a nucleic acid or protein preparation.",
+          "title": "Analyte"
+        },
+        {
+          "const": "Benign Neoplasms",
+          "description": "A neoplasm that lacks the morphologic features of malignancy, such as severe cytologic atypia or tumor cell necrosis, and remains confined to its site of origin without metastasizing.",
+          "title": "Benign Neoplasms"
+        },
+        {
+          "const": "Blood Buffy Coat",
+          "description": "The fraction of an anticoagulated blood sample that contains most of the white blood cells and platelets following density gradient centrifugation of whole blood.",
+          "title": "Blood Buffy Coat"
+        },
+        {
+          "const": "Blood Clot",
+          "description": "A semisolid gelatinous mass of coagulated blood consisting of red blood cells, white blood cells, and platelets entrapped in a fibrin network.",
+          "title": "Blood Clot"
+        },
+        {
+          "const": "Blood Derived Cancer - Bone Marrow",
+          "description": "A bone marrow specimen collected from a subject that has been diagnosed with a hematologic (blood-derived) malignancy.",
+          "title": "Blood Derived Cancer - Bone Marrow"
+        },
+        {
+          "const": "Blood Derived Cancer - Bone Marrow; Post-treatment",
+          "description": "A bone marrow specimen collected from a subject with a hematologic malignancy after the subject has received treatment.",
+          "title": "Blood Derived Cancer - Bone Marrow; Post-treatment"
+        },
+        {
+          "const": "Blood Derived Cancer - Peripheral Blood",
+          "description": "A peripheral whole blood specimen collected from a subject that has been diagnosed with a hematologic (blood-derived) malignancy.",
+          "title": "Blood Derived Cancer - Peripheral Blood"
+        },
+        {
+          "const": "Blood Derived Cancer - Peripheral Blood; Post-treatment",
+          "description": "A peripheral whole blood specimen collected from a subject with a hematologic malignancy after the subject has received treatment.",
+          "title": "Blood Derived Cancer - Peripheral Blood; Post-treatment"
+        },
+        {
+          "const": "Blood Derived Liquid Biopsy",
+          "description": "A blood-based liquid biopsy specimen used to sample circulating tumor cells, cell-free nucleic acids, or other tumor-derived material without a solid tissue biopsy.",
+          "title": "Blood Derived Liquid Biopsy"
+        },
+        {
+          "const": "Blood Derived Normal",
+          "description": "A peripheral blood specimen collected from a subject that is used as a source of germline (non-tumor) DNA or as a matched normal control for genomic comparisons.",
+          "title": "Blood Derived Normal"
+        },
+        {
+          "const": "Body Fluid",
+          "description": "A liquid substance derived from the body, such as blood, urine, cerebrospinal fluid, or pleural effusion, that is collected as a biospecimen.",
+          "title": "Body Fluid"
+        },
+        {
+          "const": "Bone Marrow Normal",
+          "description": "A bone marrow specimen collected from a subject that does not contain malignant cells and is used as a normal reference sample.",
+          "title": "Bone Marrow Normal"
+        },
+        {
+          "const": "Buccal Cell Normal",
+          "description": "A sample of normal (non-tumor) cells collected by scraping or swabbing the inside of a subject's cheek, commonly used as a source of germline DNA.",
+          "title": "Buccal Cell Normal"
+        },
+        {
+          "const": "Cell",
+          "description": "The smallest unit of living structure capable of independent existence, composed of a membrane-enclosed mass of protoplasm containing a nucleus or nucleoid.",
+          "title": "Cell"
+        },
+        {
+          "const": "Cell Line Derived Xenograft Tissue",
+          "description": "A biospecimen derived from tissue that developed after a laboratory cell line was implanted and grown in a non-human host organism.",
+          "title": "Cell Line Derived Xenograft Tissue"
+        },
+        {
+          "const": "Cell Lines",
+          "description": "A permanently established cell culture that will proliferate indefinitely given appropriate fresh medium and growth space.",
+          "title": "Cell Lines"
+        },
+        {
+          "const": "Control Analyte",
+          "description": "A biospecimen or analyte that is used as a comparator or reference against an experimental sample.",
+          "title": "Control Analyte"
+        },
+        {
+          "const": "DNA",
+          "description": "A long, linear, double-stranded polymer of nucleotides attached to a deoxyribose backbone that carries an organism's genetic information; used here to denote a specimen consisting of extracted DNA.",
+          "title": "DNA"
+        },
+        {
+          "const": "EBV Immortalized Normal",
+          "description": "A biospecimen consisting of normal lymphocytes that have been infected in vitro with Epstein-Barr virus (EBV) and cultured to establish an indefinitely proliferating cell line.",
+          "title": "EBV Immortalized Normal"
+        },
+        {
+          "const": "Expanded Next Generation Cancer Model",
+          "description": "A next generation cancer model that has been expanded using tissue culture or other propagation methods.",
+          "title": "Expanded Next Generation Cancer Model"
+        },
+        {
+          "const": "FFPE Recurrent",
+          "description": "A formalin-fixed, paraffin-embedded tissue sample derived from tissue isolated from a subject with recurrent disease.",
+          "title": "FFPE Recurrent"
+        },
+        {
+          "const": "FFPE Scrolls",
+          "description": "A formalin-fixed, paraffin-embedded tissue sample that has been cut on a microtome into a thin section that rolls up on itself, forming a scroll.",
+          "title": "FFPE Scrolls"
+        },
+        {
+          "const": "Fibroblasts from Bone Marrow Normal",
+          "description": "Fibroblast cells isolated from a normal (non-malignant) bone marrow specimen.",
+          "title": "Fibroblasts from Bone Marrow Normal"
+        },
+        {
+          "const": "GenomePlex (Rubicon) Amplified DNA",
+          "description": "A DNA specimen that has been amplified using the GenomePlex (Rubicon Genomics) whole genome amplification method.",
+          "title": "GenomePlex (Rubicon) Amplified DNA"
+        },
+        {
+          "const": "Granulocytes",
+          "description": "A type of leukocyte with a multilobed nucleus and cytoplasmic granules, subdivided into eosinophils, basophils, and neutrophils based on the staining properties of their granules.",
+          "title": "Granulocytes"
+        },
+        {
+          "const": "Human Tumor Original Cells",
+          "description": "A sample comprised of cells that were isolated from a human tumor and have not been cultured or expanded.",
+          "title": "Human Tumor Original Cells"
+        },
+        {
+          "const": "In Situ Neoplasms",
+          "description": "Neoplasms confined to the site of origin without invasion beyond the basement membrane or into surrounding tissue, such as carcinoma in situ.",
+          "title": "In Situ Neoplasms"
+        },
+        {
+          "const": "Lymphoid Normal",
+          "description": "A specimen of normal (non-malignant) lymphoid tissue or cells used as a reference or control sample.",
+          "title": "Lymphoid Normal"
+        },
+        {
+          "const": "Metastatic",
+          "description": "A term referring to the clinical or pathologic observation of a tumor extension from its original site of growth to another anatomic site.",
+          "title": "Metastatic"
+        },
+        {
+          "const": "Mixed Adherent Suspension",
+          "description": "A sample comprised of a mixture of cells or clumps of cells, which may have been isolated from normal or tumor tissue, that are maintained together in a suspension culture.",
+          "title": "Mixed Adherent Suspension"
+        },
+        {
+          "const": "Mononuclear Cells from Bone Marrow Normal",
+          "description": "A biological sample containing mononuclear cells isolated from a normal (non-malignant) bone marrow specimen.",
+          "title": "Mononuclear Cells from Bone Marrow Normal"
+        },
+        {
+          "const": "Neoplasms of Uncertain and Unknown Behavior",
+          "description": "Neoplasms that, on morphologic grounds, cannot be classified with certainty as benign or malignant.",
+          "title": "Neoplasms of Uncertain and Unknown Behavior"
+        },
+        {
+          "const": "Next Generation Cancer Model",
+          "description": "An approach to cancer modeling that utilizes clinical data as well as the genomic and transcriptomic profiles of the parent tumor, metastases, if present, and case-matched normal tissues from individual patients.",
+          "title": "Next Generation Cancer Model"
+        },
+        {
+          "const": "Next Generation Cancer Model Expanded Under Non-conforming Conditions",
+          "description": "A next generation cancer model that has been expanded using unconventional or non-standard culturing methods.",
+          "title": "Next Generation Cancer Model Expanded Under Non-conforming Conditions"
+        },
+        {
+          "const": "Not Allowed To Collect",
+          "description": "An indicator that specifies that a biospecimen collection event was not permitted.",
+          "title": "Not Allowed To Collect"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Pleural Effusion",
+          "description": "Increased amounts of fluid within the pleural cavity, usually caused by lung infections, congestive heart failure, pleural or lung tumors, connective tissue disorders, or trauma.",
+          "title": "Pleural Effusion"
+        },
+        {
+          "const": "Post neo-adjuvant therapy",
+          "description": "A biospecimen collected from a subject after treatment with a neoadjuvant therapeutic agent.",
+          "title": "Post neo-adjuvant therapy"
+        },
+        {
+          "const": "Primary Blood Derived Cancer - Bone Marrow",
+          "description": "A bone marrow specimen collected from a subject at the time of initial diagnosis of a hematologic (blood-derived) malignancy, prior to treatment.",
+          "title": "Primary Blood Derived Cancer - Bone Marrow"
+        },
+        {
+          "const": "Primary Blood Derived Cancer - Peripheral Blood",
+          "description": "A peripheral whole blood specimen collected from a subject at the time of initial diagnosis of a hematologic malignancy, prior to treatment.",
+          "title": "Primary Blood Derived Cancer - Peripheral Blood"
+        },
+        {
+          "const": "Primary Tumor",
+          "description": "A tumor specimen collected from the anatomic site where the cancer originated, as opposed to a metastatic or recurrent site.",
+          "title": "Primary Tumor"
+        },
+        {
+          "const": "Primary Xenograft Tissue",
+          "description": "Tissue derived from a patient's tumor that has been directly implanted and grown in a non-human host organism without prior in vitro culturing.",
+          "title": "Primary Xenograft Tissue"
+        },
+        {
+          "const": "RNA",
+          "description": "A biospecimen created to contain an isolated or enriched ribonucleic acid (RNA) sample.",
+          "title": "RNA"
+        },
+        {
+          "const": "Recurrent Blood Derived Cancer - Bone Marrow",
+          "description": "A bone marrow specimen collected from a subject at the time of relapse or recurrence of a hematologic malignancy.",
+          "title": "Recurrent Blood Derived Cancer - Bone Marrow"
+        },
+        {
+          "const": "Recurrent Blood Derived Cancer - Peripheral Blood",
+          "description": "A peripheral whole blood specimen collected from a subject at the time of relapse or recurrence of a hematologic malignancy.",
+          "title": "Recurrent Blood Derived Cancer - Peripheral Blood"
+        },
+        {
+          "const": "Recurrent Tumor",
+          "description": "A tumor specimen collected after the reemergence of cancer at the original or a related site following a period of remission.",
+          "title": "Recurrent Tumor"
+        },
+        {
+          "const": "Repli-G (Qiagen) DNA",
+          "description": "A genomic DNA specimen that has been amplified from a limited-quantity sample using the REPLI-g (Qiagen) whole genome amplification technology.",
+          "title": "Repli-G (Qiagen) DNA"
+        },
+        {
+          "const": "Repli-G X (Qiagen) DNA",
+          "description": "A genomic DNA specimen amplified from an ultra-low-input sample using the REPLI-g X (Qiagen) whole genome amplification kit, designed for single-cell or trace-quantity starting material.",
+          "title": "Repli-G X (Qiagen) DNA"
+        },
+        {
+          "const": "Saliva",
+          "description": "The watery fluid in the mouth produced by the salivary glands that moistens food to aid digestion and helps protect the mouth against infection.",
+          "title": "Saliva"
+        },
+        {
+          "const": "Slides",
+          "description": "A biospecimen consisting of a tissue section or cell preparation mounted on a glass slide for microscopic examination.",
+          "title": "Slides"
+        },
+        {
+          "const": "Solid Tissue Normal",
+          "description": "A specimen of morphologically normal solid tissue collected from a subject, typically used as a matched normal control for a tumor specimen.",
+          "title": "Solid Tissue Normal"
+        },
+        {
+          "const": "Tissue",
+          "description": "An anatomical structure consisting of similarly specialized cells and intercellular matrix, aggregated according to genetically determined spatial relationships, that performs a specific function.",
+          "title": "Tissue"
+        },
+        {
+          "const": "Total RNA",
+          "description": "A biological sample comprised of all of the RNA collected from an experimental subject.",
+          "title": "Total RNA"
+        },
+        {
+          "const": "Tumor",
+          "description": "An abnormal mass of tissue that results from excessive cell division; used broadly to denote a neoplasm, which may be benign or malignant.",
+          "title": "Tumor"
+        },
+        {
+          "const": "Tumor Adjacent Normal - Post Neo-adjuvant Therapy",
+          "description": "A specimen of morphologically normal tissue collected from the area immediately surrounding a tumor, obtained from a subject after treatment with a neoadjuvant therapeutic.",
+          "title": "Tumor Adjacent Normal - Post Neo-adjuvant Therapy"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "Whole Animal",
+          "description": "Referring to the entire body of an experimental animal; used when a biospecimen consists of or is derived from an entire organism.",
+          "title": "Whole Animal"
+        },
+        {
+          "const": "Whole Blood",
+          "description": "Blood that has not been separated into its various components, other than the addition of an anticoagulant.",
+          "title": "Whole Blood"
+        },
+        {
+          "const": "Xenograft Tissue",
+          "description": "Tissue derived from human or animal cells or tumor material that has been transplanted into and grown within a different (non-human) host organism.",
+          "title": "Xenograft Tissue"
+        }
       ],
       "title": "Biospecimen Type"
     },
     "BiospecimenTypeCategory": {
       "description": "The general category of material that forms the biospecimen sample, per NCI caDSR CDE 12445832 (Specimen Material Category). See Biospecimen Type for finer-grained specimen classification (e.g. specific analyte types).",
-      "enum": [
-        "Ascites",
-        "Blood",
-        "Body Fluid or Substance",
-        "Bone Marrow",
-        "Cell Line",
-        "Cells",
-        "Central Nervous System",
-        "DNA",
-        "Mouth Rinse",
-        "Not Reported",
-        "RNA",
-        "Saliva",
-        "Skin",
-        "Sputum",
-        "Stool",
-        "Tissue",
-        "Unknown",
-        "Urine",
-        "Xenograft"
+      "oneOf": [
+        {
+          "const": "Ascites",
+          "description": "A biospecimen of ascitic fluid.",
+          "title": "Ascites"
+        },
+        {
+          "const": "Blood",
+          "description": "A small volume of blood removed for testing or storage.",
+          "title": "Blood"
+        },
+        {
+          "const": "Body Fluid or Substance",
+          "description": "Material produced by living organisms; a necessary constituent of, or product of, an organismal process.",
+          "title": "Body Fluid or Substance"
+        },
+        {
+          "const": "Bone Marrow",
+          "description": "A biological sample containing components collected from bone marrow of an experimental subject.",
+          "title": "Bone Marrow"
+        },
+        {
+          "const": "Cell Line",
+          "description": "A permanently established cell culture that will proliferate indefinitely given appropriate fresh medium and space.",
+          "title": "Cell Line"
+        },
+        {
+          "const": "Cells",
+          "description": "A biospecimen comprised of purified or partially-purified cells.",
+          "title": "Cells"
+        },
+        {
+          "const": "Central Nervous System",
+          "description": "The part of the nervous system that consists of the brain, spinal cord, and meninges.",
+          "title": "Central Nervous System"
+        },
+        {
+          "const": "DNA",
+          "description": "A biospecimen consisting of extracted deoxyribonucleic acid (DNA).",
+          "title": "DNA"
+        },
+        {
+          "const": "Mouth Rinse",
+          "description": "A sample consisting of biological material from the buccal cavity, collected by introducing a solution into the mouth, swishing, and collecting the rinse.",
+          "title": "Mouth Rinse"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "RNA",
+          "description": "A biospecimen consisting of isolated or enriched ribonucleic acid (RNA).",
+          "title": "RNA"
+        },
+        {
+          "const": "Saliva",
+          "description": "The watery fluid in the mouth produced by the salivary glands that moistens food to aid digestion and helps protect the mouth against infection.",
+          "title": "Saliva"
+        },
+        {
+          "const": "Skin",
+          "description": "An organ that constitutes the external surface of the body, consisting of the epidermis, dermis, and skin appendages.",
+          "title": "Skin"
+        },
+        {
+          "const": "Sputum",
+          "description": "A respiratory biospecimen obtained via expectoration.",
+          "title": "Sputum"
+        },
+        {
+          "const": "Stool",
+          "description": "Portion of semisolid bodily waste discharged through the anus.",
+          "title": "Stool"
+        },
+        {
+          "const": "Tissue",
+          "description": "A piece of tissue removed from an organism for examination, analysis, or propagation.",
+          "title": "Tissue"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "Urine",
+          "description": "A biospecimen obtained from urine.",
+          "title": "Urine"
+        },
+        {
+          "const": "Xenograft",
+          "description": "A biospecimen derived from the culturing of a derived cell line in a non-human organism.",
+          "title": "Xenograft"
+        }
       ],
       "title": "Biospecimen Type Category"
     },
     "DiseaseType": {
       "description": "The type of tumor associated with the individual, biospecimen, or model. Multiple values permitted, comma separated.",
       "items": {
-        "enum": [
-          "Acinar Cell Neoplasms",
-          "Adenomas and Adenocarcinomas",
-          "Adnexal and Skin Appendage Neoplasms",
-          "Basal Cell Neoplasms",
-          "Blood Vessel Tumors",
-          "Complex Mixed and Stromal Neoplasms",
-          "Cystic; Mucinous and Serous Neoplasms",
-          "Ductal and Lobular Neoplasms",
-          "Epithelial Neoplasms; NOS",
-          "Fibroepithelial Neoplasms",
-          "Fibromatous Neoplasms",
-          "Germ Cell Neoplasms",
-          "Giant Cell Tumors",
-          "Gliomas",
-          "Granular Cell Tumors and Alveolar Soft Part Sarcomas",
-          "Immunoproliferative Diseases",
-          "Leukemias",
-          "Lipomatous Neoplasms",
-          "Lymphatic Vessel Tumors",
-          "Mast Cell Neoplasm",
-          "Meningiomas",
-          "Mesothelial Neoplasms",
-          "Miscellaneous Bone Tumors",
-          "Miscellaneous Tumors",
-          "Mucoepidermoid Neoplasms",
-          "Myelodysplastic Syndromes",
-          "Myomatous Neoplasms",
-          "Myxomatous Neoplasms",
-          "Neoplasms; NOS",
-          "Nerve Sheath Tumors",
-          "Neuroepitheliomatous Neoplasms",
-          "Nevi and Melanomas",
-          "Not Applicable",
-          "Not Otherwise Specified",
-          "Not Reported",
-          "Odontogenic Tumors",
-          "Osseous and Chondromatous Neoplasms",
-          "Paragangliomas and Glomus Tumors",
-          "Plasma Cell Neoplasm",
-          "Soft Tissue Tumors and Sarcomas; NOS",
-          "Squamous Cell Neoplasms",
-          "Synovial-like Neoplasms",
-          "Thymic Epithelial Neoplasms",
-          "Transitional Cell Papillomas and Carcinomas",
-          "Trophoblastic neoplasms",
-          "Unknown"
+        "oneOf": [
+          {
+            "const": "Acinar Cell Neoplasms",
+            "description": "A neoplasm with acinar cell differentiation, arising from the secretory cells of exocrine glands such as the pancreas, salivary glands, or lungs.",
+            "title": "Acinar Cell Neoplasms"
+          },
+          {
+            "const": "Adenomas and Adenocarcinomas",
+            "description": "A neoplasm arising from or exhibiting the features of glandular epithelium; encompasses a broad morphological category including adenomas, adenocarcinomas, and related glandular tumors.",
+            "title": "Adenomas and Adenocarcinomas"
+          },
+          {
+            "const": "Adnexal and Skin Appendage Neoplasms",
+            "description": "A neoplasm arising from skin appendage structures, including hair follicles, sebaceous glands, and eccrine or apocrine sweat glands.",
+            "title": "Adnexal and Skin Appendage Neoplasms"
+          },
+          {
+            "const": "Basal Cell Neoplasms",
+            "description": "A neoplastic proliferation of basal cells in the epidermis or other anatomic sites (most frequently the salivary glands); the epidermal proliferation results in basal cell carcinomas, while the salivary gland proliferation can be benign (basal cell adenoma) or malignant (basal cell adenocarcinoma).",
+            "title": "Basal Cell Neoplasms"
+          },
+          {
+            "const": "Blood Vessel Tumors",
+            "description": "An ICD-O-3 morphology category comprising benign and malignant neoplasms that arise from blood vessels, such as hemangioma, hemangioendothelioma, and angiosarcoma.",
+            "title": "Blood Vessel Tumors"
+          },
+          {
+            "const": "Complex Mixed and Stromal Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms with complex mixed epithelial and stromal or mesenchymal components, such as adenomyoma, adenofibroma, and mixed mesodermal (Mullerian) tumors.",
+            "title": "Complex Mixed and Stromal Neoplasms"
+          },
+          {
+            "const": "Cystic; Mucinous and Serous Neoplasms",
+            "description": "A benign or malignant neoplasm that contains a single or multiple cystic spaces. Examples include cystadenoma, mucinous cystadenocarcinoma, and serous cystadenocarcinoma.",
+            "title": "Cystic; Mucinous and Serous Neoplasms"
+          },
+          {
+            "const": "Ductal and Lobular Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms that arise from the ductal or lobular epithelium of glandular organs, most commonly the breast, including ductal carcinoma in situ, invasive ductal carcinoma, and lobular carcinoma.",
+            "title": "Ductal and Lobular Neoplasms"
+          },
+          {
+            "const": "Epithelial Neoplasms; NOS",
+            "description": "A neoplasm derived from epithelial cells, the cells lining the surfaces and cavities of the body.",
+            "title": "Epithelial Neoplasms; NOS"
+          },
+          {
+            "const": "Fibroepithelial Neoplasms",
+            "description": "A benign, borderline, or malignant neoplasm characterized by the presence of an epithelial and a fibrous component. Representative examples are fibroadenoma and phyllodes tumor.",
+            "title": "Fibroepithelial Neoplasms"
+          },
+          {
+            "const": "Fibromatous Neoplasms",
+            "description": "A poorly circumscribed neoplasm arising from the soft tissues, characterized by the presence of spindle-shaped fibroblasts and an infiltrative growth pattern.",
+            "title": "Fibromatous Neoplasms"
+          },
+          {
+            "const": "Germ Cell Neoplasms",
+            "description": "A neoplasm arising from germ cells, the primordial cells that give rise to eggs and sperm.",
+            "title": "Germ Cell Neoplasms"
+          },
+          {
+            "const": "Giant Cell Tumors",
+            "description": "A neoplasm characterized by the presence of multinucleated giant cells intermixed with mononuclear stromal cells.",
+            "title": "Giant Cell Tumors"
+          },
+          {
+            "const": "Gliomas",
+            "description": "A neoplasm arising from glial cells of the central nervous system, including astrocytes, oligodendrocytes, and ependymal cells.",
+            "title": "Gliomas"
+          },
+          {
+            "const": "Granular Cell Tumors and Alveolar Soft Part Sarcomas",
+            "description": "An ICD-O-3 morphology category comprising granular cell tumors, which are composed of cells with abundant granular eosinophilic cytoplasm, and alveolar soft part sarcoma, a rare malignant soft tissue neoplasm with a distinctive alveolar growth pattern.",
+            "title": "Granular Cell Tumors and Alveolar Soft Part Sarcomas"
+          },
+          {
+            "const": "Immunoproliferative Diseases",
+            "description": "A category of disorders characterized by the abnormal, uncontrolled proliferation of cells of the immune system, including conditions such as heavy chain disease and Waldenstrom macroglobulinemia.",
+            "title": "Immunoproliferative Diseases"
+          },
+          {
+            "const": "Leukemias",
+            "description": "A malignant clonal hematologic disorder involving hematopoietic stem cells, characterized by the presence of primitive or atypical myeloid or lymphoid cells in the bone marrow and blood.",
+            "title": "Leukemias"
+          },
+          {
+            "const": "Lipomatous Neoplasms",
+            "description": "A neoplasm arising from adipose (fat) tissue, ranging from benign lipomas to malignant liposarcomas.",
+            "title": "Lipomatous Neoplasms"
+          },
+          {
+            "const": "Lymphatic Vessel Tumors",
+            "description": "A benign or malignant neoplasm arising from the lymphatic vessels.",
+            "title": "Lymphatic Vessel Tumors"
+          },
+          {
+            "const": "Mast Cell Neoplasm",
+            "description": "A heterogeneous group of disorders characterized by the abnormal growth and accumulation of mast cells in one or more organ systems; most variants of mast cell neoplasms are clonal disorders. (WHO, 2001)",
+            "title": "Mast Cell Neoplasm"
+          },
+          {
+            "const": "Meningiomas",
+            "description": "A usually benign neoplasm arising from the meninges, the membranes that cover and protect the brain and spinal cord.",
+            "title": "Meningiomas"
+          },
+          {
+            "const": "Mesothelial Neoplasms",
+            "description": "A neoplasm arising from mesothelial cells, which line the body cavities including the pleura, peritoneum, and pericardium.",
+            "title": "Mesothelial Neoplasms"
+          },
+          {
+            "const": "Miscellaneous Bone Tumors",
+            "description": "An ICD-O-3 morphology category comprising bone-derived neoplasms that do not fit into the major osseous, chondromatous, or fibrous tumor categories, such as adamantinoma of long bones and chordoma.",
+            "title": "Miscellaneous Bone Tumors"
+          },
+          {
+            "const": "Miscellaneous Tumors",
+            "description": "An ICD-O-3 morphology category comprising a heterogeneous group of neoplasms that do not fit into other defined histologic categories.",
+            "title": "Miscellaneous Tumors"
+          },
+          {
+            "const": "Mucoepidermoid Neoplasms",
+            "description": "Neoplasms morphologically characterized by the presence of cuboidal mucous cells, goblet-like mucous cells, squamoid cells, cystic changes, and a fibrotic stromal formation; they can occur in several anatomic sites, including the parotid gland, oral cavity, paranasal sinus, skin, breast, lung, larynx, and lacrimal ducts.",
+            "title": "Mucoepidermoid Neoplasms"
+          },
+          {
+            "const": "Myelodysplastic Syndromes",
+            "description": "A heterogeneous group of clonal hematopoietic stem cell disorders characterized by ineffective blood cell production, peripheral blood cytopenias, and risk of progression to acute myeloid leukemia.",
+            "title": "Myelodysplastic Syndromes"
+          },
+          {
+            "const": "Myomatous Neoplasms",
+            "description": "A neoplasm arising from or exhibiting differentiation toward muscle tissue, encompassing tumors of smooth, skeletal, or cardiac muscle.",
+            "title": "Myomatous Neoplasms"
+          },
+          {
+            "const": "Myxomatous Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising benign and malignant neoplasms characterized by an abundant myxoid (mucin-rich) stroma, such as myxoma and myxosarcoma.",
+            "title": "Myxomatous Neoplasms"
+          },
+          {
+            "const": "Neoplasms; NOS",
+            "description": "An abnormal tissue growth resulting from uncontrolled and progressive cell proliferation; may be benign or malignant.",
+            "title": "Neoplasms; NOS"
+          },
+          {
+            "const": "Nerve Sheath Tumors",
+            "description": "A benign or malignant neoplasm arising from the perineural cells in the sheaths surrounding the nerves. Representative examples include neurofibroma, schwannoma, and malignant peripheral nerve sheath tumor.",
+            "title": "Nerve Sheath Tumors"
+          },
+          {
+            "const": "Neuroepitheliomatous Neoplasms",
+            "description": "A neoplasm of the nervous system that arises from the neuroepithelial tissues. Representative examples include astrocytic tumors, oligodendroglial tumors, ependymal tumors, and primitive neuroectodermal tumors.",
+            "title": "Neuroepitheliomatous Neoplasms"
+          },
+          {
+            "const": "Nevi and Melanomas",
+            "description": "A neoplasm arising from melanocytes, the pigment-producing cells found primarily in the skin and eye; includes both benign lesions (nevi) and malignant melanomas.",
+            "title": "Nevi and Melanomas"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Determination of a value is not relevant in the current context.",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Not Otherwise Specified",
+            "description": "A term used to indicate that a specific type or category is not more precisely described or classified.",
+            "title": "Not Otherwise Specified"
+          },
+          {
+            "const": "Not Reported",
+            "description": "Not provided or available at the time of data submission.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "Odontogenic Tumors",
+            "description": "A neoplasm arising from tissues involved in tooth formation, including enamel organ, dental papilla, and dental follicle, most commonly arising in the jaw.",
+            "title": "Odontogenic Tumors"
+          },
+          {
+            "const": "Osseous and Chondromatous Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms of bone (osseous) and cartilage (chondromatous) origin, such as osteoma, osteosarcoma, chondroma, and chondrosarcoma.",
+            "title": "Osseous and Chondromatous Neoplasms"
+          },
+          {
+            "const": "Paragangliomas and Glomus Tumors",
+            "description": "A neoplasm arising from paraganglia, specialized clusters of neuroendocrine cells that are part of the autonomic nervous system, located at various sites outside the adrenal medulla.",
+            "title": "Paragangliomas and Glomus Tumors"
+          },
+          {
+            "const": "Plasma Cell Neoplasm",
+            "description": "A neoplasm characterized by the clonal proliferation of plasma cells, the antibody-secreting terminally differentiated B-cells.",
+            "title": "Plasma Cell Neoplasm"
+          },
+          {
+            "const": "Soft Tissue Tumors and Sarcomas; NOS",
+            "description": "A neoplasm arising from the non-epithelial, non-osseous supporting tissues of the body, including fat, fibrous tissue, muscle, peripheral nerves, and blood and lymph vessels.",
+            "title": "Soft Tissue Tumors and Sarcomas; NOS"
+          },
+          {
+            "const": "Squamous Cell Neoplasms",
+            "description": "A neoplasm arising from or exhibiting the features of squamous epithelium, ranging from benign squamous papillomas to squamous cell carcinomas.",
+            "title": "Squamous Cell Neoplasms"
+          },
+          {
+            "const": "Synovial-like Neoplasms",
+            "description": "A neoplasm arising from the synovial tissue lining joint cavities, tendon sheaths, and bursae.",
+            "title": "Synovial-like Neoplasms"
+          },
+          {
+            "const": "Thymic Epithelial Neoplasms",
+            "description": "A neoplasm arising from the epithelial cells of the thymus gland, spanning a spectrum from thymoma to thymic carcinoma.",
+            "title": "Thymic Epithelial Neoplasms"
+          },
+          {
+            "const": "Transitional Cell Papillomas and Carcinomas",
+            "description": "An ICD-O-3 morphology category comprising benign transitional cell papillomas and malignant transitional cell (urothelial) carcinomas, which typically arise from the transitional epithelium lining the urinary tract.",
+            "title": "Transitional Cell Papillomas and Carcinomas"
+          },
+          {
+            "const": "Trophoblastic neoplasms",
+            "description": "A group of pregnancy-related proliferative disorders including non-neoplastic conditions and trophoblastic neoplasms such as invasive hydatidiform mole, gestational choriocarcinoma, and epithelioid trophoblastic tumor.",
+            "title": "Trophoblastic neoplasms"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          }
         ],
         "type": "string"
       },
@@ -1604,18 +2424,62 @@
     },
     "LastKnownDiseaseStatus": {
       "description": "Text term that describes the last known disease status of the individual, biospecimen donor, or model.",
-      "enum": [
-        "Biochemical evidence of disease without structural correlate",
-        "Distant Metastasis",
-        "Localized Disease",
-        "New Tumor Event",
-        "Not Allowed To Collect",
-        "Not Applicable",
-        "Not Reported",
-        "Regional Disease",
-        "Tumor Free",
-        "Unknown",
-        "With Tumor"
+      "oneOf": [
+        {
+          "const": "Biochemical evidence of disease without structural correlate",
+          "description": "An indication that biochemical markers of a disease are present but morphological markers are absent.",
+          "title": "Biochemical evidence of disease without structural correlate"
+        },
+        {
+          "const": "Distant Metastasis",
+          "description": "The presence of cancer cells that have spread from the primary tumor site and been detected at a distal anatomic site.",
+          "title": "Distant Metastasis"
+        },
+        {
+          "const": "Localized Disease",
+          "description": "A disease that is confined to a specific organ or tissue and has not spread to other anatomic sites.",
+          "title": "Localized Disease"
+        },
+        {
+          "const": "New Tumor Event",
+          "description": "The presence of a primary, recurrent or metastatic neoplasm which has not been previously noted.",
+          "title": "New Tumor Event"
+        },
+        {
+          "const": "Not Allowed To Collect",
+          "description": "An indication that specifies that a collection event was not permitted.",
+          "title": "Not Allowed To Collect"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Regional Disease",
+          "description": "A disease or condition that extends beyond the site of origin and spreads into adjacent tissues and regional lymph nodes.",
+          "title": "Regional Disease"
+        },
+        {
+          "const": "Tumor Free",
+          "description": "There is no evidence of a tumor in the individual.",
+          "title": "Tumor Free"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        },
+        {
+          "const": "With Tumor",
+          "description": "There is evidence of a tumor in an individual.",
+          "title": "With Tumor"
+        }
       ],
       "title": "Last Known Disease Status"
     },
@@ -1643,10 +2507,22 @@
     },
     "Sex": {
       "description": "Biological sex associated with the individual, biospecimen donor, or model.",
-      "enum": [
-        "Female",
-        "Male",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Female",
+          "description": "An individual who belongs to the sex that normally produces ova.",
+          "title": "Female"
+        },
+        {
+          "const": "Male",
+          "description": "An individual who belongs to the sex that normally produces sperm.",
+          "title": "Male"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Sex"
     },
@@ -1659,39 +2535,167 @@
     "Species": {
       "description": "The species of origin corresponding to the model, or from which the biospecimen originates.",
       "items": {
-        "enum": [
-          "African Bush Elephant",
-          "Armadillo",
-          "Asian Elephant",
-          "Boar",
-          "Candida albicans",
-          "Cat",
-          "Chicken",
-          "Cow",
-          "Dog",
-          "Escherichia coli",
-          "Fruit Fly",
-          "Guinea Pig",
-          "Horse",
-          "Human",
-          "Human Cell Line",
-          "Human Patient",
-          "Macaca nemestrina",
-          "Mouse",
-          "Multispecies",
-          "Not Applicable",
-          "Opossum",
-          "Rabbit",
-          "Rat",
-          "Rhesus monkey",
-          "Schizosaccharomyces pombe",
-          "Sheep",
-          "Trichoplax adhaerens",
-          "Unknown",
-          "Unspecified",
-          "Worm",
-          "Yeast",
-          "Zebrafish"
+        "oneOf": [
+          {
+            "const": "African Bush Elephant",
+            "description": "The African bush elephant (Loxodonta africana), the largest living terrestrial animal, native to sub-Saharan Africa; used as a source organism in comparative and veterinary research.",
+            "title": "African Bush Elephant"
+          },
+          {
+            "const": "Armadillo",
+            "description": "Any of several small, burrowing, chiefly nocturnal mammals with a body covered with strong horny plates.",
+            "title": "Armadillo"
+          },
+          {
+            "const": "Asian Elephant",
+            "description": "The Asian elephant (Elephas maximus), native to South and Southeast Asia; used as a source organism in comparative and veterinary research.",
+            "title": "Asian Elephant"
+          },
+          {
+            "const": "Boar",
+            "description": "The wild boar (Sus scrofa), the wild ancestor of the domestic pig; used as a source organism in comparative and veterinary research.",
+            "title": "Boar"
+          },
+          {
+            "const": "Candida albicans",
+            "description": "An opportunistic pathogenic yeast, Candida albicans, commonly used as a model organism in fungal biology and infection research.",
+            "title": "Candida albicans"
+          },
+          {
+            "const": "Cat",
+            "description": "The domesticated feline mammal, Felis catus, which is kept as a house pet.",
+            "title": "Cat"
+          },
+          {
+            "const": "Chicken",
+            "description": "The common domestic fowl, Gallus gallus.",
+            "title": "Chicken"
+          },
+          {
+            "const": "Cow",
+            "description": "Domesticated ungulates that are raised for beef, dairy products, and leather, and used for labor.",
+            "title": "Cow"
+          },
+          {
+            "const": "Dog",
+            "description": "The domestic dog, Canis familiaris.",
+            "title": "Dog"
+          },
+          {
+            "const": "Escherichia coli",
+            "description": "A common, gram negative gut bacterium that has been studied intensively by geneticists because of its small genome size, normal lack of pathogenicity, and ease of growth in the laboratory.",
+            "title": "Escherichia coli"
+          },
+          {
+            "const": "Fruit Fly",
+            "description": "Drosophila melanogaster, commonly known as the fruit fly, a small dipteran insect that has been extensively used in genetic and developmental biology studies.",
+            "title": "Fruit Fly"
+          },
+          {
+            "const": "Guinea Pig",
+            "description": "The domesticated guinea pig, Cavia porcellus.",
+            "title": "Guinea Pig"
+          },
+          {
+            "const": "Horse",
+            "description": "The domestic horse, Equus caballus.",
+            "title": "Horse"
+          },
+          {
+            "const": "Human",
+            "description": "The bipedal primate mammal, Homo sapiens; belonging to man or mankind; pertaining to man or to the race of man; use of man as experimental subject or unit of analysis in research.",
+            "title": "Human"
+          },
+          {
+            "const": "Human Cell Line",
+            "description": "A cell line established from human-derived cells that is maintained and propagated in vitro for research purposes.",
+            "title": "Human Cell Line"
+          },
+          {
+            "const": "Human Patient",
+            "description": "A human patient enrolled in a clinical study who receives medical attention, care, or treatment.",
+            "title": "Human Patient"
+          },
+          {
+            "const": "Macaca nemestrina",
+            "description": "The pig-tailed macaque (Macaca nemestrina), an Old World monkey native to Southeast Asia, used as a model organism in biomedical research. Distinct from Rhesus monkey (Macaca mulatta).",
+            "title": "Macaca nemestrina"
+          },
+          {
+            "const": "Mouse",
+            "description": "Any of numerous species of small rodents belonging to the genus Mus and various related genera of the family Muridae.",
+            "title": "Mouse"
+          },
+          {
+            "const": "Multispecies",
+            "description": "A dataset or sample that is derived from or associated with more than one species.",
+            "title": "Multispecies"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Determination of a value is not relevant in the current context.",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Opossum",
+            "description": "New World marsupials of the family Didelphidae. Opossums are omnivorous, largely nocturnal and arboreal mammals, and have an abdominal pouch in which the young are carried at birth.",
+            "title": "Opossum"
+          },
+          {
+            "const": "Rabbit",
+            "description": "Various members of the family Leporidae, especially those of the genus Sylvilagus.",
+            "title": "Rabbit"
+          },
+          {
+            "const": "Rat",
+            "description": "Any of various rodent species of the genus Rattus, particularly Rattus norvegicus, that are widely used as model organisms in biomedical research.",
+            "title": "Rat"
+          },
+          {
+            "const": "Rhesus monkey",
+            "description": "A pale brown macaque (Macaca mulatta) native to India, China, and other parts of Asia, often used in medical research owing to its relative ease of upkeep and physiological similarity to humans.",
+            "title": "Rhesus monkey"
+          },
+          {
+            "const": "Schizosaccharomyces pombe",
+            "description": "The fission yeast, Schizosaccharomyces pombe, a unicellular fungus widely used as a model organism in cell biology, distinct from the budding yeast Saccharomyces cerevisiae.",
+            "title": "Schizosaccharomyces pombe"
+          },
+          {
+            "const": "Sheep",
+            "description": "Any one of several species of ruminants of the genus Ovis, native of the higher mountains of both hemispheres but most numerous in Asia; the domestic sheep, Ovis aries.",
+            "title": "Sheep"
+          },
+          {
+            "const": "Trichoplax adhaerens",
+            "description": "Trichoplax adhaerens, a simple multicellular marine organism belonging to the phylum Placozoa; used as a model organism in evolutionary and developmental biology.",
+            "title": "Trichoplax adhaerens"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          },
+          {
+            "const": "Unspecified",
+            "description": "Not stated explicitly or in detail.",
+            "title": "Unspecified"
+          },
+          {
+            "const": "Worm",
+            "description": "A roundworm, most commonly Caenorhabditis elegans, that is used as a model organism in biological research.",
+            "title": "Worm"
+          },
+          {
+            "const": "Yeast",
+            "description": "Various single-celled members of the fungal families, ascomycetes, basidiomycetes and imperfect fungi that tend to be unicellular for the greater part of their life cycle.",
+            "title": "Yeast"
+          },
+          {
+            "const": "Zebrafish",
+            "description": "Brachydanio rerio, a species of small freshwater aquarium fish with a transparent embryo, making it possible to follow progeny of single cells until late stages of development; an important model for studies of vertebrate cell lineage and developmental biology.",
+            "title": "Zebrafish"
+          }
         ],
         "type": "string"
       },
@@ -1713,66 +2717,274 @@
     },
     "TreatmentResponse": {
       "description": "Text term that describes the final outcome after a treatment was administered to the individual, biospecimen donor, or model.",
-      "enum": [
-        "Complete Response",
-        "Less than Partial Response",
-        "No Evidence of Disease",
-        "No Response",
-        "Not Applicable",
-        "Not Assessed",
-        "Not Evaluable",
-        "Not Reported",
-        "Partial Response",
-        "Persistent Disease",
-        "Progressive Disease",
-        "Stable Disease",
-        "Too Early",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Complete Response",
+          "description": "The disappearance of all signs of cancer in response to treatment.",
+          "title": "Complete Response"
+        },
+        {
+          "const": "Less than Partial Response",
+          "description": "Less than Partial Clinical Response",
+          "title": "Less than Partial Response"
+        },
+        {
+          "const": "No Evidence of Disease",
+          "description": "Diagnostic tests fail to detect presence of disease.",
+          "title": "No Evidence of Disease"
+        },
+        {
+          "const": "No Response",
+          "description": "No apparent pathologic and/or clinical changes resulting from treatment.",
+          "title": "No Response"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Assessed",
+          "description": "NOT ASSESSED",
+          "title": "Not Assessed"
+        },
+        {
+          "const": "Not Evaluable",
+          "description": "Indicates that an assessment was not performed.",
+          "title": "Not Evaluable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Partial Response",
+          "description": "A finding indicating that there is a decrease in the size and the extent of tissue involvement by a malignant tumor in a patient.",
+          "title": "Partial Response"
+        },
+        {
+          "const": "Persistent Disease",
+          "description": "The persistence of tumor cells in the body following cancer treatment.",
+          "title": "Persistent Disease"
+        },
+        {
+          "const": "Progressive Disease",
+          "description": "A clinical, pathologic, and/or molecular finding indicating that the course of a disease is worsening.",
+          "title": "Progressive Disease"
+        },
+        {
+          "const": "Stable Disease",
+          "description": "A disease that is neither decreasing nor increasing in extent or severity.",
+          "title": "Stable Disease"
+        },
+        {
+          "const": "Too Early",
+          "description": "Too Early to be Assessed",
+          "title": "Too Early"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Treatment Response"
     },
     "TreatmentType": {
       "description": "Text term that describes the kind of treatment administered to the individual, biospecimen donor, or model.",
       "items": {
-        "enum": [
-          "3-Dimensional Conformal Radiation Therapy",
-          "Ablation Therapy",
-          "Allogeneic Hematopoietic Stem Cell Transplantation",
-          "Autologous Stem Cell Transplantation",
-          "Brachytherapy",
-          "Cellular Therapy",
-          "Chemotherapy",
-          "Concurrent Chemoradiation",
-          "Conditioning Therapy",
-          "Control",
-          "Conventional Radiotherapy",
-          "Electron Beam Radiation Therapy",
-          "External Beam Radiation Therapy",
-          "High-Dose Rate Brachytherapy",
-          "Hormone Therapy",
-          "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant",
-          "Immunotherapy",
-          "Intensity-Modulated Radiation Therapy",
-          "Low-Dose Rate Brachytherapy",
-          "Not Reported",
-          "Oncolytic Virus Therapy",
-          "Organ Transplantation",
-          "Palliative Care",
-          "Pharmacotherapy",
-          "Photon Beam Radiation Therapy",
-          "Post-Transplant Salvage Therapy",
-          "Proton Beam Radiation Therapy",
-          "Radiation Therapy",
-          "Radiofrequency Ablation",
-          "Radiopharmaceutical",
-          "Stem Cell Transplant",
-          "Stereotactic Body Radiation Therapy",
-          "Stereotactic Radiosurgery",
-          "Surgical Procedure",
-          "Targeted Molecular Therapy",
-          "Targeted Therapy",
-          "Unknown",
-          "Vaccine Therapy"
+        "oneOf": [
+          {
+            "const": "3-Dimensional Conformal Radiation Therapy",
+            "description": "A process by which a dose of radiation is automatically shaped to closely conform to the entire volume of the tumor, so that surrounding normal tissue is spared and treatment toxicity is decreased.",
+            "title": "3-Dimensional Conformal Radiation Therapy"
+          },
+          {
+            "const": "Ablation Therapy",
+            "description": "Removal, separation, detachment, extirpation, or eradication of a body part, pathway, or function by surgery, chemical destruction, morbid process, or noxious substance.",
+            "title": "Ablation Therapy"
+          },
+          {
+            "const": "Allogeneic Hematopoietic Stem Cell Transplantation",
+            "description": "A clinical treatment in which hematopoietic stem cells (HSCs) are transferred from one genetically dissimilar individual to another.",
+            "title": "Allogeneic Hematopoietic Stem Cell Transplantation"
+          },
+          {
+            "const": "Autologous Stem Cell Transplantation",
+            "description": "Stem cell transfer or transplantation in which the patient is their own donor.",
+            "title": "Autologous Stem Cell Transplantation"
+          },
+          {
+            "const": "Brachytherapy",
+            "description": "A type of radiation therapy in which radioactive material is placed inside the body, into a tumor or body cavity.",
+            "title": "Brachytherapy"
+          },
+          {
+            "const": "Cellular Therapy",
+            "description": "Utilization of specific cells, modified or not, for treatment of diseases. Donor lymphocyte infusion is a type of cellular therapy.",
+            "title": "Cellular Therapy"
+          },
+          {
+            "const": "Chemotherapy",
+            "description": "The use of synthetic or naturally-occurring chemicals for the treatment of diseases.",
+            "title": "Chemotherapy"
+          },
+          {
+            "const": "Concurrent Chemoradiation",
+            "description": "Treatment in which radiation therapy is administered at the same time as chemotherapy.",
+            "title": "Concurrent Chemoradiation"
+          },
+          {
+            "const": "Conditioning Therapy",
+            "description": "Administration of high doses of chemotherapy or radiation therapy, as well as immunosuppressive therapy, to a transplant recipient prior to a bone marrow or hematopoietic stem cell transplant.",
+            "title": "Conditioning Therapy"
+          },
+          {
+            "const": "Control",
+            "description": "A negative control in which the subject or specimen received no active treatment, used as a comparator.",
+            "title": "Control"
+          },
+          {
+            "const": "Conventional Radiotherapy",
+            "description": "A course of radiotherapy where minimal imaging support (i.e. X-ray films) is used to determine the positioning of radiotherapy.",
+            "title": "Conventional Radiotherapy"
+          },
+          {
+            "const": "Electron Beam Radiation Therapy",
+            "description": "Radiation therapy using an electron beam.",
+            "title": "Electron Beam Radiation Therapy"
+          },
+          {
+            "const": "External Beam Radiation Therapy",
+            "description": "Radiation therapy in which high-energy beams are delivered to the tumor from outside of the body.",
+            "title": "External Beam Radiation Therapy"
+          },
+          {
+            "const": "High-Dose Rate Brachytherapy",
+            "description": "Internal radiation treatment that targets a cancerous tissue with accurate, high doses of radiation through the use of inserted temporary implants.",
+            "title": "High-Dose Rate Brachytherapy"
+          },
+          {
+            "const": "Hormone Therapy",
+            "description": "Various treatment modalities that produce the desired therapeutic effect by means of a change of hormone/hormones level.",
+            "title": "Hormone Therapy"
+          },
+          {
+            "const": "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant",
+            "description": "Graft versus host disease prophylaxis or therapy administered in the context of a transplant.",
+            "title": "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant"
+          },
+          {
+            "const": "Immunotherapy",
+            "description": "Therapy designed to induce changes in a patient's immune status in order to treat disease.",
+            "title": "Immunotherapy"
+          },
+          {
+            "const": "Intensity-Modulated Radiation Therapy",
+            "description": "An advanced form of 3-Dimensional Conformal Radiation Therapy (3D CRT) that involves the use of varying intensities of small radiation beams to produce dosage distributions that are more precise than those possible with 3D CRT.",
+            "title": "Intensity-Modulated Radiation Therapy"
+          },
+          {
+            "const": "Low-Dose Rate Brachytherapy",
+            "description": "Internal radiation treatment that targets a cancerous tissue with low doses of radiation through the use of inserted temporary or permanent implants.",
+            "title": "Low-Dose Rate Brachytherapy"
+          },
+          {
+            "const": "Not Reported",
+            "description": "Not provided or available.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "Oncolytic Virus Therapy",
+            "description": "A targeted therapy that uses viral infection to cause the lysis of tumor cells.",
+            "title": "Oncolytic Virus Therapy"
+          },
+          {
+            "const": "Organ Transplantation",
+            "description": "The transfer of an organ, organ part, or tissue from one body to another, for the purpose of replacing the recipient's damaged or failing organ with a working one from the donor. Donors can be living, or cadaveric (dead).",
+            "title": "Organ Transplantation"
+          },
+          {
+            "const": "Palliative Care",
+            "description": "The patient- and family-centered active holistic care of patients with advanced, progressive disease, encompassing pain and symptom control, communication about treatment and prognosis, and psychosocial and spiritual support, with the goal of achieving the best quality of life for patients and their families.",
+            "title": "Palliative Care"
+          },
+          {
+            "const": "Pharmacotherapy",
+            "description": "Treatment of disease through the use of drugs.",
+            "title": "Pharmacotherapy"
+          },
+          {
+            "const": "Photon Beam Radiation Therapy",
+            "description": "Radiation therapy using a photon beam.",
+            "title": "Photon Beam Radiation Therapy"
+          },
+          {
+            "const": "Post-Transplant Salvage Therapy",
+            "description": "Treatment administered after a transplant when standard therapy has failed or a relapse has occurred.",
+            "title": "Post-Transplant Salvage Therapy"
+          },
+          {
+            "const": "Proton Beam Radiation Therapy",
+            "description": "A type of external beam radiation therapy using a beam of protons. It has the advantage of precisely localizing the radiation dose on the targeted tissue and avoiding damage to the healthy surrounding tissue.",
+            "title": "Proton Beam Radiation Therapy"
+          },
+          {
+            "const": "Radiation Therapy",
+            "description": "Treatment of a disease by means of exposure of the target or the whole body to radiation. Radiation therapy is often used as part of curative therapy and occasionally as a component of palliative treatment for cancer.",
+            "title": "Radiation Therapy"
+          },
+          {
+            "const": "Radiofrequency Ablation",
+            "description": "A therapeutic procedure to kill tissue using radiowaves to generate heat. The procedure is performed by the insertion of an electrode into a target tissue; electrical energy delivered to the electrode heats and destroys the tissue.",
+            "title": "Radiofrequency Ablation"
+          },
+          {
+            "const": "Radiopharmaceutical",
+            "description": "An agent that contains a radioactive isotope and is used for diagnostic or therapeutic purposes.",
+            "title": "Radiopharmaceutical"
+          },
+          {
+            "const": "Stem Cell Transplant",
+            "description": "A therapeutic procedure that involves the transplantation of hematopoietic stem cells, either with the patient as their own donor or from a donor to the patient, used for the treatment of malignant and non-malignant diseases.",
+            "title": "Stem Cell Transplant"
+          },
+          {
+            "const": "Stereotactic Body Radiation Therapy",
+            "description": "Stereotactic radiation therapy in which one or several maximum dose radiation treatments are delivered targeting cancers of the body, excluding the brain or spine.",
+            "title": "Stereotactic Body Radiation Therapy"
+          },
+          {
+            "const": "Stereotactic Radiosurgery",
+            "description": "A non-surgical procedure that was developed to deliver one or several maximum dose targeted radiation treatments for cancers in the brain or spine.",
+            "title": "Stereotactic Radiosurgery"
+          },
+          {
+            "const": "Surgical Procedure",
+            "description": "A diagnostic or treatment procedure performed by manual and/or instrumental means, often involving an incision and the removal or replacement of a diseased organ or tissue.",
+            "title": "Surgical Procedure"
+          },
+          {
+            "const": "Targeted Molecular Therapy",
+            "description": "Cancer therapies designed to act upon specific molecules in metabolic pathways or processes involved in carcinogenesis, tumor growth, or tumor spread.",
+            "title": "Targeted Molecular Therapy"
+          },
+          {
+            "const": "Targeted Therapy",
+            "description": "A type of cancer treatment that uses testing and medication to more precisely identify and treat cancer, targeting genes or proteins necessary to the proliferation of cancer cells.",
+            "title": "Targeted Therapy"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          },
+          {
+            "const": "Vaccine Therapy",
+            "description": "Immunotherapy using a preparation that stimulates the immune system to destroy pathogenic microorganisms or tumor cells.",
+            "title": "Vaccine Therapy"
+          }
         ],
         "type": "string"
       },
@@ -1781,16 +2993,52 @@
     },
     "TumorGrade": {
       "description": "Numeric value to express the degree of abnormality of cancer cells, a measure of differentiation and aggressiveness.",
-      "enum": [
-        "G1 Low Grade",
-        "G2 Intermediate Grade",
-        "G3 High Grade",
-        "G4 Anaplastic",
-        "GB Borderline",
-        "GX Grade Cannot Be Assessed",
-        "Not Applicable",
-        "Not Reported",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "G1 Low Grade",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is well differentiated (Grade 1).",
+          "title": "G1 Low Grade"
+        },
+        {
+          "const": "G2 Intermediate Grade",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is moderately differentiated (Grade 2).",
+          "title": "G2 Intermediate Grade"
+        },
+        {
+          "const": "G3 High Grade",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is poorly differentiated (Grade 3).",
+          "title": "G3 High Grade"
+        },
+        {
+          "const": "G4 Anaplastic",
+          "description": "A morphologic qualifier indicating that a cancerous lesion is undifferentiated (Grade 4).",
+          "title": "G4 Anaplastic"
+        },
+        {
+          "const": "GB Borderline",
+          "description": "A morphologic qualifier indicating that a neoplasm is of borderline malignancy.",
+          "title": "GB Borderline"
+        },
+        {
+          "const": "GX Grade Cannot Be Assessed",
+          "description": "A morphologic qualifier indicating that the grade of a neoplasm cannot be assessed.",
+          "title": "GX Grade Cannot Be Assessed"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Tumor Grade"
     },

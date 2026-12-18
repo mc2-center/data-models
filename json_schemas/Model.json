@@ -11,53 +11,237 @@
     "DiseaseType": {
       "description": "The type of tumor associated with the individual, biospecimen, or model. Multiple values permitted, comma separated.",
       "items": {
-        "enum": [
-          "Acinar Cell Neoplasms",
-          "Adenomas and Adenocarcinomas",
-          "Adnexal and Skin Appendage Neoplasms",
-          "Basal Cell Neoplasms",
-          "Blood Vessel Tumors",
-          "Complex Mixed and Stromal Neoplasms",
-          "Cystic; Mucinous and Serous Neoplasms",
-          "Ductal and Lobular Neoplasms",
-          "Epithelial Neoplasms; NOS",
-          "Fibroepithelial Neoplasms",
-          "Fibromatous Neoplasms",
-          "Germ Cell Neoplasms",
-          "Giant Cell Tumors",
-          "Gliomas",
-          "Granular Cell Tumors and Alveolar Soft Part Sarcomas",
-          "Immunoproliferative Diseases",
-          "Leukemias",
-          "Lipomatous Neoplasms",
-          "Lymphatic Vessel Tumors",
-          "Mast Cell Neoplasm",
-          "Meningiomas",
-          "Mesothelial Neoplasms",
-          "Miscellaneous Bone Tumors",
-          "Miscellaneous Tumors",
-          "Mucoepidermoid Neoplasms",
-          "Myelodysplastic Syndromes",
-          "Myomatous Neoplasms",
-          "Myxomatous Neoplasms",
-          "Neoplasms; NOS",
-          "Nerve Sheath Tumors",
-          "Neuroepitheliomatous Neoplasms",
-          "Nevi and Melanomas",
-          "Not Applicable",
-          "Not Otherwise Specified",
-          "Not Reported",
-          "Odontogenic Tumors",
-          "Osseous and Chondromatous Neoplasms",
-          "Paragangliomas and Glomus Tumors",
-          "Plasma Cell Neoplasm",
-          "Soft Tissue Tumors and Sarcomas; NOS",
-          "Squamous Cell Neoplasms",
-          "Synovial-like Neoplasms",
-          "Thymic Epithelial Neoplasms",
-          "Transitional Cell Papillomas and Carcinomas",
-          "Trophoblastic neoplasms",
-          "Unknown"
+        "oneOf": [
+          {
+            "const": "Acinar Cell Neoplasms",
+            "description": "A neoplasm with acinar cell differentiation, arising from the secretory cells of exocrine glands such as the pancreas, salivary glands, or lungs.",
+            "title": "Acinar Cell Neoplasms"
+          },
+          {
+            "const": "Adenomas and Adenocarcinomas",
+            "description": "A neoplasm arising from or exhibiting the features of glandular epithelium; encompasses a broad morphological category including adenomas, adenocarcinomas, and related glandular tumors.",
+            "title": "Adenomas and Adenocarcinomas"
+          },
+          {
+            "const": "Adnexal and Skin Appendage Neoplasms",
+            "description": "A neoplasm arising from skin appendage structures, including hair follicles, sebaceous glands, and eccrine or apocrine sweat glands.",
+            "title": "Adnexal and Skin Appendage Neoplasms"
+          },
+          {
+            "const": "Basal Cell Neoplasms",
+            "description": "A neoplastic proliferation of basal cells in the epidermis or other anatomic sites (most frequently the salivary glands); the epidermal proliferation results in basal cell carcinomas, while the salivary gland proliferation can be benign (basal cell adenoma) or malignant (basal cell adenocarcinoma).",
+            "title": "Basal Cell Neoplasms"
+          },
+          {
+            "const": "Blood Vessel Tumors",
+            "description": "An ICD-O-3 morphology category comprising benign and malignant neoplasms that arise from blood vessels, such as hemangioma, hemangioendothelioma, and angiosarcoma.",
+            "title": "Blood Vessel Tumors"
+          },
+          {
+            "const": "Complex Mixed and Stromal Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms with complex mixed epithelial and stromal or mesenchymal components, such as adenomyoma, adenofibroma, and mixed mesodermal (Mullerian) tumors.",
+            "title": "Complex Mixed and Stromal Neoplasms"
+          },
+          {
+            "const": "Cystic; Mucinous and Serous Neoplasms",
+            "description": "A benign or malignant neoplasm that contains a single or multiple cystic spaces. Examples include cystadenoma, mucinous cystadenocarcinoma, and serous cystadenocarcinoma.",
+            "title": "Cystic; Mucinous and Serous Neoplasms"
+          },
+          {
+            "const": "Ductal and Lobular Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms that arise from the ductal or lobular epithelium of glandular organs, most commonly the breast, including ductal carcinoma in situ, invasive ductal carcinoma, and lobular carcinoma.",
+            "title": "Ductal and Lobular Neoplasms"
+          },
+          {
+            "const": "Epithelial Neoplasms; NOS",
+            "description": "A neoplasm derived from epithelial cells, the cells lining the surfaces and cavities of the body.",
+            "title": "Epithelial Neoplasms; NOS"
+          },
+          {
+            "const": "Fibroepithelial Neoplasms",
+            "description": "A benign, borderline, or malignant neoplasm characterized by the presence of an epithelial and a fibrous component. Representative examples are fibroadenoma and phyllodes tumor.",
+            "title": "Fibroepithelial Neoplasms"
+          },
+          {
+            "const": "Fibromatous Neoplasms",
+            "description": "A poorly circumscribed neoplasm arising from the soft tissues, characterized by the presence of spindle-shaped fibroblasts and an infiltrative growth pattern.",
+            "title": "Fibromatous Neoplasms"
+          },
+          {
+            "const": "Germ Cell Neoplasms",
+            "description": "A neoplasm arising from germ cells, the primordial cells that give rise to eggs and sperm.",
+            "title": "Germ Cell Neoplasms"
+          },
+          {
+            "const": "Giant Cell Tumors",
+            "description": "A neoplasm characterized by the presence of multinucleated giant cells intermixed with mononuclear stromal cells.",
+            "title": "Giant Cell Tumors"
+          },
+          {
+            "const": "Gliomas",
+            "description": "A neoplasm arising from glial cells of the central nervous system, including astrocytes, oligodendrocytes, and ependymal cells.",
+            "title": "Gliomas"
+          },
+          {
+            "const": "Granular Cell Tumors and Alveolar Soft Part Sarcomas",
+            "description": "An ICD-O-3 morphology category comprising granular cell tumors, which are composed of cells with abundant granular eosinophilic cytoplasm, and alveolar soft part sarcoma, a rare malignant soft tissue neoplasm with a distinctive alveolar growth pattern.",
+            "title": "Granular Cell Tumors and Alveolar Soft Part Sarcomas"
+          },
+          {
+            "const": "Immunoproliferative Diseases",
+            "description": "A category of disorders characterized by the abnormal, uncontrolled proliferation of cells of the immune system, including conditions such as heavy chain disease and Waldenstrom macroglobulinemia.",
+            "title": "Immunoproliferative Diseases"
+          },
+          {
+            "const": "Leukemias",
+            "description": "A malignant clonal hematologic disorder involving hematopoietic stem cells, characterized by the presence of primitive or atypical myeloid or lymphoid cells in the bone marrow and blood.",
+            "title": "Leukemias"
+          },
+          {
+            "const": "Lipomatous Neoplasms",
+            "description": "A neoplasm arising from adipose (fat) tissue, ranging from benign lipomas to malignant liposarcomas.",
+            "title": "Lipomatous Neoplasms"
+          },
+          {
+            "const": "Lymphatic Vessel Tumors",
+            "description": "A benign or malignant neoplasm arising from the lymphatic vessels.",
+            "title": "Lymphatic Vessel Tumors"
+          },
+          {
+            "const": "Mast Cell Neoplasm",
+            "description": "A heterogeneous group of disorders characterized by the abnormal growth and accumulation of mast cells in one or more organ systems; most variants of mast cell neoplasms are clonal disorders. (WHO, 2001)",
+            "title": "Mast Cell Neoplasm"
+          },
+          {
+            "const": "Meningiomas",
+            "description": "A usually benign neoplasm arising from the meninges, the membranes that cover and protect the brain and spinal cord.",
+            "title": "Meningiomas"
+          },
+          {
+            "const": "Mesothelial Neoplasms",
+            "description": "A neoplasm arising from mesothelial cells, which line the body cavities including the pleura, peritoneum, and pericardium.",
+            "title": "Mesothelial Neoplasms"
+          },
+          {
+            "const": "Miscellaneous Bone Tumors",
+            "description": "An ICD-O-3 morphology category comprising bone-derived neoplasms that do not fit into the major osseous, chondromatous, or fibrous tumor categories, such as adamantinoma of long bones and chordoma.",
+            "title": "Miscellaneous Bone Tumors"
+          },
+          {
+            "const": "Miscellaneous Tumors",
+            "description": "An ICD-O-3 morphology category comprising a heterogeneous group of neoplasms that do not fit into other defined histologic categories.",
+            "title": "Miscellaneous Tumors"
+          },
+          {
+            "const": "Mucoepidermoid Neoplasms",
+            "description": "Neoplasms morphologically characterized by the presence of cuboidal mucous cells, goblet-like mucous cells, squamoid cells, cystic changes, and a fibrotic stromal formation; they can occur in several anatomic sites, including the parotid gland, oral cavity, paranasal sinus, skin, breast, lung, larynx, and lacrimal ducts.",
+            "title": "Mucoepidermoid Neoplasms"
+          },
+          {
+            "const": "Myelodysplastic Syndromes",
+            "description": "A heterogeneous group of clonal hematopoietic stem cell disorders characterized by ineffective blood cell production, peripheral blood cytopenias, and risk of progression to acute myeloid leukemia.",
+            "title": "Myelodysplastic Syndromes"
+          },
+          {
+            "const": "Myomatous Neoplasms",
+            "description": "A neoplasm arising from or exhibiting differentiation toward muscle tissue, encompassing tumors of smooth, skeletal, or cardiac muscle.",
+            "title": "Myomatous Neoplasms"
+          },
+          {
+            "const": "Myxomatous Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising benign and malignant neoplasms characterized by an abundant myxoid (mucin-rich) stroma, such as myxoma and myxosarcoma.",
+            "title": "Myxomatous Neoplasms"
+          },
+          {
+            "const": "Neoplasms; NOS",
+            "description": "An abnormal tissue growth resulting from uncontrolled and progressive cell proliferation; may be benign or malignant.",
+            "title": "Neoplasms; NOS"
+          },
+          {
+            "const": "Nerve Sheath Tumors",
+            "description": "A benign or malignant neoplasm arising from the perineural cells in the sheaths surrounding the nerves. Representative examples include neurofibroma, schwannoma, and malignant peripheral nerve sheath tumor.",
+            "title": "Nerve Sheath Tumors"
+          },
+          {
+            "const": "Neuroepitheliomatous Neoplasms",
+            "description": "A neoplasm of the nervous system that arises from the neuroepithelial tissues. Representative examples include astrocytic tumors, oligodendroglial tumors, ependymal tumors, and primitive neuroectodermal tumors.",
+            "title": "Neuroepitheliomatous Neoplasms"
+          },
+          {
+            "const": "Nevi and Melanomas",
+            "description": "A neoplasm arising from melanocytes, the pigment-producing cells found primarily in the skin and eye; includes both benign lesions (nevi) and malignant melanomas.",
+            "title": "Nevi and Melanomas"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Determination of a value is not relevant in the current context.",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Not Otherwise Specified",
+            "description": "A term used to indicate that a specific type or category is not more precisely described or classified.",
+            "title": "Not Otherwise Specified"
+          },
+          {
+            "const": "Not Reported",
+            "description": "Not provided or available at the time of data submission.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "Odontogenic Tumors",
+            "description": "A neoplasm arising from tissues involved in tooth formation, including enamel organ, dental papilla, and dental follicle, most commonly arising in the jaw.",
+            "title": "Odontogenic Tumors"
+          },
+          {
+            "const": "Osseous and Chondromatous Neoplasms",
+            "description": "An ICD-O-3 morphology category comprising neoplasms of bone (osseous) and cartilage (chondromatous) origin, such as osteoma, osteosarcoma, chondroma, and chondrosarcoma.",
+            "title": "Osseous and Chondromatous Neoplasms"
+          },
+          {
+            "const": "Paragangliomas and Glomus Tumors",
+            "description": "A neoplasm arising from paraganglia, specialized clusters of neuroendocrine cells that are part of the autonomic nervous system, located at various sites outside the adrenal medulla.",
+            "title": "Paragangliomas and Glomus Tumors"
+          },
+          {
+            "const": "Plasma Cell Neoplasm",
+            "description": "A neoplasm characterized by the clonal proliferation of plasma cells, the antibody-secreting terminally differentiated B-cells.",
+            "title": "Plasma Cell Neoplasm"
+          },
+          {
+            "const": "Soft Tissue Tumors and Sarcomas; NOS",
+            "description": "A neoplasm arising from the non-epithelial, non-osseous supporting tissues of the body, including fat, fibrous tissue, muscle, peripheral nerves, and blood and lymph vessels.",
+            "title": "Soft Tissue Tumors and Sarcomas; NOS"
+          },
+          {
+            "const": "Squamous Cell Neoplasms",
+            "description": "A neoplasm arising from or exhibiting the features of squamous epithelium, ranging from benign squamous papillomas to squamous cell carcinomas.",
+            "title": "Squamous Cell Neoplasms"
+          },
+          {
+            "const": "Synovial-like Neoplasms",
+            "description": "A neoplasm arising from the synovial tissue lining joint cavities, tendon sheaths, and bursae.",
+            "title": "Synovial-like Neoplasms"
+          },
+          {
+            "const": "Thymic Epithelial Neoplasms",
+            "description": "A neoplasm arising from the epithelial cells of the thymus gland, spanning a spectrum from thymoma to thymic carcinoma.",
+            "title": "Thymic Epithelial Neoplasms"
+          },
+          {
+            "const": "Transitional Cell Papillomas and Carcinomas",
+            "description": "An ICD-O-3 morphology category comprising benign transitional cell papillomas and malignant transitional cell (urothelial) carcinomas, which typically arise from the transitional epithelium lining the urinary tract.",
+            "title": "Transitional Cell Papillomas and Carcinomas"
+          },
+          {
+            "const": "Trophoblastic neoplasms",
+            "description": "A group of pregnancy-related proliferative disorders including non-neoplastic conditions and trophoblastic neoplasms such as invasive hydatidiform mole, gestational choriocarcinoma, and epithelioid trophoblastic tumor.",
+            "title": "Trophoblastic neoplasms"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          }
         ],
         "type": "string"
       },
@@ -129,10 +313,22 @@
     },
     "Sex": {
       "description": "Biological sex associated with the individual, biospecimen donor, or model.",
-      "enum": [
-        "Female",
-        "Male",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Female",
+          "description": "An individual who belongs to the sex that normally produces ova.",
+          "title": "Female"
+        },
+        {
+          "const": "Male",
+          "description": "An individual who belongs to the sex that normally produces sperm.",
+          "title": "Male"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Sex"
     },
@@ -145,39 +341,167 @@
     "Species": {
       "description": "The species of origin corresponding to the model, or from which the biospecimen originates.",
       "items": {
-        "enum": [
-          "African Bush Elephant",
-          "Armadillo",
-          "Asian Elephant",
-          "Boar",
-          "Candida albicans",
-          "Cat",
-          "Chicken",
-          "Cow",
-          "Dog",
-          "Escherichia coli",
-          "Fruit Fly",
-          "Guinea Pig",
-          "Horse",
-          "Human",
-          "Human Cell Line",
-          "Human Patient",
-          "Macaca nemestrina",
-          "Mouse",
-          "Multispecies",
-          "Not Applicable",
-          "Opossum",
-          "Rabbit",
-          "Rat",
-          "Rhesus monkey",
-          "Schizosaccharomyces pombe",
-          "Sheep",
-          "Trichoplax adhaerens",
-          "Unknown",
-          "Unspecified",
-          "Worm",
-          "Yeast",
-          "Zebrafish"
+        "oneOf": [
+          {
+            "const": "African Bush Elephant",
+            "description": "The African bush elephant (Loxodonta africana), the largest living terrestrial animal, native to sub-Saharan Africa; used as a source organism in comparative and veterinary research.",
+            "title": "African Bush Elephant"
+          },
+          {
+            "const": "Armadillo",
+            "description": "Any of several small, burrowing, chiefly nocturnal mammals with a body covered with strong horny plates.",
+            "title": "Armadillo"
+          },
+          {
+            "const": "Asian Elephant",
+            "description": "The Asian elephant (Elephas maximus), native to South and Southeast Asia; used as a source organism in comparative and veterinary research.",
+            "title": "Asian Elephant"
+          },
+          {
+            "const": "Boar",
+            "description": "The wild boar (Sus scrofa), the wild ancestor of the domestic pig; used as a source organism in comparative and veterinary research.",
+            "title": "Boar"
+          },
+          {
+            "const": "Candida albicans",
+            "description": "An opportunistic pathogenic yeast, Candida albicans, commonly used as a model organism in fungal biology and infection research.",
+            "title": "Candida albicans"
+          },
+          {
+            "const": "Cat",
+            "description": "The domesticated feline mammal, Felis catus, which is kept as a house pet.",
+            "title": "Cat"
+          },
+          {
+            "const": "Chicken",
+            "description": "The common domestic fowl, Gallus gallus.",
+            "title": "Chicken"
+          },
+          {
+            "const": "Cow",
+            "description": "Domesticated ungulates that are raised for beef, dairy products, and leather, and used for labor.",
+            "title": "Cow"
+          },
+          {
+            "const": "Dog",
+            "description": "The domestic dog, Canis familiaris.",
+            "title": "Dog"
+          },
+          {
+            "const": "Escherichia coli",
+            "description": "A common, gram negative gut bacterium that has been studied intensively by geneticists because of its small genome size, normal lack of pathogenicity, and ease of growth in the laboratory.",
+            "title": "Escherichia coli"
+          },
+          {
+            "const": "Fruit Fly",
+            "description": "Drosophila melanogaster, commonly known as the fruit fly, a small dipteran insect that has been extensively used in genetic and developmental biology studies.",
+            "title": "Fruit Fly"
+          },
+          {
+            "const": "Guinea Pig",
+            "description": "The domesticated guinea pig, Cavia porcellus.",
+            "title": "Guinea Pig"
+          },
+          {
+            "const": "Horse",
+            "description": "The domestic horse, Equus caballus.",
+            "title": "Horse"
+          },
+          {
+            "const": "Human",
+            "description": "The bipedal primate mammal, Homo sapiens; belonging to man or mankind; pertaining to man or to the race of man; use of man as experimental subject or unit of analysis in research.",
+            "title": "Human"
+          },
+          {
+            "const": "Human Cell Line",
+            "description": "A cell line established from human-derived cells that is maintained and propagated in vitro for research purposes.",
+            "title": "Human Cell Line"
+          },
+          {
+            "const": "Human Patient",
+            "description": "A human patient enrolled in a clinical study who receives medical attention, care, or treatment.",
+            "title": "Human Patient"
+          },
+          {
+            "const": "Macaca nemestrina",
+            "description": "The pig-tailed macaque (Macaca nemestrina), an Old World monkey native to Southeast Asia, used as a model organism in biomedical research. Distinct from Rhesus monkey (Macaca mulatta).",
+            "title": "Macaca nemestrina"
+          },
+          {
+            "const": "Mouse",
+            "description": "Any of numerous species of small rodents belonging to the genus Mus and various related genera of the family Muridae.",
+            "title": "Mouse"
+          },
+          {
+            "const": "Multispecies",
+            "description": "A dataset or sample that is derived from or associated with more than one species.",
+            "title": "Multispecies"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Determination of a value is not relevant in the current context.",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Opossum",
+            "description": "New World marsupials of the family Didelphidae. Opossums are omnivorous, largely nocturnal and arboreal mammals, and have an abdominal pouch in which the young are carried at birth.",
+            "title": "Opossum"
+          },
+          {
+            "const": "Rabbit",
+            "description": "Various members of the family Leporidae, especially those of the genus Sylvilagus.",
+            "title": "Rabbit"
+          },
+          {
+            "const": "Rat",
+            "description": "Any of various rodent species of the genus Rattus, particularly Rattus norvegicus, that are widely used as model organisms in biomedical research.",
+            "title": "Rat"
+          },
+          {
+            "const": "Rhesus monkey",
+            "description": "A pale brown macaque (Macaca mulatta) native to India, China, and other parts of Asia, often used in medical research owing to its relative ease of upkeep and physiological similarity to humans.",
+            "title": "Rhesus monkey"
+          },
+          {
+            "const": "Schizosaccharomyces pombe",
+            "description": "The fission yeast, Schizosaccharomyces pombe, a unicellular fungus widely used as a model organism in cell biology, distinct from the budding yeast Saccharomyces cerevisiae.",
+            "title": "Schizosaccharomyces pombe"
+          },
+          {
+            "const": "Sheep",
+            "description": "Any one of several species of ruminants of the genus Ovis, native of the higher mountains of both hemispheres but most numerous in Asia; the domestic sheep, Ovis aries.",
+            "title": "Sheep"
+          },
+          {
+            "const": "Trichoplax adhaerens",
+            "description": "Trichoplax adhaerens, a simple multicellular marine organism belonging to the phylum Placozoa; used as a model organism in evolutionary and developmental biology.",
+            "title": "Trichoplax adhaerens"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          },
+          {
+            "const": "Unspecified",
+            "description": "Not stated explicitly or in detail.",
+            "title": "Unspecified"
+          },
+          {
+            "const": "Worm",
+            "description": "A roundworm, most commonly Caenorhabditis elegans, that is used as a model organism in biological research.",
+            "title": "Worm"
+          },
+          {
+            "const": "Yeast",
+            "description": "Various single-celled members of the fungal families, ascomycetes, basidiomycetes and imperfect fungi that tend to be unicellular for the greater part of their life cycle.",
+            "title": "Yeast"
+          },
+          {
+            "const": "Zebrafish",
+            "description": "Brachydanio rerio, a species of small freshwater aquarium fish with a transparent embryo, making it possible to follow progeny of single cells until late stages of development; an important model for studies of vertebrate cell lineage and developmental biology.",
+            "title": "Zebrafish"
+          }
         ],
         "type": "string"
       },
@@ -205,66 +529,274 @@
     },
     "TreatmentResponse": {
       "description": "Text term that describes the final outcome after a treatment was administered to the individual, biospecimen donor, or model.",
-      "enum": [
-        "Complete Response",
-        "Less than Partial Response",
-        "No Evidence of Disease",
-        "No Response",
-        "Not Applicable",
-        "Not Assessed",
-        "Not Evaluable",
-        "Not Reported",
-        "Partial Response",
-        "Persistent Disease",
-        "Progressive Disease",
-        "Stable Disease",
-        "Too Early",
-        "Unknown"
+      "oneOf": [
+        {
+          "const": "Complete Response",
+          "description": "The disappearance of all signs of cancer in response to treatment.",
+          "title": "Complete Response"
+        },
+        {
+          "const": "Less than Partial Response",
+          "description": "Less than Partial Clinical Response",
+          "title": "Less than Partial Response"
+        },
+        {
+          "const": "No Evidence of Disease",
+          "description": "Diagnostic tests fail to detect presence of disease.",
+          "title": "No Evidence of Disease"
+        },
+        {
+          "const": "No Response",
+          "description": "No apparent pathologic and/or clinical changes resulting from treatment.",
+          "title": "No Response"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Not Assessed",
+          "description": "NOT ASSESSED",
+          "title": "Not Assessed"
+        },
+        {
+          "const": "Not Evaluable",
+          "description": "Indicates that an assessment was not performed.",
+          "title": "Not Evaluable"
+        },
+        {
+          "const": "Not Reported",
+          "description": "Not provided or available.",
+          "title": "Not Reported"
+        },
+        {
+          "const": "Partial Response",
+          "description": "A finding indicating that there is a decrease in the size and the extent of tissue involvement by a malignant tumor in a patient.",
+          "title": "Partial Response"
+        },
+        {
+          "const": "Persistent Disease",
+          "description": "The persistence of tumor cells in the body following cancer treatment.",
+          "title": "Persistent Disease"
+        },
+        {
+          "const": "Progressive Disease",
+          "description": "A clinical, pathologic, and/or molecular finding indicating that the course of a disease is worsening.",
+          "title": "Progressive Disease"
+        },
+        {
+          "const": "Stable Disease",
+          "description": "A disease that is neither decreasing nor increasing in extent or severity.",
+          "title": "Stable Disease"
+        },
+        {
+          "const": "Too Early",
+          "description": "Too Early to be Assessed",
+          "title": "Too Early"
+        },
+        {
+          "const": "Unknown",
+          "description": "Not known, observed, recorded, or reported as unknown by the data contributor.",
+          "title": "Unknown"
+        }
       ],
       "title": "Treatment Response"
     },
     "TreatmentType": {
       "description": "Text term that describes the kind of treatment administered to the individual, biospecimen donor, or model.",
       "items": {
-        "enum": [
-          "3-Dimensional Conformal Radiation Therapy",
-          "Ablation Therapy",
-          "Allogeneic Hematopoietic Stem Cell Transplantation",
-          "Autologous Stem Cell Transplantation",
-          "Brachytherapy",
-          "Cellular Therapy",
-          "Chemotherapy",
-          "Concurrent Chemoradiation",
-          "Conditioning Therapy",
-          "Control",
-          "Conventional Radiotherapy",
-          "Electron Beam Radiation Therapy",
-          "External Beam Radiation Therapy",
-          "High-Dose Rate Brachytherapy",
-          "Hormone Therapy",
-          "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant",
-          "Immunotherapy",
-          "Intensity-Modulated Radiation Therapy",
-          "Low-Dose Rate Brachytherapy",
-          "Not Reported",
-          "Oncolytic Virus Therapy",
-          "Organ Transplantation",
-          "Palliative Care",
-          "Pharmacotherapy",
-          "Photon Beam Radiation Therapy",
-          "Post-Transplant Salvage Therapy",
-          "Proton Beam Radiation Therapy",
-          "Radiation Therapy",
-          "Radiofrequency Ablation",
-          "Radiopharmaceutical",
-          "Stem Cell Transplant",
-          "Stereotactic Body Radiation Therapy",
-          "Stereotactic Radiosurgery",
-          "Surgical Procedure",
-          "Targeted Molecular Therapy",
-          "Targeted Therapy",
-          "Unknown",
-          "Vaccine Therapy"
+        "oneOf": [
+          {
+            "const": "3-Dimensional Conformal Radiation Therapy",
+            "description": "A process by which a dose of radiation is automatically shaped to closely conform to the entire volume of the tumor, so that surrounding normal tissue is spared and treatment toxicity is decreased.",
+            "title": "3-Dimensional Conformal Radiation Therapy"
+          },
+          {
+            "const": "Ablation Therapy",
+            "description": "Removal, separation, detachment, extirpation, or eradication of a body part, pathway, or function by surgery, chemical destruction, morbid process, or noxious substance.",
+            "title": "Ablation Therapy"
+          },
+          {
+            "const": "Allogeneic Hematopoietic Stem Cell Transplantation",
+            "description": "A clinical treatment in which hematopoietic stem cells (HSCs) are transferred from one genetically dissimilar individual to another.",
+            "title": "Allogeneic Hematopoietic Stem Cell Transplantation"
+          },
+          {
+            "const": "Autologous Stem Cell Transplantation",
+            "description": "Stem cell transfer or transplantation in which the patient is their own donor.",
+            "title": "Autologous Stem Cell Transplantation"
+          },
+          {
+            "const": "Brachytherapy",
+            "description": "A type of radiation therapy in which radioactive material is placed inside the body, into a tumor or body cavity.",
+            "title": "Brachytherapy"
+          },
+          {
+            "const": "Cellular Therapy",
+            "description": "Utilization of specific cells, modified or not, for treatment of diseases. Donor lymphocyte infusion is a type of cellular therapy.",
+            "title": "Cellular Therapy"
+          },
+          {
+            "const": "Chemotherapy",
+            "description": "The use of synthetic or naturally-occurring chemicals for the treatment of diseases.",
+            "title": "Chemotherapy"
+          },
+          {
+            "const": "Concurrent Chemoradiation",
+            "description": "Treatment in which radiation therapy is administered at the same time as chemotherapy.",
+            "title": "Concurrent Chemoradiation"
+          },
+          {
+            "const": "Conditioning Therapy",
+            "description": "Administration of high doses of chemotherapy or radiation therapy, as well as immunosuppressive therapy, to a transplant recipient prior to a bone marrow or hematopoietic stem cell transplant.",
+            "title": "Conditioning Therapy"
+          },
+          {
+            "const": "Control",
+            "description": "A negative control in which the subject or specimen received no active treatment, used as a comparator.",
+            "title": "Control"
+          },
+          {
+            "const": "Conventional Radiotherapy",
+            "description": "A course of radiotherapy where minimal imaging support (i.e. X-ray films) is used to determine the positioning of radiotherapy.",
+            "title": "Conventional Radiotherapy"
+          },
+          {
+            "const": "Electron Beam Radiation Therapy",
+            "description": "Radiation therapy using an electron beam.",
+            "title": "Electron Beam Radiation Therapy"
+          },
+          {
+            "const": "External Beam Radiation Therapy",
+            "description": "Radiation therapy in which high-energy beams are delivered to the tumor from outside of the body.",
+            "title": "External Beam Radiation Therapy"
+          },
+          {
+            "const": "High-Dose Rate Brachytherapy",
+            "description": "Internal radiation treatment that targets a cancerous tissue with accurate, high doses of radiation through the use of inserted temporary implants.",
+            "title": "High-Dose Rate Brachytherapy"
+          },
+          {
+            "const": "Hormone Therapy",
+            "description": "Various treatment modalities that produce the desired therapeutic effect by means of a change of hormone/hormones level.",
+            "title": "Hormone Therapy"
+          },
+          {
+            "const": "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant",
+            "description": "Graft versus host disease prophylaxis or therapy administered in the context of a transplant.",
+            "title": "Immunosuppressive Therapy/GVHD Prophylaxis for Transplant"
+          },
+          {
+            "const": "Immunotherapy",
+            "description": "Therapy designed to induce changes in a patient's immune status in order to treat disease.",
+            "title": "Immunotherapy"
+          },
+          {
+            "const": "Intensity-Modulated Radiation Therapy",
+            "description": "An advanced form of 3-Dimensional Conformal Radiation Therapy (3D CRT) that involves the use of varying intensities of small radiation beams to produce dosage distributions that are more precise than those possible with 3D CRT.",
+            "title": "Intensity-Modulated Radiation Therapy"
+          },
+          {
+            "const": "Low-Dose Rate Brachytherapy",
+            "description": "Internal radiation treatment that targets a cancerous tissue with low doses of radiation through the use of inserted temporary or permanent implants.",
+            "title": "Low-Dose Rate Brachytherapy"
+          },
+          {
+            "const": "Not Reported",
+            "description": "Not provided or available.",
+            "title": "Not Reported"
+          },
+          {
+            "const": "Oncolytic Virus Therapy",
+            "description": "A targeted therapy that uses viral infection to cause the lysis of tumor cells.",
+            "title": "Oncolytic Virus Therapy"
+          },
+          {
+            "const": "Organ Transplantation",
+            "description": "The transfer of an organ, organ part, or tissue from one body to another, for the purpose of replacing the recipient's damaged or failing organ with a working one from the donor. Donors can be living, or cadaveric (dead).",
+            "title": "Organ Transplantation"
+          },
+          {
+            "const": "Palliative Care",
+            "description": "The patient- and family-centered active holistic care of patients with advanced, progressive disease, encompassing pain and symptom control, communication about treatment and prognosis, and psychosocial and spiritual support, with the goal of achieving the best quality of life for patients and their families.",
+            "title": "Palliative Care"
+          },
+          {
+            "const": "Pharmacotherapy",
+            "description": "Treatment of disease through the use of drugs.",
+            "title": "Pharmacotherapy"
+          },
+          {
+            "const": "Photon Beam Radiation Therapy",
+            "description": "Radiation therapy using a photon beam.",
+            "title": "Photon Beam Radiation Therapy"
+          },
+          {
+            "const": "Post-Transplant Salvage Therapy",
+            "description": "Treatment administered after a transplant when standard therapy has failed or a relapse has occurred.",
+            "title": "Post-Transplant Salvage Therapy"
+          },
+          {
+            "const": "Proton Beam Radiation Therapy",
+            "description": "A type of external beam radiation therapy using a beam of protons. It has the advantage of precisely localizing the radiation dose on the targeted tissue and avoiding damage to the healthy surrounding tissue.",
+            "title": "Proton Beam Radiation Therapy"
+          },
+          {
+            "const": "Radiation Therapy",
+            "description": "Treatment of a disease by means of exposure of the target or the whole body to radiation. Radiation therapy is often used as part of curative therapy and occasionally as a component of palliative treatment for cancer.",
+            "title": "Radiation Therapy"
+          },
+          {
+            "const": "Radiofrequency Ablation",
+            "description": "A therapeutic procedure to kill tissue using radiowaves to generate heat. The procedure is performed by the insertion of an electrode into a target tissue; electrical energy delivered to the electrode heats and destroys the tissue.",
+            "title": "Radiofrequency Ablation"
+          },
+          {
+            "const": "Radiopharmaceutical",
+            "description": "An agent that contains a radioactive isotope and is used for diagnostic or therapeutic purposes.",
+            "title": "Radiopharmaceutical"
+          },
+          {
+            "const": "Stem Cell Transplant",
+            "description": "A therapeutic procedure that involves the transplantation of hematopoietic stem cells, either with the patient as their own donor or from a donor to the patient, used for the treatment of malignant and non-malignant diseases.",
+            "title": "Stem Cell Transplant"
+          },
+          {
+            "const": "Stereotactic Body Radiation Therapy",
+            "description": "Stereotactic radiation therapy in which one or several maximum dose radiation treatments are delivered targeting cancers of the body, excluding the brain or spine.",
+            "title": "Stereotactic Body Radiation Therapy"
+          },
+          {
+            "const": "Stereotactic Radiosurgery",
+            "description": "A non-surgical procedure that was developed to deliver one or several maximum dose targeted radiation treatments for cancers in the brain or spine.",
+            "title": "Stereotactic Radiosurgery"
+          },
+          {
+            "const": "Surgical Procedure",
+            "description": "A diagnostic or treatment procedure performed by manual and/or instrumental means, often involving an incision and the removal or replacement of a diseased organ or tissue.",
+            "title": "Surgical Procedure"
+          },
+          {
+            "const": "Targeted Molecular Therapy",
+            "description": "Cancer therapies designed to act upon specific molecules in metabolic pathways or processes involved in carcinogenesis, tumor growth, or tumor spread.",
+            "title": "Targeted Molecular Therapy"
+          },
+          {
+            "const": "Targeted Therapy",
+            "description": "A type of cancer treatment that uses testing and medication to more precisely identify and treat cancer, targeting genes or proteins necessary to the proliferation of cancer cells.",
+            "title": "Targeted Therapy"
+          },
+          {
+            "const": "Unknown",
+            "description": "Not known, observed, recorded; or reported as unknown by the data contributor.",
+            "title": "Unknown"
+          },
+          {
+            "const": "Vaccine Therapy",
+            "description": "Immunotherapy using a preparation that stimulates the immune system to destroy pathogenic microorganisms or tumor cells.",
+            "title": "Vaccine Therapy"
+          }
         ],
         "type": "string"
       },

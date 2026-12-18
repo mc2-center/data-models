@@ -25,9 +25,17 @@
     },
     "ChannelAntibodyRole": {
       "description": "Is this antibody acting as a primary or secondary antibody?",
-      "enum": [
-        "Primary",
-        "Secondary"
+      "oneOf": [
+        {
+          "const": "Primary",
+          "description": "The role of an antibody to detect and bind a specific antigen in a sample (cell, tissue, protein blot).",
+          "title": "Primary"
+        },
+        {
+          "const": "Secondary",
+          "description": "The role of an antibody to detect and bind a primary antibody in a sample (cell, tissue, protein blot).",
+          "title": "Secondary"
+        }
       ],
       "title": "Channel Antibody Role"
     },
@@ -216,9 +224,17 @@
     },
     "ChannelPassedQC": {
       "description": "Identify stains that did not pass QC but are included in the dataset.",
-      "enum": [
-        "No - Channel Failed QC",
-        "Yes"
+      "oneOf": [
+        {
+          "const": "No - Channel Failed QC",
+          "description": "The non-affirmative response to a question.",
+          "title": "No - Channel Failed QC"
+        },
+        {
+          "const": "Yes",
+          "description": "The affirmative response to a question.",
+          "title": "Yes"
+        }
       ],
       "title": "Channel Passed QC"
     },

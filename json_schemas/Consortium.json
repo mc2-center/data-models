@@ -20,28 +20,112 @@
     },
     "ConsortiumFundingAgency": {
       "description": "Funding agency of research consortium",
-      "enum": [
-        "Broad Institute",
-        "Center for Biomedical Informatics and Information Technology",
-        "Center for Inherited Disease Research",
-        "Department of Defense",
-        "Division of Cancer Control and Population Sciences",
-        "Evelyn H. Lauder Founder’s Fund for Metastatic Breast Cancer Research",
-        "Food and Drug Administration",
-        "Foundation Medicine Inc",
-        "Georgetown Lombardi Comprehensive Cancer Center",
-        "Knight Cancer Institute",
-        "Leukemia and Lymphoma Society",
-        "Multiple Myeloma Research Foundation",
-        "NCI Center for Cancer Research",
-        "National Cancer Institute",
-        "National Clinical Trials Network",
-        "National Institutes of Health",
-        "National Library of Medicine",
-        "Proteogenomic Translational Research Centers",
-        "Purdue University Center for Cancer Research",
-        "Transplant Recipients International Organization",
-        "UNC Lineberger Comprehensive Cancer Center"
+      "oneOf": [
+        {
+          "const": "Broad Institute",
+          "description": "A joint research venture of MIT and Harvard, established in 2004 to improve human health by using genomics to advance an understanding of the biology and treatment of human disease, and to help lay the groundwork for a new generation of therapies.",
+          "title": "Broad Institute"
+        },
+        {
+          "const": "Center for Biomedical Informatics and Information Technology",
+          "description": "A National Cancer Institute (NCI) Center that works to provide NCI staff and the cancer research community with the data science, information technology, and data sharing tools they need to advance the knowledge of cancer.",
+          "title": "Center for Biomedical Informatics and Information Technology"
+        },
+        {
+          "const": "Center for Inherited Disease Research",
+          "description": "A program at Johns Hopkins University, supported by the National Cancer Institute, that supports the genetics community by providing high-quality, cutting edge genomics services and technologies in order to expand the understanding of disease and catalyze discoveries that translate to patient care.",
+          "title": "Center for Inherited Disease Research"
+        },
+        {
+          "const": "Department of Defense",
+          "description": "According to the FY2004 Defense Appropriations Act, DOD is responsible for funding of several cancer research programs such as studies on breast, ovarian, and prostate cancer, leukemia, and myeloproliferative disease.",
+          "title": "Department of Defense"
+        },
+        {
+          "const": "Division of Cancer Control and Population Sciences",
+          "description": "Conducts and supports an integrated program of the highest quality genetic, epidemiological, behavioral, social, applied, and surveillance cancer research.",
+          "title": "Division of Cancer Control and Population Sciences"
+        },
+        {
+          "const": "Evelyn H. Lauder Founder’s Fund for Metastatic Breast Cancer Research",
+          "description": "An international, multi-year collaboration to understand the molecular basis of metastasis in real people in real time. It aims to identify the molecular changes that occur as breast cancer evolves from a localized disease to one that has metastasized.",
+          "title": "Evelyn H. Lauder Founder’s Fund for Metastatic Breast Cancer Research"
+        },
+        {
+          "const": "Food and Drug Administration",
+          "description": "One of the agencies of the U.S. Department of Health and Human Services. It assures the safety of foods and cosmetics, and the safety and efficacy of pharmaceuticals, biological products, radiation emitting products, medical devices, and also, animal feed and drugs.",
+          "title": "Food and Drug Administration"
+        },
+        {
+          "const": "Foundation Medicine Inc",
+          "description": "A biotechnology company which develops and manufactures genomic analysis diagnostics based on next-generation sequencing technology for detection of solid and circulating cancers.",
+          "title": "Foundation Medicine Inc"
+        },
+        {
+          "const": "Georgetown Lombardi Comprehensive Cancer Center",
+          "description": "The mission of the Georgetown Lombardi Comprehensive Cancer Center is to improve the diagnosis, treatment, and prevention of cancer through innovative basic science, clinical research, patient care, community outreach, and the training of cancer specialists of the future.",
+          "title": "Georgetown Lombardi Comprehensive Cancer Center"
+        },
+        {
+          "const": "Knight Cancer Institute",
+          "description": "The mission of the Knight Cancer Institute is to translate discoveries into better ways to diagnose, prevent, and treat cancer. It became an NCI-designated Cancer Center in 1997.",
+          "title": "Knight Cancer Institute"
+        },
+        {
+          "const": "Leukemia and Lymphoma Society",
+          "description": "A charitable organization that is the largest non-profit funding source for blood cancer research around the world. It also provides free information and support services for patients and their families, and is an advocate for those seeking access to quality, affordable, coordinated care.",
+          "title": "Leukemia and Lymphoma Society"
+        },
+        {
+          "const": "Multiple Myeloma Research Foundation",
+          "description": "A charitable organization that funds development and delivery of next-generation therapies, the leverage of data to identify optimal and more personalized treatment approaches, and empowers myeloma patients and the broader community with information and resources.",
+          "title": "Multiple Myeloma Research Foundation"
+        },
+        {
+          "const": "NCI Center for Cancer Research",
+          "description": "Formed in Jan, 2001 by the merger of the Division of Clinical Sciences and the Division of Basic Sciences, the Center for Cancer Research is the largest component of the National Cancer Institute's Intramural Research Program.",
+          "title": "NCI Center for Cancer Research"
+        },
+        {
+          "const": "National Cancer Institute",
+          "description": "The Federal Government's principal agency for cancer research. NCI conducts, coordinates, and funds cancer research, training, health information dissemination, and other programs with respect to the cause, diagnosis, prevention, and treatment of cancer. Part of the National Institutes of Health.",
+          "title": "National Cancer Institute"
+        },
+        {
+          "const": "National Clinical Trials Network",
+          "description": "National Clinical Trials Network (NCI)",
+          "title": "National Clinical Trials Network"
+        },
+        {
+          "const": "National Institutes of Health",
+          "description": "The primary agency of the U.S. federal government responsible for biomedical and public health research, comprising multiple institutes and centers including the National Cancer Institute.",
+          "title": "National Institutes of Health"
+        },
+        {
+          "const": "National Library of Medicine",
+          "description": "A division of the National Institutes of Health, it is the world's largest biomedical library. Its mission is to enable biomedical research, support health care and public health, and promote healthy behavior.",
+          "title": "National Library of Medicine"
+        },
+        {
+          "const": "Proteogenomic Translational Research Centers",
+          "description": "Proteogenomic Translational Research Center",
+          "title": "Proteogenomic Translational Research Centers"
+        },
+        {
+          "const": "Purdue University Center for Cancer Research",
+          "description": "The mission of the Purdue University Center for Cancer Research is to promote discovery in the areas of biological phenomena, new chemical entities, and new technology that leads to the development of innovative instrumentation, new diagnostic tools, and novel therapeutics.",
+          "title": "Purdue University Center for Cancer Research"
+        },
+        {
+          "const": "Transplant Recipients International Organization",
+          "description": "A not-for-profit, international organization committed to improving the quality of life for transplant candidates, transplant recipients, families of transplant candidates and recipients, and families of organ and tissue donors.",
+          "title": "Transplant Recipients International Organization"
+        },
+        {
+          "const": "UNC Lineberger Comprehensive Cancer Center",
+          "description": "The mission of the UNC Lineberger Comprehensive Cancer Center is to reduce cancer occurrence and death through research, treatment, training, and outreach. Designated as an NCI cancer center in 1975 and as a comprehensive cancer center in 1990.",
+          "title": "UNC Lineberger Comprehensive Cancer Center"
+        }
       ],
       "title": "Consortium Funding Agency"
     },

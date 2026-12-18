@@ -14,11 +14,27 @@
     "ChairRoles": {
       "description": "Committee or working group chair role(s) the individual fulfilled (current and former). Multiple values permitted, comma separated.",
       "items": {
-        "enum": [
-          "Annual Meeting",
-          "None",
-          "Steering Committee",
-          "Working Group"
+        "oneOf": [
+          {
+            "const": "Annual Meeting",
+            "description": "The individual chairs or co-chairs the MC2 Center's annual meeting.",
+            "title": "Annual Meeting"
+          },
+          {
+            "const": "None",
+            "description": "The individual does not hold a chair role.",
+            "title": "None"
+          },
+          {
+            "const": "Steering Committee",
+            "description": "The individual chairs or co-chairs the MC2 Center's steering committee.",
+            "title": "Steering Committee"
+          },
+          {
+            "const": "Working Group",
+            "description": "The individual chairs or co-chairs one of the MC2 Center's working groups.",
+            "title": "Working Group"
+          }
         ],
         "type": "string"
       },
@@ -126,17 +142,57 @@
     "WorkingGroupParticipation": {
       "description": "CSBC/PSON working group(s) of which the individual is a member (current and former). Multiple values permitted, comma separated.",
       "items": {
-        "enum": [
-          "Cancer Metabolism",
-          "Cell and Tissue Mechanics",
-          "Education and Outreach",
-          "Image Analysis",
-          "Navigating Cancer with Science and Art",
-          "None",
-          "Patient Advocacy Working Group",
-          "Protein-Protein Interactions",
-          "Resource and Data Sharing",
-          "Spatial Profiling"
+        "oneOf": [
+          {
+            "const": "Cancer Metabolism",
+            "description": "MC2 Center working group focused on the study of metabolic reprogramming in cancer.",
+            "title": "Cancer Metabolism"
+          },
+          {
+            "const": "Cell and Tissue Mechanics",
+            "description": "MC2 Center working group focused on the mechanical properties and behavior of cells and tissues in cancer.",
+            "title": "Cell and Tissue Mechanics"
+          },
+          {
+            "const": "Education and Outreach",
+            "description": "MC2 Center working group focused on training, education, and community outreach activities.",
+            "title": "Education and Outreach"
+          },
+          {
+            "const": "Image Analysis",
+            "description": "MC2 Center working group focused on methods and tools for analyzing imaging data.",
+            "title": "Image Analysis"
+          },
+          {
+            "const": "Navigating Cancer with Science and Art",
+            "description": "MC2 Center working group focused on using art-based approaches to communicate and explore cancer science.",
+            "title": "Navigating Cancer with Science and Art"
+          },
+          {
+            "const": "None",
+            "description": "The individual does not participate in an MC2 Center working group.",
+            "title": "None"
+          },
+          {
+            "const": "Patient Advocacy Working Group",
+            "description": "MC2 Center working group focused on incorporating patient advocate perspectives into research.",
+            "title": "Patient Advocacy Working Group"
+          },
+          {
+            "const": "Protein-Protein Interactions",
+            "description": "MC2 Center working group focused on the study of interactions between proteins in cancer biology.",
+            "title": "Protein-Protein Interactions"
+          },
+          {
+            "const": "Resource and Data Sharing",
+            "description": "MC2 Center working group focused on promoting and standardizing the sharing of research resources and data.",
+            "title": "Resource and Data Sharing"
+          },
+          {
+            "const": "Spatial Profiling",
+            "description": "MC2 Center working group focused on spatial profiling of tumors and their microenvironment.",
+            "title": "Spatial Profiling"
+          }
         ],
         "type": "string"
       },

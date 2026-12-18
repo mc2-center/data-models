@@ -382,11 +382,27 @@
     "DataPermission": {
       "description": "The permissions associated with the data under the access requirement. Equivalent to DUOPlus4.",
       "items": {
-        "enum": [
-          "Agreement",
-          "Attestation",
-          "Award",
-          "Other"
+        "oneOf": [
+          {
+            "const": "Agreement",
+            "description": "Access or use of the data is governed by a signed data use agreement between the requester and the data provider.",
+            "title": "Agreement"
+          },
+          {
+            "const": "Attestation",
+            "description": "Access or use of the data requires the requester to attest to certain conditions of use (e.g., intended purpose, compliance with policies).",
+            "title": "Attestation"
+          },
+          {
+            "const": "Award",
+            "description": "Access or use of the data is granted as part of a formal award or allocation process (e.g., a data access committee approval).",
+            "title": "Award"
+          },
+          {
+            "const": "Other",
+            "description": "A data permission mechanism not covered by any of the other listed values.",
+            "title": "Other"
+          }
         ],
         "type": "string"
       },
@@ -396,11 +412,27 @@
     "DataTier": {
       "description": "The tier of data access associated with the access requirement. Equivalent to DUOPlus5.",
       "items": {
-        "enum": [
-          "Anonymous",
-          "Controlled",
-          "Open",
-          "Private"
+        "oneOf": [
+          {
+            "const": "Anonymous",
+            "description": "Data can be viewed and downloaded anonymously by anyone on the internet.",
+            "title": "Anonymous"
+          },
+          {
+            "const": "Controlled",
+            "description": "Users must have a Synapse account and satisfy access conditions to download data.",
+            "title": "Controlled"
+          },
+          {
+            "const": "Open",
+            "description": "Users must have a Synapse account to download data.",
+            "title": "Open"
+          },
+          {
+            "const": "Private",
+            "description": "Users must be provided access to data in Synapse by a project administrator.",
+            "title": "Private"
+          }
         ],
         "type": "string"
       },
@@ -410,39 +442,167 @@
     "DataUseCodes": {
       "description": "DUO code - A data item that is used to indicate consent permissions for datasets and/or materials, and relates to the purposes for which datasets and/or material might be removed, stored or used. Available DUO code definitions can be found here: https://mc2-center.github.io/data-models/valid_values/shared/#attribute-data-use-codes",
       "items": {
-        "enum": [
-          "DUO:0000004",
-          "DUO:0000006",
-          "DUO:0000007",
-          "DUO:0000011",
-          "DUO:0000012",
-          "DUO:0000015",
-          "DUO:0000016",
-          "DUO:0000017",
-          "DUO:0000018",
-          "DUO:0000019",
-          "DUO:0000020",
-          "DUO:0000021",
-          "DUO:0000022",
-          "DUO:0000024",
-          "DUO:0000025",
-          "DUO:0000026",
-          "DUO:0000027",
-          "DUO:0000028",
-          "DUO:0000029",
-          "DUO:0000042",
-          "DUO:0000043",
-          "DUO:0000044",
-          "DUO:0000045",
-          "DUO:0000046",
-          "DUOPlus1",
-          "DUOPlus2",
-          "DUOPlus3",
-          "DUOPlus4",
-          "DUOPlus5",
-          "DUOPlus6",
-          "DUOPlus7",
-          "Pending Annotation"
+        "oneOf": [
+          {
+            "const": "DUO:0000004",
+            "description": "This data use permission indicates there is no restriction on use.",
+            "title": "DUO:0000004"
+          },
+          {
+            "const": "DUO:0000006",
+            "description": "This data use permission indicates that use is allowed for health/medical/biomedical purposes; does not include the study of population origins or ancestry.",
+            "title": "DUO:0000006"
+          },
+          {
+            "const": "DUO:0000007",
+            "description": "This data use permission indicates that use is allowed provided it is related to the specified disease. If providing this term, please provide the disease MONDO ID(s) in column diseaseSpecificResearch.",
+            "title": "DUO:0000007"
+          },
+          {
+            "const": "DUO:0000011",
+            "description": "This data use permission indicates that use of the data is limited to the study of population origins or ancestry.",
+            "title": "DUO:0000011"
+          },
+          {
+            "const": "DUO:0000012",
+            "description": "This data use modifier indicates that use is limited to studies of a certain research type. If providing this term, please note the research type(s) in column researchSpecificRestrictions.",
+            "title": "DUO:0000012"
+          },
+          {
+            "const": "DUO:0000015",
+            "description": "This data use modifier indicates that use does not allow methods development research (e.g., development of software or algorithms).",
+            "title": "DUO:0000015"
+          },
+          {
+            "const": "DUO:0000016",
+            "description": "This data use modifier indicates that use is limited to genetic studies only (i.e., studies that include genotype research alone or both genotype and phenotype research, but not phenotype research exclusively)",
+            "title": "DUO:0000016"
+          },
+          {
+            "const": "DUO:0000017",
+            "description": "Data use modifiers indicate additional conditions for use.",
+            "title": "DUO:0000017"
+          },
+          {
+            "const": "DUO:0000018",
+            "description": "This data use modifier indicates that use of the data is limited to not-for-profit organizations and not-for-profit use, non-commercial use.",
+            "title": "DUO:0000018"
+          },
+          {
+            "const": "DUO:0000019",
+            "description": "This data use modifier indicates that requestor agrees to make results of studies using the data available to the larger scientific community.",
+            "title": "DUO:0000019"
+          },
+          {
+            "const": "DUO:0000020",
+            "description": "This data use modifier indicates that the requestor must agree to collaboration with the primary study investigator(s). If providing this term, please note the contact email in column collaborationRequired.",
+            "title": "DUO:0000020"
+          },
+          {
+            "const": "DUO:0000021",
+            "description": "This data use modifier indicates that the requestor must provide documentation of local IRB/ERB approval.",
+            "title": "DUO:0000021"
+          },
+          {
+            "const": "DUO:0000022",
+            "description": "This data use modifier indicates that use is limited to within a specific geographic region. If providing this term, please provide the applicable country code(s) in column geographicalRestriction.",
+            "title": "DUO:0000022"
+          },
+          {
+            "const": "DUO:0000024",
+            "description": "This data use modifier indicates that requestor agrees not to publish results of studies until a specific date. If providing this term, please provide the date in column publicationMoratorium.",
+            "title": "DUO:0000024"
+          },
+          {
+            "const": "DUO:0000025",
+            "description": "This data use modifier indicates that use is approved for a specific number of months. If providing this term, please provide the number of months in column timeLimitOnUse.",
+            "title": "DUO:0000025"
+          },
+          {
+            "const": "DUO:0000026",
+            "description": "This data use modifier indicates that use is limited to use by approved users. If providing this term, please describe the restrictions in column userSpecificRestriction.",
+            "title": "DUO:0000026"
+          },
+          {
+            "const": "DUO:0000027",
+            "description": "This data use modifier indicates that use is limited to use within an approved project.",
+            "title": "DUO:0000027"
+          },
+          {
+            "const": "DUO:0000028",
+            "description": "This data use modifier indicates that use is limited to use within an approved institution. If providing this term, please provide the institution ROR ID(s) in column institutionSpecificRestriction.",
+            "title": "DUO:0000028"
+          },
+          {
+            "const": "DUO:0000029",
+            "description": "This data use modifier indicates that the requestor must return derived/enriched data to the database/resource.",
+            "title": "DUO:0000029"
+          },
+          {
+            "const": "DUO:0000042",
+            "description": "This data use permission indicates that use is allowed for general research use for any research purpose.",
+            "title": "DUO:0000042"
+          },
+          {
+            "const": "DUO:0000043",
+            "description": "This data use modifier indicates that use is allowed for clinical use and care.",
+            "title": "DUO:0000043"
+          },
+          {
+            "const": "DUO:0000044",
+            "description": "This data use modifier indicates use for purposes of population, origin, or ancestry research is prohibited.",
+            "title": "DUO:0000044"
+          },
+          {
+            "const": "DUO:0000045",
+            "description": "This data use modifier indicates that use of the data is limited to not-for-profit organizations.",
+            "title": "DUO:0000045"
+          },
+          {
+            "const": "DUO:0000046",
+            "description": "This data use modifier indicates that use of the data is limited to not-for-profit use.",
+            "title": "DUO:0000046"
+          },
+          {
+            "const": "DUOPlus1",
+            "description": "Source geography is relevant to governance decisions. If providing this term, please provide the applicable country code(s) in column sourceGeography",
+            "title": "DUOPlus1"
+          },
+          {
+            "const": "DUOPlus2",
+            "description": "Study population is relevant to governance decisions. If providing this term, please provide the applicable population type(s) in column populationType.",
+            "title": "DUOPlus2"
+          },
+          {
+            "const": "DUOPlus3",
+            "description": "Data deidentification is relevant to governance decisions. If providing this term, please provide the applicable deidentification type(s) in column deidentificationType.",
+            "title": "DUOPlus3"
+          },
+          {
+            "const": "DUOPlus4",
+            "description": "A data permission designation is associated with the Study. If providing this term, please provide the applicable permission type(s) in column dataPermission.",
+            "title": "DUOPlus4"
+          },
+          {
+            "const": "DUOPlus5",
+            "description": "A data tier designation is associated with the Study. If providing this term, please provide the applicable data tier designation(s) in column dataTier.",
+            "title": "DUOPlus5"
+          },
+          {
+            "const": "DUOPlus6",
+            "description": "A license is associated with the Study. If providing this term, please provide the applicable license in column license.",
+            "title": "DUOPlus6"
+          },
+          {
+            "const": "DUOPlus7",
+            "description": "Attribution conditions are associated with this Study. If providing this term, please provide the attribution statement in column attribution.",
+            "title": "DUOPlus7"
+          },
+          {
+            "const": "Pending Annotation",
+            "description": "Data Use Codes have not yet been provided or documented for this resource.",
+            "title": "Pending Annotation"
+          }
         ],
         "type": "string"
       },
@@ -452,11 +612,27 @@
     "DeidentificationType": {
       "description": "The type of de-identification applied to the data associated with the access requirement. Equivalent to DUOPlus3.",
       "items": {
-        "enum": [
-          "Automatic",
-          "Manual",
-          "Not Applicable",
-          "Semiautomatic"
+        "oneOf": [
+          {
+            "const": "Automatic",
+            "description": "Operating with minimal human intervention; independent of external control.",
+            "title": "Automatic"
+          },
+          {
+            "const": "Manual",
+            "description": "Of or related to the hands; reference to a method, process, task, or activity being done by hand (as opposed as being performed with the assistance of automation or other supportive means).",
+            "title": "Manual"
+          },
+          {
+            "const": "Not Applicable",
+            "description": "Determination of a value is not relevant in the current context.",
+            "title": "Not Applicable"
+          },
+          {
+            "const": "Semiautomatic",
+            "description": "Of or related to a method or process performed using a combination of manual and automatic means.",
+            "title": "Semiautomatic"
+          }
         ],
         "type": "string"
       },
@@ -472,256 +648,1252 @@
     "GeographicalRestriction": {
       "description": "The specific geographic region(s) to which use is limited by the access requirement.",
       "items": {
-        "enum": [
-          "AD",
-          "AE",
-          "AF",
-          "AG",
-          "AI",
-          "AL",
-          "AM",
-          "AO",
-          "AQ",
-          "AR",
-          "AS",
-          "AT",
-          "AU",
-          "AW",
-          "AX",
-          "AZ",
-          "BA",
-          "BB",
-          "BD",
-          "BE",
-          "BF",
-          "BG",
-          "BH",
-          "BI",
-          "BJ",
-          "BL",
-          "BM",
-          "BN",
-          "BO",
-          "BQ",
-          "BR",
-          "BS",
-          "BT",
-          "BV",
-          "BW",
-          "BY",
-          "BZ",
-          "CA",
-          "CC",
-          "CD",
-          "CF",
-          "CG",
-          "CH",
-          "CI",
-          "CK",
-          "CL",
-          "CM",
-          "CN",
-          "CO",
-          "CR",
-          "CU",
-          "CV",
-          "CW",
-          "CX",
-          "CY",
-          "CZ",
-          "DE",
-          "DJ",
-          "DK",
-          "DM",
-          "DO",
-          "DZ",
-          "EC",
-          "EE",
-          "EG",
-          "EH",
-          "ER",
-          "ES",
-          "ET",
-          "FI",
-          "FJ",
-          "FK",
-          "FM",
-          "FO",
-          "FR",
-          "GA",
-          "GB",
-          "GD",
-          "GE",
-          "GF",
-          "GG",
-          "GH",
-          "GI",
-          "GL",
-          "GM",
-          "GN",
-          "GP",
-          "GQ",
-          "GR",
-          "GS",
-          "GT",
-          "GU",
-          "GW",
-          "GY",
-          "HK",
-          "HM",
-          "HN",
-          "HR",
-          "HT",
-          "HU",
-          "ID",
-          "IE",
-          "IL",
-          "IM",
-          "IN",
-          "IO",
-          "IQ",
-          "IR",
-          "IS",
-          "IT",
-          "JE",
-          "JM",
-          "JO",
-          "JP",
-          "KE",
-          "KG",
-          "KH",
-          "KI",
-          "KM",
-          "KN",
-          "KP",
-          "KR",
-          "KW",
-          "KY",
-          "KZ",
-          "LA",
-          "LB",
-          "LC",
-          "LI",
-          "LK",
-          "LR",
-          "LS",
-          "LT",
-          "LU",
-          "LV",
-          "LY",
-          "MA",
-          "MC",
-          "MD",
-          "ME",
-          "MF",
-          "MG",
-          "MH",
-          "MK",
-          "ML",
-          "MM",
-          "MN",
-          "MO",
-          "MP",
-          "MQ",
-          "MR",
-          "MS",
-          "MT",
-          "MU",
-          "MV",
-          "MW",
-          "MX",
-          "MY",
-          "MZ",
-          "NA",
-          "NC",
-          "NE",
-          "NF",
-          "NG",
-          "NI",
-          "NL",
-          "NO",
-          "NP",
-          "NR",
-          "NU",
-          "NZ",
-          "OM",
-          "PA",
-          "PE",
-          "PF",
-          "PG",
-          "PH",
-          "PK",
-          "PL",
-          "PM",
-          "PN",
-          "PR",
-          "PS",
-          "PT",
-          "PW",
-          "PY",
-          "QA",
-          "RE",
-          "RO",
-          "RS",
-          "RU",
-          "RW",
-          "SA",
-          "SB",
-          "SC",
-          "SD",
-          "SE",
-          "SG",
-          "SH",
-          "SI",
-          "SJ",
-          "SK",
-          "SL",
-          "SM",
-          "SN",
-          "SO",
-          "SR",
-          "SS",
-          "ST",
-          "SV",
-          "SX",
-          "SY",
-          "SZ",
-          "TC",
-          "TD",
-          "TF",
-          "TG",
-          "TH",
-          "TJ",
-          "TK",
-          "TL",
-          "TM",
-          "TN",
-          "TO",
-          "TR",
-          "TT",
-          "TV",
-          "TW",
-          "TZ",
-          "UA",
-          "UG",
-          "UM",
-          "US",
-          "UY",
-          "UZ",
-          "VA",
-          "VC",
-          "VE",
-          "VG",
-          "VI",
-          "VN",
-          "VU",
-          "WF",
-          "WS",
-          "YE",
-          "YT",
-          "ZA",
-          "ZM",
-          "ZW"
+        "oneOf": [
+          {
+            "const": "AD",
+            "description": "Andorra",
+            "title": "AD"
+          },
+          {
+            "const": "AE",
+            "description": "United Arab Emirates (the)",
+            "title": "AE"
+          },
+          {
+            "const": "AF",
+            "description": "Afghanistan",
+            "title": "AF"
+          },
+          {
+            "const": "AG",
+            "description": "Antigua and Barbuda",
+            "title": "AG"
+          },
+          {
+            "const": "AI",
+            "description": "Anguilla",
+            "title": "AI"
+          },
+          {
+            "const": "AL",
+            "description": "Albania",
+            "title": "AL"
+          },
+          {
+            "const": "AM",
+            "description": "Armenia",
+            "title": "AM"
+          },
+          {
+            "const": "AO",
+            "description": "Angola",
+            "title": "AO"
+          },
+          {
+            "const": "AQ",
+            "description": "Antarctica",
+            "title": "AQ"
+          },
+          {
+            "const": "AR",
+            "description": "Argentina",
+            "title": "AR"
+          },
+          {
+            "const": "AS",
+            "description": "American Samoa",
+            "title": "AS"
+          },
+          {
+            "const": "AT",
+            "description": "Austria",
+            "title": "AT"
+          },
+          {
+            "const": "AU",
+            "description": "Australia",
+            "title": "AU"
+          },
+          {
+            "const": "AW",
+            "description": "Aruba",
+            "title": "AW"
+          },
+          {
+            "const": "AX",
+            "description": "Åland Islands",
+            "title": "AX"
+          },
+          {
+            "const": "AZ",
+            "description": "Azerbaijan",
+            "title": "AZ"
+          },
+          {
+            "const": "BA",
+            "description": "Bosnia and Herzegovina",
+            "title": "BA"
+          },
+          {
+            "const": "BB",
+            "description": "Barbados",
+            "title": "BB"
+          },
+          {
+            "const": "BD",
+            "description": "Bangladesh",
+            "title": "BD"
+          },
+          {
+            "const": "BE",
+            "description": "Belgium",
+            "title": "BE"
+          },
+          {
+            "const": "BF",
+            "description": "Burkina Faso",
+            "title": "BF"
+          },
+          {
+            "const": "BG",
+            "description": "Bulgaria",
+            "title": "BG"
+          },
+          {
+            "const": "BH",
+            "description": "Bahrain",
+            "title": "BH"
+          },
+          {
+            "const": "BI",
+            "description": "Burundi",
+            "title": "BI"
+          },
+          {
+            "const": "BJ",
+            "description": "Benin",
+            "title": "BJ"
+          },
+          {
+            "const": "BL",
+            "description": "Saint Barthélemy",
+            "title": "BL"
+          },
+          {
+            "const": "BM",
+            "description": "Bermuda",
+            "title": "BM"
+          },
+          {
+            "const": "BN",
+            "description": "Brunei Darussalam",
+            "title": "BN"
+          },
+          {
+            "const": "BO",
+            "description": "Bolivia (Plurinational State of)",
+            "title": "BO"
+          },
+          {
+            "const": "BQ",
+            "description": "Bonaire, Sint Eustatius and Saba",
+            "title": "BQ"
+          },
+          {
+            "const": "BR",
+            "description": "Brazil",
+            "title": "BR"
+          },
+          {
+            "const": "BS",
+            "description": "Bahamas (the)",
+            "title": "BS"
+          },
+          {
+            "const": "BT",
+            "description": "Bhutan",
+            "title": "BT"
+          },
+          {
+            "const": "BV",
+            "description": "Bouvet Island",
+            "title": "BV"
+          },
+          {
+            "const": "BW",
+            "description": "Botswana",
+            "title": "BW"
+          },
+          {
+            "const": "BY",
+            "description": "Belarus",
+            "title": "BY"
+          },
+          {
+            "const": "BZ",
+            "description": "Belize",
+            "title": "BZ"
+          },
+          {
+            "const": "CA",
+            "description": "Canada",
+            "title": "CA"
+          },
+          {
+            "const": "CC",
+            "description": "Cocos (Keeling) Islands (the)",
+            "title": "CC"
+          },
+          {
+            "const": "CD",
+            "description": "Congo (the Democratic Republic of the)",
+            "title": "CD"
+          },
+          {
+            "const": "CF",
+            "description": "Central African Republic (the)",
+            "title": "CF"
+          },
+          {
+            "const": "CG",
+            "description": "Congo (the)",
+            "title": "CG"
+          },
+          {
+            "const": "CH",
+            "description": "Switzerland",
+            "title": "CH"
+          },
+          {
+            "const": "CI",
+            "description": "Côte d'Ivoire",
+            "title": "CI"
+          },
+          {
+            "const": "CK",
+            "description": "Cook Islands (the)",
+            "title": "CK"
+          },
+          {
+            "const": "CL",
+            "description": "Chile",
+            "title": "CL"
+          },
+          {
+            "const": "CM",
+            "description": "Cameroon",
+            "title": "CM"
+          },
+          {
+            "const": "CN",
+            "description": "China",
+            "title": "CN"
+          },
+          {
+            "const": "CO",
+            "description": "Colombia",
+            "title": "CO"
+          },
+          {
+            "const": "CR",
+            "description": "Costa Rica",
+            "title": "CR"
+          },
+          {
+            "const": "CU",
+            "description": "Cuba",
+            "title": "CU"
+          },
+          {
+            "const": "CV",
+            "description": "Cabo Verde",
+            "title": "CV"
+          },
+          {
+            "const": "CW",
+            "description": "Curaçao",
+            "title": "CW"
+          },
+          {
+            "const": "CX",
+            "description": "Christmas Island",
+            "title": "CX"
+          },
+          {
+            "const": "CY",
+            "description": "Cyprus",
+            "title": "CY"
+          },
+          {
+            "const": "CZ",
+            "description": "Czechia",
+            "title": "CZ"
+          },
+          {
+            "const": "DE",
+            "description": "Germany",
+            "title": "DE"
+          },
+          {
+            "const": "DJ",
+            "description": "Djibouti",
+            "title": "DJ"
+          },
+          {
+            "const": "DK",
+            "description": "Denmark",
+            "title": "DK"
+          },
+          {
+            "const": "DM",
+            "description": "Dominica",
+            "title": "DM"
+          },
+          {
+            "const": "DO",
+            "description": "Dominican Republic (the)",
+            "title": "DO"
+          },
+          {
+            "const": "DZ",
+            "description": "Algeria",
+            "title": "DZ"
+          },
+          {
+            "const": "EC",
+            "description": "Ecuador",
+            "title": "EC"
+          },
+          {
+            "const": "EE",
+            "description": "Estonia",
+            "title": "EE"
+          },
+          {
+            "const": "EG",
+            "description": "Egypt",
+            "title": "EG"
+          },
+          {
+            "const": "EH",
+            "description": "Western Sahara*",
+            "title": "EH"
+          },
+          {
+            "const": "ER",
+            "description": "Eritrea",
+            "title": "ER"
+          },
+          {
+            "const": "ES",
+            "description": "Spain",
+            "title": "ES"
+          },
+          {
+            "const": "ET",
+            "description": "Ethiopia",
+            "title": "ET"
+          },
+          {
+            "const": "FI",
+            "description": "Finland",
+            "title": "FI"
+          },
+          {
+            "const": "FJ",
+            "description": "Fiji",
+            "title": "FJ"
+          },
+          {
+            "const": "FK",
+            "description": "Falkland Islands (the) [Malvinas]",
+            "title": "FK"
+          },
+          {
+            "const": "FM",
+            "description": "Micronesia (Federated States of)",
+            "title": "FM"
+          },
+          {
+            "const": "FO",
+            "description": "Faroe Islands (the)",
+            "title": "FO"
+          },
+          {
+            "const": "FR",
+            "description": "France",
+            "title": "FR"
+          },
+          {
+            "const": "GA",
+            "description": "Gabon",
+            "title": "GA"
+          },
+          {
+            "const": "GB",
+            "description": "United Kingdom of Great Britain and Northern Ireland (the)",
+            "title": "GB"
+          },
+          {
+            "const": "GD",
+            "description": "Grenada",
+            "title": "GD"
+          },
+          {
+            "const": "GE",
+            "description": "Georgia",
+            "title": "GE"
+          },
+          {
+            "const": "GF",
+            "description": "French Guiana",
+            "title": "GF"
+          },
+          {
+            "const": "GG",
+            "description": "Guernsey",
+            "title": "GG"
+          },
+          {
+            "const": "GH",
+            "description": "Ghana",
+            "title": "GH"
+          },
+          {
+            "const": "GI",
+            "description": "Gibraltar",
+            "title": "GI"
+          },
+          {
+            "const": "GL",
+            "description": "Greenland",
+            "title": "GL"
+          },
+          {
+            "const": "GM",
+            "description": "Gambia (the)",
+            "title": "GM"
+          },
+          {
+            "const": "GN",
+            "description": "Guinea",
+            "title": "GN"
+          },
+          {
+            "const": "GP",
+            "description": "Guadeloupe",
+            "title": "GP"
+          },
+          {
+            "const": "GQ",
+            "description": "Equatorial Guinea",
+            "title": "GQ"
+          },
+          {
+            "const": "GR",
+            "description": "Greece",
+            "title": "GR"
+          },
+          {
+            "const": "GS",
+            "description": "South Georgia and the South Sandwich Islands",
+            "title": "GS"
+          },
+          {
+            "const": "GT",
+            "description": "Guatemala",
+            "title": "GT"
+          },
+          {
+            "const": "GU",
+            "description": "Guam",
+            "title": "GU"
+          },
+          {
+            "const": "GW",
+            "description": "Guinea-Bissau",
+            "title": "GW"
+          },
+          {
+            "const": "GY",
+            "description": "Guyana",
+            "title": "GY"
+          },
+          {
+            "const": "HK",
+            "description": "Hong Kong",
+            "title": "HK"
+          },
+          {
+            "const": "HM",
+            "description": "Heard Island and McDonald Islands",
+            "title": "HM"
+          },
+          {
+            "const": "HN",
+            "description": "Honduras",
+            "title": "HN"
+          },
+          {
+            "const": "HR",
+            "description": "Croatia",
+            "title": "HR"
+          },
+          {
+            "const": "HT",
+            "description": "Haiti",
+            "title": "HT"
+          },
+          {
+            "const": "HU",
+            "description": "Hungary",
+            "title": "HU"
+          },
+          {
+            "const": "ID",
+            "description": "Indonesia",
+            "title": "ID"
+          },
+          {
+            "const": "IE",
+            "description": "Ireland",
+            "title": "IE"
+          },
+          {
+            "const": "IL",
+            "description": "Israel",
+            "title": "IL"
+          },
+          {
+            "const": "IM",
+            "description": "Isle of Man",
+            "title": "IM"
+          },
+          {
+            "const": "IN",
+            "description": "India",
+            "title": "IN"
+          },
+          {
+            "const": "IO",
+            "description": "British Indian Ocean Territory (the)",
+            "title": "IO"
+          },
+          {
+            "const": "IQ",
+            "description": "Iraq",
+            "title": "IQ"
+          },
+          {
+            "const": "IR",
+            "description": "Iran (Islamic Republic of)",
+            "title": "IR"
+          },
+          {
+            "const": "IS",
+            "description": "Iceland",
+            "title": "IS"
+          },
+          {
+            "const": "IT",
+            "description": "Italy",
+            "title": "IT"
+          },
+          {
+            "const": "JE",
+            "description": "Jersey",
+            "title": "JE"
+          },
+          {
+            "const": "JM",
+            "description": "Jamaica",
+            "title": "JM"
+          },
+          {
+            "const": "JO",
+            "description": "Jordan",
+            "title": "JO"
+          },
+          {
+            "const": "JP",
+            "description": "Japan",
+            "title": "JP"
+          },
+          {
+            "const": "KE",
+            "description": "Kenya",
+            "title": "KE"
+          },
+          {
+            "const": "KG",
+            "description": "Kyrgyzstan",
+            "title": "KG"
+          },
+          {
+            "const": "KH",
+            "description": "Cambodia",
+            "title": "KH"
+          },
+          {
+            "const": "KI",
+            "description": "Kiribati",
+            "title": "KI"
+          },
+          {
+            "const": "KM",
+            "description": "Comoros (the)",
+            "title": "KM"
+          },
+          {
+            "const": "KN",
+            "description": "Saint Kitts and Nevis",
+            "title": "KN"
+          },
+          {
+            "const": "KP",
+            "description": "Korea (the Democratic People's Republic of)",
+            "title": "KP"
+          },
+          {
+            "const": "KR",
+            "description": "Korea (the Republic of)",
+            "title": "KR"
+          },
+          {
+            "const": "KW",
+            "description": "Kuwait",
+            "title": "KW"
+          },
+          {
+            "const": "KY",
+            "description": "Cayman Islands (the)",
+            "title": "KY"
+          },
+          {
+            "const": "KZ",
+            "description": "Kazakhstan",
+            "title": "KZ"
+          },
+          {
+            "const": "LA",
+            "description": "Lao People's Democratic Republic (the)",
+            "title": "LA"
+          },
+          {
+            "const": "LB",
+            "description": "Lebanon",
+            "title": "LB"
+          },
+          {
+            "const": "LC",
+            "description": "Saint Lucia",
+            "title": "LC"
+          },
+          {
+            "const": "LI",
+            "description": "Liechtenstein",
+            "title": "LI"
+          },
+          {
+            "const": "LK",
+            "description": "Sri Lanka",
+            "title": "LK"
+          },
+          {
+            "const": "LR",
+            "description": "Liberia",
+            "title": "LR"
+          },
+          {
+            "const": "LS",
+            "description": "Lesotho",
+            "title": "LS"
+          },
+          {
+            "const": "LT",
+            "description": "Lithuania",
+            "title": "LT"
+          },
+          {
+            "const": "LU",
+            "description": "Luxembourg",
+            "title": "LU"
+          },
+          {
+            "const": "LV",
+            "description": "Latvia",
+            "title": "LV"
+          },
+          {
+            "const": "LY",
+            "description": "Libya",
+            "title": "LY"
+          },
+          {
+            "const": "MA",
+            "description": "Morocco",
+            "title": "MA"
+          },
+          {
+            "const": "MC",
+            "description": "Monaco",
+            "title": "MC"
+          },
+          {
+            "const": "MD",
+            "description": "Moldova (the Republic of)",
+            "title": "MD"
+          },
+          {
+            "const": "ME",
+            "description": "Montenegro",
+            "title": "ME"
+          },
+          {
+            "const": "MF",
+            "description": "Saint Martin (French part)",
+            "title": "MF"
+          },
+          {
+            "const": "MG",
+            "description": "Madagascar",
+            "title": "MG"
+          },
+          {
+            "const": "MH",
+            "description": "Marshall Islands (the)",
+            "title": "MH"
+          },
+          {
+            "const": "MK",
+            "description": "North Macedonia",
+            "title": "MK"
+          },
+          {
+            "const": "ML",
+            "description": "Mali",
+            "title": "ML"
+          },
+          {
+            "const": "MM",
+            "description": "Myanmar",
+            "title": "MM"
+          },
+          {
+            "const": "MN",
+            "description": "Mongolia",
+            "title": "MN"
+          },
+          {
+            "const": "MO",
+            "description": "Macao",
+            "title": "MO"
+          },
+          {
+            "const": "MP",
+            "description": "Northern Mariana Islands (the)",
+            "title": "MP"
+          },
+          {
+            "const": "MQ",
+            "description": "Martinique",
+            "title": "MQ"
+          },
+          {
+            "const": "MR",
+            "description": "Mauritania",
+            "title": "MR"
+          },
+          {
+            "const": "MS",
+            "description": "Montserrat",
+            "title": "MS"
+          },
+          {
+            "const": "MT",
+            "description": "Malta",
+            "title": "MT"
+          },
+          {
+            "const": "MU",
+            "description": "Mauritius",
+            "title": "MU"
+          },
+          {
+            "const": "MV",
+            "description": "Maldives",
+            "title": "MV"
+          },
+          {
+            "const": "MW",
+            "description": "Malawi",
+            "title": "MW"
+          },
+          {
+            "const": "MX",
+            "description": "Mexico",
+            "title": "MX"
+          },
+          {
+            "const": "MY",
+            "description": "Malaysia",
+            "title": "MY"
+          },
+          {
+            "const": "MZ",
+            "description": "Mozambique",
+            "title": "MZ"
+          },
+          {
+            "const": "NA",
+            "description": "Namibia",
+            "title": "NA"
+          },
+          {
+            "const": "NC",
+            "description": "New Caledonia",
+            "title": "NC"
+          },
+          {
+            "const": "NE",
+            "description": "Niger (the)",
+            "title": "NE"
+          },
+          {
+            "const": "NF",
+            "description": "Norfolk Island",
+            "title": "NF"
+          },
+          {
+            "const": "NG",
+            "description": "Nigeria",
+            "title": "NG"
+          },
+          {
+            "const": "NI",
+            "description": "Nicaragua",
+            "title": "NI"
+          },
+          {
+            "const": "NL",
+            "description": "Netherlands (Kingdom of the)",
+            "title": "NL"
+          },
+          {
+            "const": "NO",
+            "description": "Norway",
+            "title": "NO"
+          },
+          {
+            "const": "NP",
+            "description": "Nepal",
+            "title": "NP"
+          },
+          {
+            "const": "NR",
+            "description": "Nauru",
+            "title": "NR"
+          },
+          {
+            "const": "NU",
+            "description": "Niue",
+            "title": "NU"
+          },
+          {
+            "const": "NZ",
+            "description": "New Zealand",
+            "title": "NZ"
+          },
+          {
+            "const": "OM",
+            "description": "Oman",
+            "title": "OM"
+          },
+          {
+            "const": "PA",
+            "description": "Panama",
+            "title": "PA"
+          },
+          {
+            "const": "PE",
+            "description": "Peru",
+            "title": "PE"
+          },
+          {
+            "const": "PF",
+            "description": "French Polynesia",
+            "title": "PF"
+          },
+          {
+            "const": "PG",
+            "description": "Papua New Guinea",
+            "title": "PG"
+          },
+          {
+            "const": "PH",
+            "description": "Philippines (the)",
+            "title": "PH"
+          },
+          {
+            "const": "PK",
+            "description": "Pakistan",
+            "title": "PK"
+          },
+          {
+            "const": "PL",
+            "description": "Poland",
+            "title": "PL"
+          },
+          {
+            "const": "PM",
+            "description": "Saint Pierre and Miquelon",
+            "title": "PM"
+          },
+          {
+            "const": "PN",
+            "description": "Pitcairn",
+            "title": "PN"
+          },
+          {
+            "const": "PR",
+            "description": "Puerto Rico",
+            "title": "PR"
+          },
+          {
+            "const": "PS",
+            "description": "Palestine, State of",
+            "title": "PS"
+          },
+          {
+            "const": "PT",
+            "description": "Portugal",
+            "title": "PT"
+          },
+          {
+            "const": "PW",
+            "description": "Palau",
+            "title": "PW"
+          },
+          {
+            "const": "PY",
+            "description": "Paraguay",
+            "title": "PY"
+          },
+          {
+            "const": "QA",
+            "description": "Qatar",
+            "title": "QA"
+          },
+          {
+            "const": "RE",
+            "description": "Réunion",
+            "title": "RE"
+          },
+          {
+            "const": "RO",
+            "description": "Romania",
+            "title": "RO"
+          },
+          {
+            "const": "RS",
+            "description": "Serbia",
+            "title": "RS"
+          },
+          {
+            "const": "RU",
+            "description": "Russian Federation (the)",
+            "title": "RU"
+          },
+          {
+            "const": "RW",
+            "description": "Rwanda",
+            "title": "RW"
+          },
+          {
+            "const": "SA",
+            "description": "Saudi Arabia",
+            "title": "SA"
+          },
+          {
+            "const": "SB",
+            "description": "Solomon Islands",
+            "title": "SB"
+          },
+          {
+            "const": "SC",
+            "description": "Seychelles",
+            "title": "SC"
+          },
+          {
+            "const": "SD",
+            "description": "Sudan (the)",
+            "title": "SD"
+          },
+          {
+            "const": "SE",
+            "description": "Sweden",
+            "title": "SE"
+          },
+          {
+            "const": "SG",
+            "description": "Singapore",
+            "title": "SG"
+          },
+          {
+            "const": "SH",
+            "description": "Saint Helena, Ascension and Tristan da Cunha",
+            "title": "SH"
+          },
+          {
+            "const": "SI",
+            "description": "Slovenia",
+            "title": "SI"
+          },
+          {
+            "const": "SJ",
+            "description": "Svalbard and Jan Mayen",
+            "title": "SJ"
+          },
+          {
+            "const": "SK",
+            "description": "Slovakia",
+            "title": "SK"
+          },
+          {
+            "const": "SL",
+            "description": "Sierra Leone",
+            "title": "SL"
+          },
+          {
+            "const": "SM",
+            "description": "San Marino",
+            "title": "SM"
+          },
+          {
+            "const": "SN",
+            "description": "Senegal",
+            "title": "SN"
+          },
+          {
+            "const": "SO",
+            "description": "Somalia",
+            "title": "SO"
+          },
+          {
+            "const": "SR",
+            "description": "Suriname",
+            "title": "SR"
+          },
+          {
+            "const": "SS",
+            "description": "South Sudan",
+            "title": "SS"
+          },
+          {
+            "const": "ST",
+            "description": "Sao Tome and Principe",
+            "title": "ST"
+          },
+          {
+            "const": "SV",
+            "description": "El Salvador",
+            "title": "SV"
+          },
+          {
+            "const": "SX",
+            "description": "Sint Maarten (Dutch part)",
+            "title": "SX"
+          },
+          {
+            "const": "SY",
+            "description": "Syrian Arab Republic (the)",
+            "title": "SY"
+          },
+          {
+            "const": "SZ",
+            "description": "Eswatini",
+            "title": "SZ"
+          },
+          {
+            "const": "TC",
+            "description": "Turks and Caicos Islands (the)",
+            "title": "TC"
+          },
+          {
+            "const": "TD",
+            "description": "Chad",
+            "title": "TD"
+          },
+          {
+            "const": "TF",
+            "description": "French Southern Territories (the)",
+            "title": "TF"
+          },
+          {
+            "const": "TG",
+            "description": "Togo",
+            "title": "TG"
+          },
+          {
+            "const": "TH",
+            "description": "Thailand",
+            "title": "TH"
+          },
+          {
+            "const": "TJ",
+            "description": "Tajikistan",
+            "title": "TJ"
+          },
+          {
+            "const": "TK",
+            "description": "Tokelau",
+            "title": "TK"
+          },
+          {
+            "const": "TL",
+            "description": "Timor-Leste",
+            "title": "TL"
+          },
+          {
+            "const": "TM",
+            "description": "Turkmenistan",
+            "title": "TM"
+          },
+          {
+            "const": "TN",
+            "description": "Tunisia",
+            "title": "TN"
+          },
+          {
+            "const": "TO",
+            "description": "Tonga",
+            "title": "TO"
+          },
+          {
+            "const": "TR",
+            "description": "Türkiye",
+            "title": "TR"
+          },
+          {
+            "const": "TT",
+            "description": "Trinidad and Tobago",
+            "title": "TT"
+          },
+          {
+            "const": "TV",
+            "description": "Tuvalu",
+            "title": "TV"
+          },
+          {
+            "const": "TW",
+            "description": "Taiwan (Province of China)",
+            "title": "TW"
+          },
+          {
+            "const": "TZ",
+            "description": "Tanzania, the United Republic of",
+            "title": "TZ"
+          },
+          {
+            "const": "UA",
+            "description": "Ukraine",
+            "title": "UA"
+          },
+          {
+            "const": "UG",
+            "description": "Uganda",
+            "title": "UG"
+          },
+          {
+            "const": "UM",
+            "description": "United States Minor Outlying Islands (the)",
+            "title": "UM"
+          },
+          {
+            "const": "US",
+            "description": "United States of America (the)",
+            "title": "US"
+          },
+          {
+            "const": "UY",
+            "description": "Uruguay",
+            "title": "UY"
+          },
+          {
+            "const": "UZ",
+            "description": "Uzbekistan",
+            "title": "UZ"
+          },
+          {
+            "const": "VA",
+            "description": "Holy See (the)",
+            "title": "VA"
+          },
+          {
+            "const": "VC",
+            "description": "Saint Vincent and the Grenadines",
+            "title": "VC"
+          },
+          {
+            "const": "VE",
+            "description": "Venezuela (Bolivarian Republic of)",
+            "title": "VE"
+          },
+          {
+            "const": "VG",
+            "description": "Virgin Islands (British)",
+            "title": "VG"
+          },
+          {
+            "const": "VI",
+            "description": "Virgin Islands (U.S.)",
+            "title": "VI"
+          },
+          {
+            "const": "VN",
+            "description": "Viet Nam",
+            "title": "VN"
+          },
+          {
+            "const": "VU",
+            "description": "Vanuatu",
+            "title": "VU"
+          },
+          {
+            "const": "WF",
+            "description": "Wallis and Futuna",
+            "title": "WF"
+          },
+          {
+            "const": "WS",
+            "description": "Samoa",
+            "title": "WS"
+          },
+          {
+            "const": "YE",
+            "description": "Yemen",
+            "title": "YE"
+          },
+          {
+            "const": "YT",
+            "description": "Mayotte",
+            "title": "YT"
+          },
+          {
+            "const": "ZA",
+            "description": "South Africa",
+            "title": "ZA"
+          },
+          {
+            "const": "ZM",
+            "description": "Zambia",
+            "title": "ZM"
+          },
+          {
+            "const": "ZW",
+            "description": "Zimbabwe",
+            "title": "ZW"
+          }
         ],
         "type": "string"
       },
@@ -751,333 +1923,1637 @@
     "License": {
       "description": "The license(s) applied to this item, if applicable. Multiple values permitted, comma separated. Studies with data submitted to CDS are required to provide a license (maps to DUOplus6).",
       "items": {
-        "enum": [
-          "AAL",
-          "ADSL",
-          "AFL-1.1",
-          "AFL-1.2",
-          "AFL-2.0",
-          "AFL-2.1",
-          "AFL-3.0",
-          "AGPL-1.0",
-          "AGPL-3.0",
-          "AMDPLPA",
-          "AML",
-          "AMPAS",
-          "ANTLR-PD",
-          "APAFML",
-          "APL-1.0",
-          "APSL-1.0",
-          "APSL-1.1",
-          "APSL-1.2",
-          "APSL-2.0",
-          "Abstyles",
-          "Adobe-2006",
-          "Adobe-Glyph",
-          "Afmparse",
-          "Aladdin",
-          "Apache-1.0",
-          "Apache-1.1",
-          "Apache-2.0",
-          "Artistic-1.0",
-          "Artistic-1.0-Perl",
-          "Artistic-1.0-cl8",
-          "Artistic-2.0",
-          "BSD-2-Clause",
-          "BSD-2-Clause-FreeBSD",
-          "BSD-2-Clause-NetBSD",
-          "BSD-3-Clause",
-          "BSD-3-Clause-Attribution",
-          "BSD-3-Clause-Clear",
-          "BSD-3-Clause-LBNL",
-          "BSD-3-Clause-No-Nuclear-License",
-          "BSD-3-Clause-No-Nuclear-License-2014",
-          "BSD-3-Clause-No-Nuclear-Warranty",
-          "BSD-4-Clause",
-          "BSD-4-Clause-UC",
-          "BSD-Protection",
-          "BSD-Source-Code",
-          "BSD-style",
-          "BSL-1.0",
-          "Bahyph",
-          "Barr",
-          "Beerware",
-          "BitTorrent-1.0",
-          "BitTorrent-1.1",
-          "Borceux",
-          "bzip2-1.0.5",
-          "bzip2-1.0.6",
-          "CATOSL-1.1",
-          "CC-BY-1.0",
-          "CC-BY-2.0",
-          "CC-BY-2.5",
-          "CC-BY-3.0",
-          "CC-BY-4.0",
-          "CC-BY-NC-1.0",
-          "CC-BY-NC-2.0",
-          "CC-BY-NC-2.5",
-          "CC-BY-NC-3.0",
-          "CC-BY-NC-4.0",
-          "CC-BY-NC-ND-1.0",
-          "CC-BY-NC-ND-2.0",
-          "CC-BY-NC-ND-2.5",
-          "CC-BY-NC-ND-3.0",
-          "CC-BY-NC-ND-4.0",
-          "CC-BY-NC-SA-1.0",
-          "CC-BY-NC-SA-2.0",
-          "CC-BY-NC-SA-2.5",
-          "CC-BY-NC-SA-3.0",
-          "CC-BY-NC-SA-4.0",
-          "CC-BY-ND-1.0",
-          "CC-BY-ND-2.0",
-          "CC-BY-ND-2.5",
-          "CC-BY-ND-3.0",
-          "CC-BY-ND-4.0",
-          "CC-BY-SA-1.0",
-          "CC-BY-SA-2.0",
-          "CC-BY-SA-2.5",
-          "CC-BY-SA-3.0",
-          "CC-BY-SA-4.0",
-          "CC0-1.0",
-          "CDDL-1.0",
-          "CDDL-1.1",
-          "CECILL-1.0",
-          "CECILL-1.1",
-          "CECILL-2.0",
-          "CECILL-2.1",
-          "CECILL-B",
-          "CECILL-C",
-          "CNRI-Jython",
-          "CNRI-Python",
-          "CNRI-Python-GPL-Compatible",
-          "CPAL-1.0",
-          "CPL-1.0",
-          "CPOL-1.02",
-          "CUA-OPL-1.0",
-          "Caldera",
-          "ClArtistic",
-          "Condor-1.1",
-          "Crossword",
-          "CrystalStacker",
-          "Cube",
-          "curl",
-          "D-FSL-1.0",
-          "DOC",
-          "DSDP",
-          "diffmark",
-          "Dotseqn",
-          "dvipdfm",
-          "ECL-1.0",
-          "ECL-2.0",
-          "EFL-1.0",
-          "EFL-2.0",
-          "eGenix",
-          "EPL-1.0",
-          "EUDatagrid",
-          "EUPL-1.0",
-          "EUPL-1.1",
-          "Entessa",
-          "ErlPL-1.1",
-          "Eurosym",
-          "FSFAP",
-          "FSFUL",
-          "FSFULLR",
-          "FTL",
-          "Fair",
-          "Frameworx-1.0",
-          "FreeImage",
-          "Freeware",
-          "GFDL-1.1",
-          "GFDL-1.2",
-          "GFDL-1.3",
-          "GL2PS",
-          "GPL-1.0",
-          "GPL-2.0",
-          "GPL-3.0",
-          "gSOAP-1.3b",
-          "Giftware",
-          "Glide",
-          "Glulxe",
-          "gnuplot",
-          "HPND",
-          "HaskellReport",
-          "IBM-pibs",
-          "ICU",
-          "IJG",
-          "iMatix",
-          "IPA",
-          "IPL-1.0",
-          "ISC",
-          "ImageMagick",
-          "Imlib2",
-          "Info-ZIP",
-          "Intel",
-          "Intel-ACPI",
-          "Interbase-1.0",
-          "JSON",
-          "JasPer-2.0",
-          "LAL-1.2",
-          "LAL-1.3",
-          "LGPL-2.0",
-          "LGPL-2.1",
-          "LGPL-3.0",
-          "LGPLLR",
-          "LPL-1.0",
-          "LPL-1.02",
-          "LPPL-1.0",
-          "LPPL-1.1",
-          "LPPL-1.2",
-          "LPPL-1.3a",
-          "LPPL-1.3c",
-          "Latex2e",
-          "Leptonica",
-          "LiLiQ-P-1.1",
-          "LiLiQ-R-1.1",
-          "LiLiQ-Rplus-1.1",
-          "Libpng",
-          "libtiff",
-          "MIT",
-          "MIT-CMU",
-          "MIT-advertising",
-          "MIT-enna",
-          "MIT-feh",
-          "MITNFA",
-          "MPL-1.0",
-          "MPL-1.1",
-          "MPL-2.0",
-          "MPL-2.0-no-copyleft-exception",
-          "MS-PL",
-          "MS-RL",
-          "MTLL",
-          "MakeIndex",
-          "MirOS",
-          "Motosoto",
-          "mpich2",
-          "Multics",
-          "Mup",
-          "NASA-1.3",
-          "NBPL-1.0",
-          "NCSA",
-          "NGPL",
-          "NLOD-1.0",
-          "NLPL",
-          "NOSL",
-          "NPL-1.0",
-          "NPL-1.1",
-          "NPOSL-3.0",
-          "NRL",
-          "NTP",
-          "Naumen",
-          "NetCDF",
-          "Newsletr",
-          "Nokia",
-          "Not licensed",
-          "Noweb",
-          "Nunit",
-          "OCCT-PL",
-          "OCLC-2.0",
-          "ODbL-1.0",
-          "OFL-1.0",
-          "OFL-1.1",
-          "OGTSL",
-          "OLDAP-1.1",
-          "OLDAP-1.2",
-          "OLDAP-1.3",
-          "OLDAP-1.4",
-          "OLDAP-2.0",
-          "OLDAP-2.0.1",
-          "OLDAP-2.1",
-          "OLDAP-2.2",
-          "OLDAP-2.2.1",
-          "OLDAP-2.2.2",
-          "OLDAP-2.3",
-          "OLDAP-2.4",
-          "OLDAP-2.5",
-          "OLDAP-2.6",
-          "OLDAP-2.7",
-          "OLDAP-2.8",
-          "OML",
-          "OPL-1.0",
-          "OSET-PL-2.1",
-          "OSL-1.0",
-          "OSL-1.1",
-          "OSL-2.0",
-          "OSL-2.1",
-          "OSL-3.0",
-          "OpenSSL",
-          "Other",
-          "PDDL-1.0",
-          "PHP-3.0",
-          "PHP-3.01",
-          "Plexus",
-          "PostgreSQL",
-          "Proprietary",
-          "psfrag",
-          "psutils",
-          "Python-2.0",
-          "QPL-1.0",
-          "Qhull",
-          "RHeCos-1.1",
-          "RPL-1.1",
-          "RPL-1.5",
-          "RPSL-1.0",
-          "RSA-MD",
-          "RSCPL",
-          "Rdisc",
-          "Ruby",
-          "SAX-PD",
-          "SCEA",
-          "SGI-B-1.0",
-          "SGI-B-1.1",
-          "SGI-B-2.0",
-          "SISSL",
-          "SISSL-1.2",
-          "SMLNJ",
-          "SMPPL",
-          "SNIA",
-          "SPL-1.0",
-          "SWL",
-          "Saxpath",
-          "Sendmail",
-          "SimPL-2.0",
-          "Sleepycat",
-          "Spencer-86",
-          "Spencer-94",
-          "Spencer-99",
-          "SugarCRM-1.1.3",
-          "TCL",
-          "TMate",
-          "TORQUE-1.1",
-          "TOSL",
-          "UPL-1.0",
-          "Unicode-TOU",
-          "Unlicense",
-          "VOSTROM",
-          "VSL-1.0",
-          "Vim",
-          "W3C",
-          "W3C-19980720",
-          "WTFPL",
-          "Watcom-1.0",
-          "Wsuipa",
-          "X11",
-          "XFree86-1.1",
-          "XSkat",
-          "Xerox",
-          "xinetd",
-          "Xnet",
-          "xpp",
-          "YPL-1.0",
-          "YPL-1.1",
-          "ZPL-1.1",
-          "ZPL-2.0",
-          "ZPL-2.1",
-          "Zed",
-          "Zend-2.0",
-          "Zimbra-1.3",
-          "Zimbra-1.4",
-          "Zlib",
-          "zlib-acknowledgement"
+        "oneOf": [
+          {
+            "const": "AAL",
+            "description": "Attribution Assurance License",
+            "title": "AAL"
+          },
+          {
+            "const": "ADSL",
+            "description": "Amazon Digital Services License",
+            "title": "ADSL"
+          },
+          {
+            "const": "AFL-1.1",
+            "description": "Academic Free License v1.1",
+            "title": "AFL-1.1"
+          },
+          {
+            "const": "AFL-1.2",
+            "description": "Academic Free License v1.2",
+            "title": "AFL-1.2"
+          },
+          {
+            "const": "AFL-2.0",
+            "description": "Academic Free License v2.0",
+            "title": "AFL-2.0"
+          },
+          {
+            "const": "AFL-2.1",
+            "description": "Academic Free License v2.1",
+            "title": "AFL-2.1"
+          },
+          {
+            "const": "AFL-3.0",
+            "description": "Academic Free License v3.0",
+            "title": "AFL-3.0"
+          },
+          {
+            "const": "AGPL-1.0",
+            "description": "Affero General Public License v1.0",
+            "title": "AGPL-1.0"
+          },
+          {
+            "const": "AGPL-3.0",
+            "description": "GNU Affero General Public License v3.0",
+            "title": "AGPL-3.0"
+          },
+          {
+            "const": "AMDPLPA",
+            "description": "AMD's plpa_map.c License",
+            "title": "AMDPLPA"
+          },
+          {
+            "const": "AML",
+            "description": "Apple MIT License",
+            "title": "AML"
+          },
+          {
+            "const": "AMPAS",
+            "description": "Academy of Motion Picture Arts and Sciences BSD",
+            "title": "AMPAS"
+          },
+          {
+            "const": "ANTLR-PD",
+            "description": "ANTLR Software Rights Notice",
+            "title": "ANTLR-PD"
+          },
+          {
+            "const": "APAFML",
+            "description": "Adobe Postscript AFM License",
+            "title": "APAFML"
+          },
+          {
+            "const": "APL-1.0",
+            "description": "Adaptive Public License 1.0",
+            "title": "APL-1.0"
+          },
+          {
+            "const": "APSL-1.0",
+            "description": "Apple Public Source License 1.0",
+            "title": "APSL-1.0"
+          },
+          {
+            "const": "APSL-1.1",
+            "description": "Apple Public Source License 1.1",
+            "title": "APSL-1.1"
+          },
+          {
+            "const": "APSL-1.2",
+            "description": "Apple Public Source License 1.2",
+            "title": "APSL-1.2"
+          },
+          {
+            "const": "APSL-2.0",
+            "description": "Apple Public Source License 2.0",
+            "title": "APSL-2.0"
+          },
+          {
+            "const": "Abstyles",
+            "description": "Abstyles License",
+            "title": "Abstyles"
+          },
+          {
+            "const": "Adobe-2006",
+            "description": "Adobe Systems Incorporated Source Code License Agreement",
+            "title": "Adobe-2006"
+          },
+          {
+            "const": "Adobe-Glyph",
+            "description": "Adobe Glyph List License",
+            "title": "Adobe-Glyph"
+          },
+          {
+            "const": "Afmparse",
+            "description": "Afmparse License",
+            "title": "Afmparse"
+          },
+          {
+            "const": "Aladdin",
+            "description": "Aladdin Free Public License",
+            "title": "Aladdin"
+          },
+          {
+            "const": "Apache-1.0",
+            "description": "Apache License 1.0",
+            "title": "Apache-1.0"
+          },
+          {
+            "const": "Apache-1.1",
+            "description": "Apache License 1.1",
+            "title": "Apache-1.1"
+          },
+          {
+            "const": "Apache-2.0",
+            "description": "Apache License 2.0",
+            "title": "Apache-2.0"
+          },
+          {
+            "const": "Artistic-1.0",
+            "description": "Artistic License 1.0",
+            "title": "Artistic-1.0"
+          },
+          {
+            "const": "Artistic-1.0-Perl",
+            "description": "Artistic License 1.0 (Perl)",
+            "title": "Artistic-1.0-Perl"
+          },
+          {
+            "const": "Artistic-1.0-cl8",
+            "description": "Artistic License 1.0 w/clause 8",
+            "title": "Artistic-1.0-cl8"
+          },
+          {
+            "const": "Artistic-2.0",
+            "description": "Artistic License 2.0",
+            "title": "Artistic-2.0"
+          },
+          {
+            "const": "BSD-2-Clause",
+            "description": "BSD 2-Clause \"Simplified\" License",
+            "title": "BSD-2-Clause"
+          },
+          {
+            "const": "BSD-2-Clause-FreeBSD",
+            "description": "BSD 2-Clause FreeBSD License",
+            "title": "BSD-2-Clause-FreeBSD"
+          },
+          {
+            "const": "BSD-2-Clause-NetBSD",
+            "description": "BSD 2-Clause NetBSD License",
+            "title": "BSD-2-Clause-NetBSD"
+          },
+          {
+            "const": "BSD-3-Clause",
+            "description": "BSD 3-Clause \"New\" or \"Revised\" License",
+            "title": "BSD-3-Clause"
+          },
+          {
+            "const": "BSD-3-Clause-Attribution",
+            "description": "BSD with attribution",
+            "title": "BSD-3-Clause-Attribution"
+          },
+          {
+            "const": "BSD-3-Clause-Clear",
+            "description": "BSD 3-Clause Clear License",
+            "title": "BSD-3-Clause-Clear"
+          },
+          {
+            "const": "BSD-3-Clause-LBNL",
+            "description": "Lawrence Berkeley National Labs BSD variant license",
+            "title": "BSD-3-Clause-LBNL"
+          },
+          {
+            "const": "BSD-3-Clause-No-Nuclear-License",
+            "description": "BSD 3-Clause No Nuclear License",
+            "title": "BSD-3-Clause-No-Nuclear-License"
+          },
+          {
+            "const": "BSD-3-Clause-No-Nuclear-License-2014",
+            "description": "BSD 3-Clause No Nuclear License 2014",
+            "title": "BSD-3-Clause-No-Nuclear-License-2014"
+          },
+          {
+            "const": "BSD-3-Clause-No-Nuclear-Warranty",
+            "description": "BSD 3-Clause No Nuclear Warranty",
+            "title": "BSD-3-Clause-No-Nuclear-Warranty"
+          },
+          {
+            "const": "BSD-4-Clause",
+            "description": "BSD 4-Clause \"Original\" or \"Old\" License",
+            "title": "BSD-4-Clause"
+          },
+          {
+            "const": "BSD-4-Clause-UC",
+            "description": "BSD-4-Clause (University of California-Specific)",
+            "title": "BSD-4-Clause-UC"
+          },
+          {
+            "const": "BSD-Protection",
+            "description": "BSD Protection License",
+            "title": "BSD-Protection"
+          },
+          {
+            "const": "BSD-Source-Code",
+            "description": "BSD Source Code Attribution",
+            "title": "BSD-Source-Code"
+          },
+          {
+            "const": "BSD-style",
+            "description": "A license similar in structure and permissiveness to the BSD license family, but not itself a registered SPDX license identifier (e.g. a project-specific or lightly modified variant).",
+            "title": "BSD-style"
+          },
+          {
+            "const": "BSL-1.0",
+            "description": "Boost Software License 1.0",
+            "title": "BSL-1.0"
+          },
+          {
+            "const": "Bahyph",
+            "description": "Bahyph License",
+            "title": "Bahyph"
+          },
+          {
+            "const": "Barr",
+            "description": "Barr License",
+            "title": "Barr"
+          },
+          {
+            "const": "Beerware",
+            "description": "Beerware License",
+            "title": "Beerware"
+          },
+          {
+            "const": "BitTorrent-1.0",
+            "description": "BitTorrent Open Source License v1.0",
+            "title": "BitTorrent-1.0"
+          },
+          {
+            "const": "BitTorrent-1.1",
+            "description": "BitTorrent Open Source License v1.1",
+            "title": "BitTorrent-1.1"
+          },
+          {
+            "const": "Borceux",
+            "description": "Borceux license",
+            "title": "Borceux"
+          },
+          {
+            "const": "CATOSL-1.1",
+            "description": "Computer Associates Trusted Open Source License 1.1",
+            "title": "CATOSL-1.1"
+          },
+          {
+            "const": "CC-BY-1.0",
+            "description": "Creative Commons Attribution 1.0 Generic",
+            "title": "CC-BY-1.0"
+          },
+          {
+            "const": "CC-BY-2.0",
+            "description": "Creative Commons Attribution 2.0 Generic",
+            "title": "CC-BY-2.0"
+          },
+          {
+            "const": "CC-BY-2.5",
+            "description": "Creative Commons Attribution 2.5 Generic",
+            "title": "CC-BY-2.5"
+          },
+          {
+            "const": "CC-BY-3.0",
+            "description": "Creative Commons Attribution 3.0 Unported",
+            "title": "CC-BY-3.0"
+          },
+          {
+            "const": "CC-BY-4.0",
+            "description": "Creative Commons Attribution 4.0 International",
+            "title": "CC-BY-4.0"
+          },
+          {
+            "const": "CC-BY-NC-1.0",
+            "description": "Creative Commons Attribution Non Commercial 1.0 Generic",
+            "title": "CC-BY-NC-1.0"
+          },
+          {
+            "const": "CC-BY-NC-2.0",
+            "description": "Creative Commons Attribution Non Commercial 2.0 Generic",
+            "title": "CC-BY-NC-2.0"
+          },
+          {
+            "const": "CC-BY-NC-2.5",
+            "description": "Creative Commons Attribution Non Commercial 2.5 Generic",
+            "title": "CC-BY-NC-2.5"
+          },
+          {
+            "const": "CC-BY-NC-3.0",
+            "description": "Creative Commons Attribution Non Commercial 3.0 Unported",
+            "title": "CC-BY-NC-3.0"
+          },
+          {
+            "const": "CC-BY-NC-4.0",
+            "description": "Creative Commons Attribution Non Commercial 4.0 International",
+            "title": "CC-BY-NC-4.0"
+          },
+          {
+            "const": "CC-BY-NC-ND-1.0",
+            "description": "Creative Commons Attribution Non Commercial No Derivatives 1.0 Generic",
+            "title": "CC-BY-NC-ND-1.0"
+          },
+          {
+            "const": "CC-BY-NC-ND-2.0",
+            "description": "Creative Commons Attribution Non Commercial No Derivatives 2.0 Generic",
+            "title": "CC-BY-NC-ND-2.0"
+          },
+          {
+            "const": "CC-BY-NC-ND-2.5",
+            "description": "Creative Commons Attribution Non Commercial No Derivatives 2.5 Generic",
+            "title": "CC-BY-NC-ND-2.5"
+          },
+          {
+            "const": "CC-BY-NC-ND-3.0",
+            "description": "Creative Commons Attribution Non Commercial No Derivatives 3.0 Unported",
+            "title": "CC-BY-NC-ND-3.0"
+          },
+          {
+            "const": "CC-BY-NC-ND-4.0",
+            "description": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+            "title": "CC-BY-NC-ND-4.0"
+          },
+          {
+            "const": "CC-BY-NC-SA-1.0",
+            "description": "Creative Commons Attribution Non Commercial Share Alike 1.0 Generic",
+            "title": "CC-BY-NC-SA-1.0"
+          },
+          {
+            "const": "CC-BY-NC-SA-2.0",
+            "description": "Creative Commons Attribution Non Commercial Share Alike 2.0 Generic",
+            "title": "CC-BY-NC-SA-2.0"
+          },
+          {
+            "const": "CC-BY-NC-SA-2.5",
+            "description": "Creative Commons Attribution Non Commercial Share Alike 2.5 Generic",
+            "title": "CC-BY-NC-SA-2.5"
+          },
+          {
+            "const": "CC-BY-NC-SA-3.0",
+            "description": "Creative Commons Attribution Non Commercial Share Alike 3.0 Unported",
+            "title": "CC-BY-NC-SA-3.0"
+          },
+          {
+            "const": "CC-BY-NC-SA-4.0",
+            "description": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+            "title": "CC-BY-NC-SA-4.0"
+          },
+          {
+            "const": "CC-BY-ND-1.0",
+            "description": "Creative Commons Attribution No Derivatives 1.0 Generic",
+            "title": "CC-BY-ND-1.0"
+          },
+          {
+            "const": "CC-BY-ND-2.0",
+            "description": "Creative Commons Attribution No Derivatives 2.0 Generic",
+            "title": "CC-BY-ND-2.0"
+          },
+          {
+            "const": "CC-BY-ND-2.5",
+            "description": "Creative Commons Attribution No Derivatives 2.5 Generic",
+            "title": "CC-BY-ND-2.5"
+          },
+          {
+            "const": "CC-BY-ND-3.0",
+            "description": "Creative Commons Attribution No Derivatives 3.0 Unported",
+            "title": "CC-BY-ND-3.0"
+          },
+          {
+            "const": "CC-BY-ND-4.0",
+            "description": "Creative Commons Attribution No Derivatives 4.0 International",
+            "title": "CC-BY-ND-4.0"
+          },
+          {
+            "const": "CC-BY-SA-1.0",
+            "description": "Creative Commons Attribution Share Alike 1.0 Generic",
+            "title": "CC-BY-SA-1.0"
+          },
+          {
+            "const": "CC-BY-SA-2.0",
+            "description": "Creative Commons Attribution Share Alike 2.0 Generic",
+            "title": "CC-BY-SA-2.0"
+          },
+          {
+            "const": "CC-BY-SA-2.5",
+            "description": "Creative Commons Attribution Share Alike 2.5 Generic",
+            "title": "CC-BY-SA-2.5"
+          },
+          {
+            "const": "CC-BY-SA-3.0",
+            "description": "Creative Commons Attribution Share Alike 3.0 Unported",
+            "title": "CC-BY-SA-3.0"
+          },
+          {
+            "const": "CC-BY-SA-4.0",
+            "description": "Creative Commons Attribution Share Alike 4.0 International",
+            "title": "CC-BY-SA-4.0"
+          },
+          {
+            "const": "CC0-1.0",
+            "description": "Creative Commons Zero v1.0 Universal",
+            "title": "CC0-1.0"
+          },
+          {
+            "const": "CDDL-1.0",
+            "description": "Common Development and Distribution License 1.0",
+            "title": "CDDL-1.0"
+          },
+          {
+            "const": "CDDL-1.1",
+            "description": "Common Development and Distribution License 1.1",
+            "title": "CDDL-1.1"
+          },
+          {
+            "const": "CECILL-1.0",
+            "description": "CeCILL Free Software License Agreement v1.0",
+            "title": "CECILL-1.0"
+          },
+          {
+            "const": "CECILL-1.1",
+            "description": "CeCILL Free Software License Agreement v1.1",
+            "title": "CECILL-1.1"
+          },
+          {
+            "const": "CECILL-2.0",
+            "description": "CeCILL Free Software License Agreement v2.0",
+            "title": "CECILL-2.0"
+          },
+          {
+            "const": "CECILL-2.1",
+            "description": "CeCILL Free Software License Agreement v2.1",
+            "title": "CECILL-2.1"
+          },
+          {
+            "const": "CECILL-B",
+            "description": "CeCILL-B Free Software License Agreement",
+            "title": "CECILL-B"
+          },
+          {
+            "const": "CECILL-C",
+            "description": "CeCILL-C Free Software License Agreement",
+            "title": "CECILL-C"
+          },
+          {
+            "const": "CNRI-Jython",
+            "description": "CNRI Jython License",
+            "title": "CNRI-Jython"
+          },
+          {
+            "const": "CNRI-Python",
+            "description": "CNRI Python License",
+            "title": "CNRI-Python"
+          },
+          {
+            "const": "CNRI-Python-GPL-Compatible",
+            "description": "CNRI Python Open Source GPL Compatible License Agreement",
+            "title": "CNRI-Python-GPL-Compatible"
+          },
+          {
+            "const": "CPAL-1.0",
+            "description": "Common Public Attribution License 1.0",
+            "title": "CPAL-1.0"
+          },
+          {
+            "const": "CPL-1.0",
+            "description": "Common Public License 1.0",
+            "title": "CPL-1.0"
+          },
+          {
+            "const": "CPOL-1.02",
+            "description": "Code Project Open License 1.02",
+            "title": "CPOL-1.02"
+          },
+          {
+            "const": "CUA-OPL-1.0",
+            "description": "CUA Office Public License v1.0",
+            "title": "CUA-OPL-1.0"
+          },
+          {
+            "const": "Caldera",
+            "description": "Caldera License",
+            "title": "Caldera"
+          },
+          {
+            "const": "ClArtistic",
+            "description": "Clarified Artistic License",
+            "title": "ClArtistic"
+          },
+          {
+            "const": "Condor-1.1",
+            "description": "Condor Public License v1.1",
+            "title": "Condor-1.1"
+          },
+          {
+            "const": "Crossword",
+            "description": "Crossword License",
+            "title": "Crossword"
+          },
+          {
+            "const": "CrystalStacker",
+            "description": "CrystalStacker License",
+            "title": "CrystalStacker"
+          },
+          {
+            "const": "Cube",
+            "description": "Cube License",
+            "title": "Cube"
+          },
+          {
+            "const": "D-FSL-1.0",
+            "description": "Deutsche Freie Software Lizenz",
+            "title": "D-FSL-1.0"
+          },
+          {
+            "const": "DOC",
+            "description": "DOC License",
+            "title": "DOC"
+          },
+          {
+            "const": "DSDP",
+            "description": "DSDP License",
+            "title": "DSDP"
+          },
+          {
+            "const": "Dotseqn",
+            "description": "Dotseqn License",
+            "title": "Dotseqn"
+          },
+          {
+            "const": "ECL-1.0",
+            "description": "Educational Community License v1.0",
+            "title": "ECL-1.0"
+          },
+          {
+            "const": "ECL-2.0",
+            "description": "Educational Community License v2.0",
+            "title": "ECL-2.0"
+          },
+          {
+            "const": "EFL-1.0",
+            "description": "Eiffel Forum License v1.0",
+            "title": "EFL-1.0"
+          },
+          {
+            "const": "EFL-2.0",
+            "description": "Eiffel Forum License v2.0",
+            "title": "EFL-2.0"
+          },
+          {
+            "const": "EPL-1.0",
+            "description": "Eclipse Public License 1.0",
+            "title": "EPL-1.0"
+          },
+          {
+            "const": "EUDatagrid",
+            "description": "EU DataGrid Software License",
+            "title": "EUDatagrid"
+          },
+          {
+            "const": "EUPL-1.0",
+            "description": "European Union Public License 1.0",
+            "title": "EUPL-1.0"
+          },
+          {
+            "const": "EUPL-1.1",
+            "description": "European Union Public License 1.1",
+            "title": "EUPL-1.1"
+          },
+          {
+            "const": "Entessa",
+            "description": "Entessa Public License v1.0",
+            "title": "Entessa"
+          },
+          {
+            "const": "ErlPL-1.1",
+            "description": "Erlang Public License v1.1",
+            "title": "ErlPL-1.1"
+          },
+          {
+            "const": "Eurosym",
+            "description": "Eurosym License",
+            "title": "Eurosym"
+          },
+          {
+            "const": "FSFAP",
+            "description": "FSF All Permissive License",
+            "title": "FSFAP"
+          },
+          {
+            "const": "FSFUL",
+            "description": "FSF Unlimited License",
+            "title": "FSFUL"
+          },
+          {
+            "const": "FSFULLR",
+            "description": "FSF Unlimited License (with License Retention)",
+            "title": "FSFULLR"
+          },
+          {
+            "const": "FTL",
+            "description": "Freetype Project License",
+            "title": "FTL"
+          },
+          {
+            "const": "Fair",
+            "description": "Fair License",
+            "title": "Fair"
+          },
+          {
+            "const": "Frameworx-1.0",
+            "description": "Frameworx Open License 1.0",
+            "title": "Frameworx-1.0"
+          },
+          {
+            "const": "FreeImage",
+            "description": "FreeImage Public License v1.0",
+            "title": "FreeImage"
+          },
+          {
+            "const": "Freeware",
+            "description": "Software made available to use at no monetary cost, without necessarily granting the rights to modify, redistribute, or access the source code that an open-source license would.",
+            "title": "Freeware"
+          },
+          {
+            "const": "GFDL-1.1",
+            "description": "GNU Free Documentation License v1.1",
+            "title": "GFDL-1.1"
+          },
+          {
+            "const": "GFDL-1.2",
+            "description": "GNU Free Documentation License v1.2",
+            "title": "GFDL-1.2"
+          },
+          {
+            "const": "GFDL-1.3",
+            "description": "GNU Free Documentation License v1.3",
+            "title": "GFDL-1.3"
+          },
+          {
+            "const": "GL2PS",
+            "description": "GL2PS License",
+            "title": "GL2PS"
+          },
+          {
+            "const": "GPL-1.0",
+            "description": "GNU General Public License v1.0 only",
+            "title": "GPL-1.0"
+          },
+          {
+            "const": "GPL-2.0",
+            "description": "GNU General Public License v2.0 only",
+            "title": "GPL-2.0"
+          },
+          {
+            "const": "GPL-3.0",
+            "description": "GNU General Public License v3.0 only",
+            "title": "GPL-3.0"
+          },
+          {
+            "const": "Giftware",
+            "description": "Giftware License",
+            "title": "Giftware"
+          },
+          {
+            "const": "Glide",
+            "description": "3dfx Glide License",
+            "title": "Glide"
+          },
+          {
+            "const": "Glulxe",
+            "description": "Glulxe License",
+            "title": "Glulxe"
+          },
+          {
+            "const": "HPND",
+            "description": "Historical Permission Notice and Disclaimer",
+            "title": "HPND"
+          },
+          {
+            "const": "HaskellReport",
+            "description": "Haskell Language Report License",
+            "title": "HaskellReport"
+          },
+          {
+            "const": "IBM-pibs",
+            "description": "IBM PowerPC Initialization and Boot Software",
+            "title": "IBM-pibs"
+          },
+          {
+            "const": "ICU",
+            "description": "ICU License",
+            "title": "ICU"
+          },
+          {
+            "const": "IJG",
+            "description": "Independent JPEG Group License",
+            "title": "IJG"
+          },
+          {
+            "const": "IPA",
+            "description": "IPA Font License",
+            "title": "IPA"
+          },
+          {
+            "const": "IPL-1.0",
+            "description": "IBM Public License v1.0",
+            "title": "IPL-1.0"
+          },
+          {
+            "const": "ISC",
+            "description": "ISC License",
+            "title": "ISC"
+          },
+          {
+            "const": "ImageMagick",
+            "description": "ImageMagick License",
+            "title": "ImageMagick"
+          },
+          {
+            "const": "Imlib2",
+            "description": "Imlib2 License",
+            "title": "Imlib2"
+          },
+          {
+            "const": "Info-ZIP",
+            "description": "Info-ZIP License",
+            "title": "Info-ZIP"
+          },
+          {
+            "const": "Intel",
+            "description": "Intel Open Source License",
+            "title": "Intel"
+          },
+          {
+            "const": "Intel-ACPI",
+            "description": "Intel ACPI Software License Agreement",
+            "title": "Intel-ACPI"
+          },
+          {
+            "const": "Interbase-1.0",
+            "description": "Interbase Public License v1.0",
+            "title": "Interbase-1.0"
+          },
+          {
+            "const": "JSON",
+            "description": "JSON License",
+            "title": "JSON"
+          },
+          {
+            "const": "JasPer-2.0",
+            "description": "JasPer License",
+            "title": "JasPer-2.0"
+          },
+          {
+            "const": "LAL-1.2",
+            "description": "Licence Art Libre 1.2",
+            "title": "LAL-1.2"
+          },
+          {
+            "const": "LAL-1.3",
+            "description": "Licence Art Libre 1.3",
+            "title": "LAL-1.3"
+          },
+          {
+            "const": "LGPL-2.0",
+            "description": "GNU Library General Public License v2 only",
+            "title": "LGPL-2.0"
+          },
+          {
+            "const": "LGPL-2.1",
+            "description": "GNU Lesser General Public License v2.1 only",
+            "title": "LGPL-2.1"
+          },
+          {
+            "const": "LGPL-3.0",
+            "description": "GNU Lesser General Public License v3.0 only",
+            "title": "LGPL-3.0"
+          },
+          {
+            "const": "LGPLLR",
+            "description": "Lesser General Public License For Linguistic Resources",
+            "title": "LGPLLR"
+          },
+          {
+            "const": "LPL-1.0",
+            "description": "Lucent Public License Version 1.0",
+            "title": "LPL-1.0"
+          },
+          {
+            "const": "LPL-1.02",
+            "description": "Lucent Public License v1.02",
+            "title": "LPL-1.02"
+          },
+          {
+            "const": "LPPL-1.0",
+            "description": "LaTeX Project Public License v1.0",
+            "title": "LPPL-1.0"
+          },
+          {
+            "const": "LPPL-1.1",
+            "description": "LaTeX Project Public License v1.1",
+            "title": "LPPL-1.1"
+          },
+          {
+            "const": "LPPL-1.2",
+            "description": "LaTeX Project Public License v1.2",
+            "title": "LPPL-1.2"
+          },
+          {
+            "const": "LPPL-1.3a",
+            "description": "LaTeX Project Public License v1.3a",
+            "title": "LPPL-1.3a"
+          },
+          {
+            "const": "LPPL-1.3c",
+            "description": "LaTeX Project Public License v1.3c",
+            "title": "LPPL-1.3c"
+          },
+          {
+            "const": "Latex2e",
+            "description": "Latex2e License",
+            "title": "Latex2e"
+          },
+          {
+            "const": "Leptonica",
+            "description": "Leptonica License",
+            "title": "Leptonica"
+          },
+          {
+            "const": "LiLiQ-P-1.1",
+            "description": "Licence Libre du Québec – Permissive version 1.1",
+            "title": "LiLiQ-P-1.1"
+          },
+          {
+            "const": "LiLiQ-R-1.1",
+            "description": "Licence Libre du Québec – Réciprocité version 1.1",
+            "title": "LiLiQ-R-1.1"
+          },
+          {
+            "const": "LiLiQ-Rplus-1.1",
+            "description": "Licence Libre du Québec – Réciprocité forte version 1.1",
+            "title": "LiLiQ-Rplus-1.1"
+          },
+          {
+            "const": "Libpng",
+            "description": "libpng License",
+            "title": "Libpng"
+          },
+          {
+            "const": "MIT",
+            "description": "MIT License",
+            "title": "MIT"
+          },
+          {
+            "const": "MIT-CMU",
+            "description": "CMU License",
+            "title": "MIT-CMU"
+          },
+          {
+            "const": "MIT-advertising",
+            "description": "Enlightenment License (e16)",
+            "title": "MIT-advertising"
+          },
+          {
+            "const": "MIT-enna",
+            "description": "enna License",
+            "title": "MIT-enna"
+          },
+          {
+            "const": "MIT-feh",
+            "description": "feh License",
+            "title": "MIT-feh"
+          },
+          {
+            "const": "MITNFA",
+            "description": "MIT +no-false-attribs license",
+            "title": "MITNFA"
+          },
+          {
+            "const": "MPL-1.0",
+            "description": "Mozilla Public License 1.0",
+            "title": "MPL-1.0"
+          },
+          {
+            "const": "MPL-1.1",
+            "description": "Mozilla Public License 1.1",
+            "title": "MPL-1.1"
+          },
+          {
+            "const": "MPL-2.0",
+            "description": "Mozilla Public License 2.0",
+            "title": "MPL-2.0"
+          },
+          {
+            "const": "MPL-2.0-no-copyleft-exception",
+            "description": "Mozilla Public License 2.0 (no copyleft exception)",
+            "title": "MPL-2.0-no-copyleft-exception"
+          },
+          {
+            "const": "MS-PL",
+            "description": "Microsoft Public License",
+            "title": "MS-PL"
+          },
+          {
+            "const": "MS-RL",
+            "description": "Microsoft Reciprocal License",
+            "title": "MS-RL"
+          },
+          {
+            "const": "MTLL",
+            "description": "Matrix Template Library License",
+            "title": "MTLL"
+          },
+          {
+            "const": "MakeIndex",
+            "description": "MakeIndex License",
+            "title": "MakeIndex"
+          },
+          {
+            "const": "MirOS",
+            "description": "The MirOS Licence",
+            "title": "MirOS"
+          },
+          {
+            "const": "Motosoto",
+            "description": "Motosoto License",
+            "title": "Motosoto"
+          },
+          {
+            "const": "Multics",
+            "description": "Multics License",
+            "title": "Multics"
+          },
+          {
+            "const": "Mup",
+            "description": "Mup License",
+            "title": "Mup"
+          },
+          {
+            "const": "NASA-1.3",
+            "description": "NASA Open Source Agreement 1.3",
+            "title": "NASA-1.3"
+          },
+          {
+            "const": "NBPL-1.0",
+            "description": "Net Boolean Public License v1",
+            "title": "NBPL-1.0"
+          },
+          {
+            "const": "NCSA",
+            "description": "University of Illinois/NCSA Open Source License",
+            "title": "NCSA"
+          },
+          {
+            "const": "NGPL",
+            "description": "Nethack General Public License",
+            "title": "NGPL"
+          },
+          {
+            "const": "NLOD-1.0",
+            "description": "Norwegian Licence for Open Government Data (NLOD) 1.0",
+            "title": "NLOD-1.0"
+          },
+          {
+            "const": "NLPL",
+            "description": "No Limit Public License",
+            "title": "NLPL"
+          },
+          {
+            "const": "NOSL",
+            "description": "Netizen Open Source License",
+            "title": "NOSL"
+          },
+          {
+            "const": "NPL-1.0",
+            "description": "Netscape Public License v1.0",
+            "title": "NPL-1.0"
+          },
+          {
+            "const": "NPL-1.1",
+            "description": "Netscape Public License v1.1",
+            "title": "NPL-1.1"
+          },
+          {
+            "const": "NPOSL-3.0",
+            "description": "Non-Profit Open Software License 3.0",
+            "title": "NPOSL-3.0"
+          },
+          {
+            "const": "NRL",
+            "description": "NRL License",
+            "title": "NRL"
+          },
+          {
+            "const": "NTP",
+            "description": "NTP License",
+            "title": "NTP"
+          },
+          {
+            "const": "Naumen",
+            "description": "Naumen Public License",
+            "title": "Naumen"
+          },
+          {
+            "const": "NetCDF",
+            "description": "NetCDF license",
+            "title": "NetCDF"
+          },
+          {
+            "const": "Newsletr",
+            "description": "Newsletr License",
+            "title": "Newsletr"
+          },
+          {
+            "const": "Nokia",
+            "description": "Nokia Open Source License",
+            "title": "Nokia"
+          },
+          {
+            "const": "Not licensed",
+            "description": "No license has been specified or applied to the resource, so no usage rights beyond default copyright protections can be assumed.",
+            "title": "Not licensed"
+          },
+          {
+            "const": "Noweb",
+            "description": "Noweb License",
+            "title": "Noweb"
+          },
+          {
+            "const": "Nunit",
+            "description": "Nunit License",
+            "title": "Nunit"
+          },
+          {
+            "const": "OCCT-PL",
+            "description": "Open CASCADE Technology Public License",
+            "title": "OCCT-PL"
+          },
+          {
+            "const": "OCLC-2.0",
+            "description": "OCLC Research Public License 2.0",
+            "title": "OCLC-2.0"
+          },
+          {
+            "const": "ODbL-1.0",
+            "description": "Open Data Commons Open Database License v1.0",
+            "title": "ODbL-1.0"
+          },
+          {
+            "const": "OFL-1.0",
+            "description": "SIL Open Font License 1.0",
+            "title": "OFL-1.0"
+          },
+          {
+            "const": "OFL-1.1",
+            "description": "SIL Open Font License 1.1",
+            "title": "OFL-1.1"
+          },
+          {
+            "const": "OGTSL",
+            "description": "Open Group Test Suite License",
+            "title": "OGTSL"
+          },
+          {
+            "const": "OLDAP-1.1",
+            "description": "Open LDAP Public License v1.1",
+            "title": "OLDAP-1.1"
+          },
+          {
+            "const": "OLDAP-1.2",
+            "description": "Open LDAP Public License v1.2",
+            "title": "OLDAP-1.2"
+          },
+          {
+            "const": "OLDAP-1.3",
+            "description": "Open LDAP Public License v1.3",
+            "title": "OLDAP-1.3"
+          },
+          {
+            "const": "OLDAP-1.4",
+            "description": "Open LDAP Public License v1.4",
+            "title": "OLDAP-1.4"
+          },
+          {
+            "const": "OLDAP-2.0",
+            "description": "Open LDAP Public License v2.0 (or possibly 2.0A and 2.0B)",
+            "title": "OLDAP-2.0"
+          },
+          {
+            "const": "OLDAP-2.0.1",
+            "description": "Open LDAP Public License v2.0.1",
+            "title": "OLDAP-2.0.1"
+          },
+          {
+            "const": "OLDAP-2.1",
+            "description": "Open LDAP Public License v2.1",
+            "title": "OLDAP-2.1"
+          },
+          {
+            "const": "OLDAP-2.2",
+            "description": "Open LDAP Public License v2.2",
+            "title": "OLDAP-2.2"
+          },
+          {
+            "const": "OLDAP-2.2.1",
+            "description": "Open LDAP Public License v2.2.1",
+            "title": "OLDAP-2.2.1"
+          },
+          {
+            "const": "OLDAP-2.2.2",
+            "description": "Open LDAP Public License 2.2.2",
+            "title": "OLDAP-2.2.2"
+          },
+          {
+            "const": "OLDAP-2.3",
+            "description": "Open LDAP Public License v2.3",
+            "title": "OLDAP-2.3"
+          },
+          {
+            "const": "OLDAP-2.4",
+            "description": "Open LDAP Public License v2.4",
+            "title": "OLDAP-2.4"
+          },
+          {
+            "const": "OLDAP-2.5",
+            "description": "Open LDAP Public License v2.5",
+            "title": "OLDAP-2.5"
+          },
+          {
+            "const": "OLDAP-2.6",
+            "description": "Open LDAP Public License v2.6",
+            "title": "OLDAP-2.6"
+          },
+          {
+            "const": "OLDAP-2.7",
+            "description": "Open LDAP Public License v2.7",
+            "title": "OLDAP-2.7"
+          },
+          {
+            "const": "OLDAP-2.8",
+            "description": "Open LDAP Public License v2.8",
+            "title": "OLDAP-2.8"
+          },
+          {
+            "const": "OML",
+            "description": "Open Market License",
+            "title": "OML"
+          },
+          {
+            "const": "OPL-1.0",
+            "description": "Open Public License v1.0",
+            "title": "OPL-1.0"
+          },
+          {
+            "const": "OSET-PL-2.1",
+            "description": "OSET Public License version 2.1",
+            "title": "OSET-PL-2.1"
+          },
+          {
+            "const": "OSL-1.0",
+            "description": "Open Software License 1.0",
+            "title": "OSL-1.0"
+          },
+          {
+            "const": "OSL-1.1",
+            "description": "Open Software License 1.1",
+            "title": "OSL-1.1"
+          },
+          {
+            "const": "OSL-2.0",
+            "description": "Open Software License 2.0",
+            "title": "OSL-2.0"
+          },
+          {
+            "const": "OSL-2.1",
+            "description": "Open Software License 2.1",
+            "title": "OSL-2.1"
+          },
+          {
+            "const": "OSL-3.0",
+            "description": "Open Software License 3.0",
+            "title": "OSL-3.0"
+          },
+          {
+            "const": "OpenSSL",
+            "description": "OpenSSL License",
+            "title": "OpenSSL"
+          },
+          {
+            "const": "Other",
+            "description": "A license not covered by any of the other listed values.",
+            "title": "Other"
+          },
+          {
+            "const": "PDDL-1.0",
+            "description": "Open Data Commons Public Domain Dedication & License 1.0",
+            "title": "PDDL-1.0"
+          },
+          {
+            "const": "PHP-3.0",
+            "description": "PHP License v3.0",
+            "title": "PHP-3.0"
+          },
+          {
+            "const": "PHP-3.01",
+            "description": "PHP License v3.01",
+            "title": "PHP-3.01"
+          },
+          {
+            "const": "Plexus",
+            "description": "Plexus Classworlds License",
+            "title": "Plexus"
+          },
+          {
+            "const": "PostgreSQL",
+            "description": "PostgreSQL License",
+            "title": "PostgreSQL"
+          },
+          {
+            "const": "Proprietary",
+            "description": "A license under which the software's source code is not made publicly available and usage, modification, and redistribution are restricted by the copyright holder.",
+            "title": "Proprietary"
+          },
+          {
+            "const": "Python-2.0",
+            "description": "Python License 2.0",
+            "title": "Python-2.0"
+          },
+          {
+            "const": "QPL-1.0",
+            "description": "Q Public License 1.0",
+            "title": "QPL-1.0"
+          },
+          {
+            "const": "Qhull",
+            "description": "Qhull License",
+            "title": "Qhull"
+          },
+          {
+            "const": "RHeCos-1.1",
+            "description": "Red Hat eCos Public License v1.1",
+            "title": "RHeCos-1.1"
+          },
+          {
+            "const": "RPL-1.1",
+            "description": "Reciprocal Public License 1.1",
+            "title": "RPL-1.1"
+          },
+          {
+            "const": "RPL-1.5",
+            "description": "Reciprocal Public License 1.5",
+            "title": "RPL-1.5"
+          },
+          {
+            "const": "RPSL-1.0",
+            "description": "RealNetworks Public Source License v1.0",
+            "title": "RPSL-1.0"
+          },
+          {
+            "const": "RSA-MD",
+            "description": "RSA Message-Digest License",
+            "title": "RSA-MD"
+          },
+          {
+            "const": "RSCPL",
+            "description": "Ricoh Source Code Public License",
+            "title": "RSCPL"
+          },
+          {
+            "const": "Rdisc",
+            "description": "Rdisc License",
+            "title": "Rdisc"
+          },
+          {
+            "const": "Ruby",
+            "description": "Ruby License",
+            "title": "Ruby"
+          },
+          {
+            "const": "SAX-PD",
+            "description": "Sax Public Domain Notice",
+            "title": "SAX-PD"
+          },
+          {
+            "const": "SCEA",
+            "description": "SCEA Shared Source License",
+            "title": "SCEA"
+          },
+          {
+            "const": "SGI-B-1.0",
+            "description": "SGI Free Software License B v1.0",
+            "title": "SGI-B-1.0"
+          },
+          {
+            "const": "SGI-B-1.1",
+            "description": "SGI Free Software License B v1.1",
+            "title": "SGI-B-1.1"
+          },
+          {
+            "const": "SGI-B-2.0",
+            "description": "SGI Free Software License B v2.0",
+            "title": "SGI-B-2.0"
+          },
+          {
+            "const": "SISSL",
+            "description": "Sun Industry Standards Source License v1.1",
+            "title": "SISSL"
+          },
+          {
+            "const": "SISSL-1.2",
+            "description": "Sun Industry Standards Source License v1.2",
+            "title": "SISSL-1.2"
+          },
+          {
+            "const": "SMLNJ",
+            "description": "Standard ML of New Jersey License",
+            "title": "SMLNJ"
+          },
+          {
+            "const": "SMPPL",
+            "description": "Secure Messaging Protocol Public License",
+            "title": "SMPPL"
+          },
+          {
+            "const": "SNIA",
+            "description": "SNIA Public License 1.1",
+            "title": "SNIA"
+          },
+          {
+            "const": "SPL-1.0",
+            "description": "Sun Public License v1.0",
+            "title": "SPL-1.0"
+          },
+          {
+            "const": "SWL",
+            "description": "Scheme Widget Library (SWL) Software License Agreement",
+            "title": "SWL"
+          },
+          {
+            "const": "Saxpath",
+            "description": "Saxpath License",
+            "title": "Saxpath"
+          },
+          {
+            "const": "Sendmail",
+            "description": "Sendmail License",
+            "title": "Sendmail"
+          },
+          {
+            "const": "SimPL-2.0",
+            "description": "Simple Public License 2.0",
+            "title": "SimPL-2.0"
+          },
+          {
+            "const": "Sleepycat",
+            "description": "Sleepycat License",
+            "title": "Sleepycat"
+          },
+          {
+            "const": "Spencer-86",
+            "description": "Spencer License 86",
+            "title": "Spencer-86"
+          },
+          {
+            "const": "Spencer-94",
+            "description": "Spencer License 94",
+            "title": "Spencer-94"
+          },
+          {
+            "const": "Spencer-99",
+            "description": "Spencer License 99",
+            "title": "Spencer-99"
+          },
+          {
+            "const": "SugarCRM-1.1.3",
+            "description": "SugarCRM Public License v1.1.3",
+            "title": "SugarCRM-1.1.3"
+          },
+          {
+            "const": "TCL",
+            "description": "TCL/TK License",
+            "title": "TCL"
+          },
+          {
+            "const": "TMate",
+            "description": "TMate Open Source License",
+            "title": "TMate"
+          },
+          {
+            "const": "TORQUE-1.1",
+            "description": "TORQUE v2.5+ Software License v1.1",
+            "title": "TORQUE-1.1"
+          },
+          {
+            "const": "TOSL",
+            "description": "Trusster Open Source License",
+            "title": "TOSL"
+          },
+          {
+            "const": "UPL-1.0",
+            "description": "Universal Permissive License v1.0",
+            "title": "UPL-1.0"
+          },
+          {
+            "const": "Unicode-TOU",
+            "description": "Unicode Terms of Use",
+            "title": "Unicode-TOU"
+          },
+          {
+            "const": "Unlicense",
+            "description": "The Unlicense",
+            "title": "Unlicense"
+          },
+          {
+            "const": "VOSTROM",
+            "description": "VOSTROM Public License for Open Source",
+            "title": "VOSTROM"
+          },
+          {
+            "const": "VSL-1.0",
+            "description": "Vovida Software License v1.0",
+            "title": "VSL-1.0"
+          },
+          {
+            "const": "Vim",
+            "description": "Vim License",
+            "title": "Vim"
+          },
+          {
+            "const": "W3C",
+            "description": "W3C Software Notice and License (2002-12-31)",
+            "title": "W3C"
+          },
+          {
+            "const": "W3C-19980720",
+            "description": "W3C Software Notice and License (1998-07-20)",
+            "title": "W3C-19980720"
+          },
+          {
+            "const": "WTFPL",
+            "description": "Do What The F*ck You Want To Public License",
+            "title": "WTFPL"
+          },
+          {
+            "const": "Watcom-1.0",
+            "description": "Sybase Open Watcom Public License 1.0",
+            "title": "Watcom-1.0"
+          },
+          {
+            "const": "Wsuipa",
+            "description": "Wsuipa License",
+            "title": "Wsuipa"
+          },
+          {
+            "const": "X11",
+            "description": "X11 License",
+            "title": "X11"
+          },
+          {
+            "const": "XFree86-1.1",
+            "description": "XFree86 License 1.1",
+            "title": "XFree86-1.1"
+          },
+          {
+            "const": "XSkat",
+            "description": "XSkat License",
+            "title": "XSkat"
+          },
+          {
+            "const": "Xerox",
+            "description": "Xerox License",
+            "title": "Xerox"
+          },
+          {
+            "const": "Xnet",
+            "description": "X.Net License",
+            "title": "Xnet"
+          },
+          {
+            "const": "YPL-1.0",
+            "description": "Yahoo! Public License v1.0",
+            "title": "YPL-1.0"
+          },
+          {
+            "const": "YPL-1.1",
+            "description": "Yahoo! Public License v1.1",
+            "title": "YPL-1.1"
+          },
+          {
+            "const": "ZPL-1.1",
+            "description": "Zope Public License 1.1",
+            "title": "ZPL-1.1"
+          },
+          {
+            "const": "ZPL-2.0",
+            "description": "Zope Public License 2.0",
+            "title": "ZPL-2.0"
+          },
+          {
+            "const": "ZPL-2.1",
+            "description": "Zope Public License 2.1",
+            "title": "ZPL-2.1"
+          },
+          {
+            "const": "Zed",
+            "description": "Zed License",
+            "title": "Zed"
+          },
+          {
+            "const": "Zend-2.0",
+            "description": "Zend License v2.0",
+            "title": "Zend-2.0"
+          },
+          {
+            "const": "Zimbra-1.3",
+            "description": "Zimbra Public License v1.3",
+            "title": "Zimbra-1.3"
+          },
+          {
+            "const": "Zimbra-1.4",
+            "description": "Zimbra Public License v1.4",
+            "title": "Zimbra-1.4"
+          },
+          {
+            "const": "Zlib",
+            "description": "zlib License",
+            "title": "Zlib"
+          },
+          {
+            "const": "bzip2-1.0.5",
+            "description": "bzip2 and libbzip2 License v1.0.5",
+            "title": "bzip2-1.0.5"
+          },
+          {
+            "const": "bzip2-1.0.6",
+            "description": "bzip2 and libbzip2 License v1.0.6",
+            "title": "bzip2-1.0.6"
+          },
+          {
+            "const": "curl",
+            "description": "curl License",
+            "title": "curl"
+          },
+          {
+            "const": "diffmark",
+            "description": "diffmark license",
+            "title": "diffmark"
+          },
+          {
+            "const": "dvipdfm",
+            "description": "dvipdfm License",
+            "title": "dvipdfm"
+          },
+          {
+            "const": "eGenix",
+            "description": "eGenix.com Public License 1.1.0",
+            "title": "eGenix"
+          },
+          {
+            "const": "gSOAP-1.3b",
+            "description": "gSOAP Public License v1.3b",
+            "title": "gSOAP-1.3b"
+          },
+          {
+            "const": "gnuplot",
+            "description": "gnuplot License",
+            "title": "gnuplot"
+          },
+          {
+            "const": "iMatix",
+            "description": "iMatix Standard Function Library Agreement",
+            "title": "iMatix"
+          },
+          {
+            "const": "libtiff",
+            "description": "libtiff License",
+            "title": "libtiff"
+          },
+          {
+            "const": "mpich2",
+            "description": "mpich2 License",
+            "title": "mpich2"
+          },
+          {
+            "const": "psfrag",
+            "description": "psfrag License",
+            "title": "psfrag"
+          },
+          {
+            "const": "psutils",
+            "description": "psutils License",
+            "title": "psutils"
+          },
+          {
+            "const": "xinetd",
+            "description": "xinetd License",
+            "title": "xinetd"
+          },
+          {
+            "const": "xpp",
+            "description": "XPP License",
+            "title": "xpp"
+          },
+          {
+            "const": "zlib-acknowledgement",
+            "description": "zlib/libpng License with Acknowledgement",
+            "title": "zlib-acknowledgement"
+          }
         ],
         "type": "string"
       },
@@ -1113,256 +3589,1252 @@
     "SourceGeography": {
       "description": "The geographical source of the data associated with the access requirement. Equivalent to DUOPlus1.",
       "items": {
-        "enum": [
-          "AD",
-          "AE",
-          "AF",
-          "AG",
-          "AI",
-          "AL",
-          "AM",
-          "AO",
-          "AQ",
-          "AR",
-          "AS",
-          "AT",
-          "AU",
-          "AW",
-          "AX",
-          "AZ",
-          "BA",
-          "BB",
-          "BD",
-          "BE",
-          "BF",
-          "BG",
-          "BH",
-          "BI",
-          "BJ",
-          "BL",
-          "BM",
-          "BN",
-          "BO",
-          "BQ",
-          "BR",
-          "BS",
-          "BT",
-          "BV",
-          "BW",
-          "BY",
-          "BZ",
-          "CA",
-          "CC",
-          "CD",
-          "CF",
-          "CG",
-          "CH",
-          "CI",
-          "CK",
-          "CL",
-          "CM",
-          "CN",
-          "CO",
-          "CR",
-          "CU",
-          "CV",
-          "CW",
-          "CX",
-          "CY",
-          "CZ",
-          "DE",
-          "DJ",
-          "DK",
-          "DM",
-          "DO",
-          "DZ",
-          "EC",
-          "EE",
-          "EG",
-          "EH",
-          "ER",
-          "ES",
-          "ET",
-          "FI",
-          "FJ",
-          "FK",
-          "FM",
-          "FO",
-          "FR",
-          "GA",
-          "GB",
-          "GD",
-          "GE",
-          "GF",
-          "GG",
-          "GH",
-          "GI",
-          "GL",
-          "GM",
-          "GN",
-          "GP",
-          "GQ",
-          "GR",
-          "GS",
-          "GT",
-          "GU",
-          "GW",
-          "GY",
-          "HK",
-          "HM",
-          "HN",
-          "HR",
-          "HT",
-          "HU",
-          "ID",
-          "IE",
-          "IL",
-          "IM",
-          "IN",
-          "IO",
-          "IQ",
-          "IR",
-          "IS",
-          "IT",
-          "JE",
-          "JM",
-          "JO",
-          "JP",
-          "KE",
-          "KG",
-          "KH",
-          "KI",
-          "KM",
-          "KN",
-          "KP",
-          "KR",
-          "KW",
-          "KY",
-          "KZ",
-          "LA",
-          "LB",
-          "LC",
-          "LI",
-          "LK",
-          "LR",
-          "LS",
-          "LT",
-          "LU",
-          "LV",
-          "LY",
-          "MA",
-          "MC",
-          "MD",
-          "ME",
-          "MF",
-          "MG",
-          "MH",
-          "MK",
-          "ML",
-          "MM",
-          "MN",
-          "MO",
-          "MP",
-          "MQ",
-          "MR",
-          "MS",
-          "MT",
-          "MU",
-          "MV",
-          "MW",
-          "MX",
-          "MY",
-          "MZ",
-          "NA",
-          "NC",
-          "NE",
-          "NF",
-          "NG",
-          "NI",
-          "NL",
-          "NO",
-          "NP",
-          "NR",
-          "NU",
-          "NZ",
-          "OM",
-          "PA",
-          "PE",
-          "PF",
-          "PG",
-          "PH",
-          "PK",
-          "PL",
-          "PM",
-          "PN",
-          "PR",
-          "PS",
-          "PT",
-          "PW",
-          "PY",
-          "QA",
-          "RE",
-          "RO",
-          "RS",
-          "RU",
-          "RW",
-          "SA",
-          "SB",
-          "SC",
-          "SD",
-          "SE",
-          "SG",
-          "SH",
-          "SI",
-          "SJ",
-          "SK",
-          "SL",
-          "SM",
-          "SN",
-          "SO",
-          "SR",
-          "SS",
-          "ST",
-          "SV",
-          "SX",
-          "SY",
-          "SZ",
-          "TC",
-          "TD",
-          "TF",
-          "TG",
-          "TH",
-          "TJ",
-          "TK",
-          "TL",
-          "TM",
-          "TN",
-          "TO",
-          "TR",
-          "TT",
-          "TV",
-          "TW",
-          "TZ",
-          "UA",
-          "UG",
-          "UM",
-          "US",
-          "UY",
-          "UZ",
-          "VA",
-          "VC",
-          "VE",
-          "VG",
-          "VI",
-          "VN",
-          "VU",
-          "WF",
-          "WS",
-          "YE",
-          "YT",
-          "ZA",
-          "ZM",
-          "ZW"
+        "oneOf": [
+          {
+            "const": "AD",
+            "description": "Andorra",
+            "title": "AD"
+          },
+          {
+            "const": "AE",
+            "description": "United Arab Emirates (the)",
+            "title": "AE"
+          },
+          {
+            "const": "AF",
+            "description": "Afghanistan",
+            "title": "AF"
+          },
+          {
+            "const": "AG",
+            "description": "Antigua and Barbuda",
+            "title": "AG"
+          },
+          {
+            "const": "AI",
+            "description": "Anguilla",
+            "title": "AI"
+          },
+          {
+            "const": "AL",
+            "description": "Albania",
+            "title": "AL"
+          },
+          {
+            "const": "AM",
+            "description": "Armenia",
+            "title": "AM"
+          },
+          {
+            "const": "AO",
+            "description": "Angola",
+            "title": "AO"
+          },
+          {
+            "const": "AQ",
+            "description": "Antarctica",
+            "title": "AQ"
+          },
+          {
+            "const": "AR",
+            "description": "Argentina",
+            "title": "AR"
+          },
+          {
+            "const": "AS",
+            "description": "American Samoa",
+            "title": "AS"
+          },
+          {
+            "const": "AT",
+            "description": "Austria",
+            "title": "AT"
+          },
+          {
+            "const": "AU",
+            "description": "Australia",
+            "title": "AU"
+          },
+          {
+            "const": "AW",
+            "description": "Aruba",
+            "title": "AW"
+          },
+          {
+            "const": "AX",
+            "description": "Åland Islands",
+            "title": "AX"
+          },
+          {
+            "const": "AZ",
+            "description": "Azerbaijan",
+            "title": "AZ"
+          },
+          {
+            "const": "BA",
+            "description": "Bosnia and Herzegovina",
+            "title": "BA"
+          },
+          {
+            "const": "BB",
+            "description": "Barbados",
+            "title": "BB"
+          },
+          {
+            "const": "BD",
+            "description": "Bangladesh",
+            "title": "BD"
+          },
+          {
+            "const": "BE",
+            "description": "Belgium",
+            "title": "BE"
+          },
+          {
+            "const": "BF",
+            "description": "Burkina Faso",
+            "title": "BF"
+          },
+          {
+            "const": "BG",
+            "description": "Bulgaria",
+            "title": "BG"
+          },
+          {
+            "const": "BH",
+            "description": "Bahrain",
+            "title": "BH"
+          },
+          {
+            "const": "BI",
+            "description": "Burundi",
+            "title": "BI"
+          },
+          {
+            "const": "BJ",
+            "description": "Benin",
+            "title": "BJ"
+          },
+          {
+            "const": "BL",
+            "description": "Saint Barthélemy",
+            "title": "BL"
+          },
+          {
+            "const": "BM",
+            "description": "Bermuda",
+            "title": "BM"
+          },
+          {
+            "const": "BN",
+            "description": "Brunei Darussalam",
+            "title": "BN"
+          },
+          {
+            "const": "BO",
+            "description": "Bolivia (Plurinational State of)",
+            "title": "BO"
+          },
+          {
+            "const": "BQ",
+            "description": "Bonaire, Sint Eustatius and Saba",
+            "title": "BQ"
+          },
+          {
+            "const": "BR",
+            "description": "Brazil",
+            "title": "BR"
+          },
+          {
+            "const": "BS",
+            "description": "Bahamas (the)",
+            "title": "BS"
+          },
+          {
+            "const": "BT",
+            "description": "Bhutan",
+            "title": "BT"
+          },
+          {
+            "const": "BV",
+            "description": "Bouvet Island",
+            "title": "BV"
+          },
+          {
+            "const": "BW",
+            "description": "Botswana",
+            "title": "BW"
+          },
+          {
+            "const": "BY",
+            "description": "Belarus",
+            "title": "BY"
+          },
+          {
+            "const": "BZ",
+            "description": "Belize",
+            "title": "BZ"
+          },
+          {
+            "const": "CA",
+            "description": "Canada",
+            "title": "CA"
+          },
+          {
+            "const": "CC",
+            "description": "Cocos (Keeling) Islands (the)",
+            "title": "CC"
+          },
+          {
+            "const": "CD",
+            "description": "Congo (the Democratic Republic of the)",
+            "title": "CD"
+          },
+          {
+            "const": "CF",
+            "description": "Central African Republic (the)",
+            "title": "CF"
+          },
+          {
+            "const": "CG",
+            "description": "Congo (the)",
+            "title": "CG"
+          },
+          {
+            "const": "CH",
+            "description": "Switzerland",
+            "title": "CH"
+          },
+          {
+            "const": "CI",
+            "description": "Côte d'Ivoire",
+            "title": "CI"
+          },
+          {
+            "const": "CK",
+            "description": "Cook Islands (the)",
+            "title": "CK"
+          },
+          {
+            "const": "CL",
+            "description": "Chile",
+            "title": "CL"
+          },
+          {
+            "const": "CM",
+            "description": "Cameroon",
+            "title": "CM"
+          },
+          {
+            "const": "CN",
+            "description": "China",
+            "title": "CN"
+          },
+          {
+            "const": "CO",
+            "description": "Colombia",
+            "title": "CO"
+          },
+          {
+            "const": "CR",
+            "description": "Costa Rica",
+            "title": "CR"
+          },
+          {
+            "const": "CU",
+            "description": "Cuba",
+            "title": "CU"
+          },
+          {
+            "const": "CV",
+            "description": "Cabo Verde",
+            "title": "CV"
+          },
+          {
+            "const": "CW",
+            "description": "Curaçao",
+            "title": "CW"
+          },
+          {
+            "const": "CX",
+            "description": "Christmas Island",
+            "title": "CX"
+          },
+          {
+            "const": "CY",
+            "description": "Cyprus",
+            "title": "CY"
+          },
+          {
+            "const": "CZ",
+            "description": "Czechia",
+            "title": "CZ"
+          },
+          {
+            "const": "DE",
+            "description": "Germany",
+            "title": "DE"
+          },
+          {
+            "const": "DJ",
+            "description": "Djibouti",
+            "title": "DJ"
+          },
+          {
+            "const": "DK",
+            "description": "Denmark",
+            "title": "DK"
+          },
+          {
+            "const": "DM",
+            "description": "Dominica",
+            "title": "DM"
+          },
+          {
+            "const": "DO",
+            "description": "Dominican Republic (the)",
+            "title": "DO"
+          },
+          {
+            "const": "DZ",
+            "description": "Algeria",
+            "title": "DZ"
+          },
+          {
+            "const": "EC",
+            "description": "Ecuador",
+            "title": "EC"
+          },
+          {
+            "const": "EE",
+            "description": "Estonia",
+            "title": "EE"
+          },
+          {
+            "const": "EG",
+            "description": "Egypt",
+            "title": "EG"
+          },
+          {
+            "const": "EH",
+            "description": "Western Sahara*",
+            "title": "EH"
+          },
+          {
+            "const": "ER",
+            "description": "Eritrea",
+            "title": "ER"
+          },
+          {
+            "const": "ES",
+            "description": "Spain",
+            "title": "ES"
+          },
+          {
+            "const": "ET",
+            "description": "Ethiopia",
+            "title": "ET"
+          },
+          {
+            "const": "FI",
+            "description": "Finland",
+            "title": "FI"
+          },
+          {
+            "const": "FJ",
+            "description": "Fiji",
+            "title": "FJ"
+          },
+          {
+            "const": "FK",
+            "description": "Falkland Islands (the) [Malvinas]",
+            "title": "FK"
+          },
+          {
+            "const": "FM",
+            "description": "Micronesia (Federated States of)",
+            "title": "FM"
+          },
+          {
+            "const": "FO",
+            "description": "Faroe Islands (the)",
+            "title": "FO"
+          },
+          {
+            "const": "FR",
+            "description": "France",
+            "title": "FR"
+          },
+          {
+            "const": "GA",
+            "description": "Gabon",
+            "title": "GA"
+          },
+          {
+            "const": "GB",
+            "description": "United Kingdom of Great Britain and Northern Ireland (the)",
+            "title": "GB"
+          },
+          {
+            "const": "GD",
+            "description": "Grenada",
+            "title": "GD"
+          },
+          {
+            "const": "GE",
+            "description": "Georgia",
+            "title": "GE"
+          },
+          {
+            "const": "GF",
+            "description": "French Guiana",
+            "title": "GF"
+          },
+          {
+            "const": "GG",
+            "description": "Guernsey",
+            "title": "GG"
+          },
+          {
+            "const": "GH",
+            "description": "Ghana",
+            "title": "GH"
+          },
+          {
+            "const": "GI",
+            "description": "Gibraltar",
+            "title": "GI"
+          },
+          {
+            "const": "GL",
+            "description": "Greenland",
+            "title": "GL"
+          },
+          {
+            "const": "GM",
+            "description": "Gambia (the)",
+            "title": "GM"
+          },
+          {
+            "const": "GN",
+            "description": "Guinea",
+            "title": "GN"
+          },
+          {
+            "const": "GP",
+            "description": "Guadeloupe",
+            "title": "GP"
+          },
+          {
+            "const": "GQ",
+            "description": "Equatorial Guinea",
+            "title": "GQ"
+          },
+          {
+            "const": "GR",
+            "description": "Greece",
+            "title": "GR"
+          },
+          {
+            "const": "GS",
+            "description": "South Georgia and the South Sandwich Islands",
+            "title": "GS"
+          },
+          {
+            "const": "GT",
+            "description": "Guatemala",
+            "title": "GT"
+          },
+          {
+            "const": "GU",
+            "description": "Guam",
+            "title": "GU"
+          },
+          {
+            "const": "GW",
+            "description": "Guinea-Bissau",
+            "title": "GW"
+          },
+          {
+            "const": "GY",
+            "description": "Guyana",
+            "title": "GY"
+          },
+          {
+            "const": "HK",
+            "description": "Hong Kong",
+            "title": "HK"
+          },
+          {
+            "const": "HM",
+            "description": "Heard Island and McDonald Islands",
+            "title": "HM"
+          },
+          {
+            "const": "HN",
+            "description": "Honduras",
+            "title": "HN"
+          },
+          {
+            "const": "HR",
+            "description": "Croatia",
+            "title": "HR"
+          },
+          {
+            "const": "HT",
+            "description": "Haiti",
+            "title": "HT"
+          },
+          {
+            "const": "HU",
+            "description": "Hungary",
+            "title": "HU"
+          },
+          {
+            "const": "ID",
+            "description": "Indonesia",
+            "title": "ID"
+          },
+          {
+            "const": "IE",
+            "description": "Ireland",
+            "title": "IE"
+          },
+          {
+            "const": "IL",
+            "description": "Israel",
+            "title": "IL"
+          },
+          {
+            "const": "IM",
+            "description": "Isle of Man",
+            "title": "IM"
+          },
+          {
+            "const": "IN",
+            "description": "India",
+            "title": "IN"
+          },
+          {
+            "const": "IO",
+            "description": "British Indian Ocean Territory (the)",
+            "title": "IO"
+          },
+          {
+            "const": "IQ",
+            "description": "Iraq",
+            "title": "IQ"
+          },
+          {
+            "const": "IR",
+            "description": "Iran (Islamic Republic of)",
+            "title": "IR"
+          },
+          {
+            "const": "IS",
+            "description": "Iceland",
+            "title": "IS"
+          },
+          {
+            "const": "IT",
+            "description": "Italy",
+            "title": "IT"
+          },
+          {
+            "const": "JE",
+            "description": "Jersey",
+            "title": "JE"
+          },
+          {
+            "const": "JM",
+            "description": "Jamaica",
+            "title": "JM"
+          },
+          {
+            "const": "JO",
+            "description": "Jordan",
+            "title": "JO"
+          },
+          {
+            "const": "JP",
+            "description": "Japan",
+            "title": "JP"
+          },
+          {
+            "const": "KE",
+            "description": "Kenya",
+            "title": "KE"
+          },
+          {
+            "const": "KG",
+            "description": "Kyrgyzstan",
+            "title": "KG"
+          },
+          {
+            "const": "KH",
+            "description": "Cambodia",
+            "title": "KH"
+          },
+          {
+            "const": "KI",
+            "description": "Kiribati",
+            "title": "KI"
+          },
+          {
+            "const": "KM",
+            "description": "Comoros (the)",
+            "title": "KM"
+          },
+          {
+            "const": "KN",
+            "description": "Saint Kitts and Nevis",
+            "title": "KN"
+          },
+          {
+            "const": "KP",
+            "description": "Korea (the Democratic People's Republic of)",
+            "title": "KP"
+          },
+          {
+            "const": "KR",
+            "description": "Korea (the Republic of)",
+            "title": "KR"
+          },
+          {
+            "const": "KW",
+            "description": "Kuwait",
+            "title": "KW"
+          },
+          {
+            "const": "KY",
+            "description": "Cayman Islands (the)",
+            "title": "KY"
+          },
+          {
+            "const": "KZ",
+            "description": "Kazakhstan",
+            "title": "KZ"
+          },
+          {
+            "const": "LA",
+            "description": "Lao People's Democratic Republic (the)",
+            "title": "LA"
+          },
+          {
+            "const": "LB",
+            "description": "Lebanon",
+            "title": "LB"
+          },
+          {
+            "const": "LC",
+            "description": "Saint Lucia",
+            "title": "LC"
+          },
+          {
+            "const": "LI",
+            "description": "Liechtenstein",
+            "title": "LI"
+          },
+          {
+            "const": "LK",
+            "description": "Sri Lanka",
+            "title": "LK"
+          },
+          {
+            "const": "LR",
+            "description": "Liberia",
+            "title": "LR"
+          },
+          {
+            "const": "LS",
+            "description": "Lesotho",
+            "title": "LS"
+          },
+          {
+            "const": "LT",
+            "description": "Lithuania",
+            "title": "LT"
+          },
+          {
+            "const": "LU",
+            "description": "Luxembourg",
+            "title": "LU"
+          },
+          {
+            "const": "LV",
+            "description": "Latvia",
+            "title": "LV"
+          },
+          {
+            "const": "LY",
+            "description": "Libya",
+            "title": "LY"
+          },
+          {
+            "const": "MA",
+            "description": "Morocco",
+            "title": "MA"
+          },
+          {
+            "const": "MC",
+            "description": "Monaco",
+            "title": "MC"
+          },
+          {
+            "const": "MD",
+            "description": "Moldova (the Republic of)",
+            "title": "MD"
+          },
+          {
+            "const": "ME",
+            "description": "Montenegro",
+            "title": "ME"
+          },
+          {
+            "const": "MF",
+            "description": "Saint Martin (French part)",
+            "title": "MF"
+          },
+          {
+            "const": "MG",
+            "description": "Madagascar",
+            "title": "MG"
+          },
+          {
+            "const": "MH",
+            "description": "Marshall Islands (the)",
+            "title": "MH"
+          },
+          {
+            "const": "MK",
+            "description": "North Macedonia",
+            "title": "MK"
+          },
+          {
+            "const": "ML",
+            "description": "Mali",
+            "title": "ML"
+          },
+          {
+            "const": "MM",
+            "description": "Myanmar",
+            "title": "MM"
+          },
+          {
+            "const": "MN",
+            "description": "Mongolia",
+            "title": "MN"
+          },
+          {
+            "const": "MO",
+            "description": "Macao",
+            "title": "MO"
+          },
+          {
+            "const": "MP",
+            "description": "Northern Mariana Islands (the)",
+            "title": "MP"
+          },
+          {
+            "const": "MQ",
+            "description": "Martinique",
+            "title": "MQ"
+          },
+          {
+            "const": "MR",
+            "description": "Mauritania",
+            "title": "MR"
+          },
+          {
+            "const": "MS",
+            "description": "Montserrat",
+            "title": "MS"
+          },
+          {
+            "const": "MT",
+            "description": "Malta",
+            "title": "MT"
+          },
+          {
+            "const": "MU",
+            "description": "Mauritius",
+            "title": "MU"
+          },
+          {
+            "const": "MV",
+            "description": "Maldives",
+            "title": "MV"
+          },
+          {
+            "const": "MW",
+            "description": "Malawi",
+            "title": "MW"
+          },
+          {
+            "const": "MX",
+            "description": "Mexico",
+            "title": "MX"
+          },
+          {
+            "const": "MY",
+            "description": "Malaysia",
+            "title": "MY"
+          },
+          {
+            "const": "MZ",
+            "description": "Mozambique",
+            "title": "MZ"
+          },
+          {
+            "const": "NA",
+            "description": "Namibia",
+            "title": "NA"
+          },
+          {
+            "const": "NC",
+            "description": "New Caledonia",
+            "title": "NC"
+          },
+          {
+            "const": "NE",
+            "description": "Niger (the)",
+            "title": "NE"
+          },
+          {
+            "const": "NF",
+            "description": "Norfolk Island",
+            "title": "NF"
+          },
+          {
+            "const": "NG",
+            "description": "Nigeria",
+            "title": "NG"
+          },
+          {
+            "const": "NI",
+            "description": "Nicaragua",
+            "title": "NI"
+          },
+          {
+            "const": "NL",
+            "description": "Netherlands (Kingdom of the)",
+            "title": "NL"
+          },
+          {
+            "const": "NO",
+            "description": "Norway",
+            "title": "NO"
+          },
+          {
+            "const": "NP",
+            "description": "Nepal",
+            "title": "NP"
+          },
+          {
+            "const": "NR",
+            "description": "Nauru",
+            "title": "NR"
+          },
+          {
+            "const": "NU",
+            "description": "Niue",
+            "title": "NU"
+          },
+          {
+            "const": "NZ",
+            "description": "New Zealand",
+            "title": "NZ"
+          },
+          {
+            "const": "OM",
+            "description": "Oman",
+            "title": "OM"
+          },
+          {
+            "const": "PA",
+            "description": "Panama",
+            "title": "PA"
+          },
+          {
+            "const": "PE",
+            "description": "Peru",
+            "title": "PE"
+          },
+          {
+            "const": "PF",
+            "description": "French Polynesia",
+            "title": "PF"
+          },
+          {
+            "const": "PG",
+            "description": "Papua New Guinea",
+            "title": "PG"
+          },
+          {
+            "const": "PH",
+            "description": "Philippines (the)",
+            "title": "PH"
+          },
+          {
+            "const": "PK",
+            "description": "Pakistan",
+            "title": "PK"
+          },
+          {
+            "const": "PL",
+            "description": "Poland",
+            "title": "PL"
+          },
+          {
+            "const": "PM",
+            "description": "Saint Pierre and Miquelon",
+            "title": "PM"
+          },
+          {
+            "const": "PN",
+            "description": "Pitcairn",
+            "title": "PN"
+          },
+          {
+            "const": "PR",
+            "description": "Puerto Rico",
+            "title": "PR"
+          },
+          {
+            "const": "PS",
+            "description": "Palestine, State of",
+            "title": "PS"
+          },
+          {
+            "const": "PT",
+            "description": "Portugal",
+            "title": "PT"
+          },
+          {
+            "const": "PW",
+            "description": "Palau",
+            "title": "PW"
+          },
+          {
+            "const": "PY",
+            "description": "Paraguay",
+            "title": "PY"
+          },
+          {
+            "const": "QA",
+            "description": "Qatar",
+            "title": "QA"
+          },
+          {
+            "const": "RE",
+            "description": "Réunion",
+            "title": "RE"
+          },
+          {
+            "const": "RO",
+            "description": "Romania",
+            "title": "RO"
+          },
+          {
+            "const": "RS",
+            "description": "Serbia",
+            "title": "RS"
+          },
+          {
+            "const": "RU",
+            "description": "Russian Federation (the)",
+            "title": "RU"
+          },
+          {
+            "const": "RW",
+            "description": "Rwanda",
+            "title": "RW"
+          },
+          {
+            "const": "SA",
+            "description": "Saudi Arabia",
+            "title": "SA"
+          },
+          {
+            "const": "SB",
+            "description": "Solomon Islands",
+            "title": "SB"
+          },
+          {
+            "const": "SC",
+            "description": "Seychelles",
+            "title": "SC"
+          },
+          {
+            "const": "SD",
+            "description": "Sudan (the)",
+            "title": "SD"
+          },
+          {
+            "const": "SE",
+            "description": "Sweden",
+            "title": "SE"
+          },
+          {
+            "const": "SG",
+            "description": "Singapore",
+            "title": "SG"
+          },
+          {
+            "const": "SH",
+            "description": "Saint Helena, Ascension and Tristan da Cunha",
+            "title": "SH"
+          },
+          {
+            "const": "SI",
+            "description": "Slovenia",
+            "title": "SI"
+          },
+          {
+            "const": "SJ",
+            "description": "Svalbard and Jan Mayen",
+            "title": "SJ"
+          },
+          {
+            "const": "SK",
+            "description": "Slovakia",
+            "title": "SK"
+          },
+          {
+            "const": "SL",
+            "description": "Sierra Leone",
+            "title": "SL"
+          },
+          {
+            "const": "SM",
+            "description": "San Marino",
+            "title": "SM"
+          },
+          {
+            "const": "SN",
+            "description": "Senegal",
+            "title": "SN"
+          },
+          {
+            "const": "SO",
+            "description": "Somalia",
+            "title": "SO"
+          },
+          {
+            "const": "SR",
+            "description": "Suriname",
+            "title": "SR"
+          },
+          {
+            "const": "SS",
+            "description": "South Sudan",
+            "title": "SS"
+          },
+          {
+            "const": "ST",
+            "description": "Sao Tome and Principe",
+            "title": "ST"
+          },
+          {
+            "const": "SV",
+            "description": "El Salvador",
+            "title": "SV"
+          },
+          {
+            "const": "SX",
+            "description": "Sint Maarten (Dutch part)",
+            "title": "SX"
+          },
+          {
+            "const": "SY",
+            "description": "Syrian Arab Republic (the)",
+            "title": "SY"
+          },
+          {
+            "const": "SZ",
+            "description": "Eswatini",
+            "title": "SZ"
+          },
+          {
+            "const": "TC",
+            "description": "Turks and Caicos Islands (the)",
+            "title": "TC"
+          },
+          {
+            "const": "TD",
+            "description": "Chad",
+            "title": "TD"
+          },
+          {
+            "const": "TF",
+            "description": "French Southern Territories (the)",
+            "title": "TF"
+          },
+          {
+            "const": "TG",
+            "description": "Togo",
+            "title": "TG"
+          },
+          {
+            "const": "TH",
+            "description": "Thailand",
+            "title": "TH"
+          },
+          {
+            "const": "TJ",
+            "description": "Tajikistan",
+            "title": "TJ"
+          },
+          {
+            "const": "TK",
+            "description": "Tokelau",
+            "title": "TK"
+          },
+          {
+            "const": "TL",
+            "description": "Timor-Leste",
+            "title": "TL"
+          },
+          {
+            "const": "TM",
+            "description": "Turkmenistan",
+            "title": "TM"
+          },
+          {
+            "const": "TN",
+            "description": "Tunisia",
+            "title": "TN"
+          },
+          {
+            "const": "TO",
+            "description": "Tonga",
+            "title": "TO"
+          },
+          {
+            "const": "TR",
+            "description": "Türkiye",
+            "title": "TR"
+          },
+          {
+            "const": "TT",
+            "description": "Trinidad and Tobago",
+            "title": "TT"
+          },
+          {
+            "const": "TV",
+            "description": "Tuvalu",
+            "title": "TV"
+          },
+          {
+            "const": "TW",
+            "description": "Taiwan (Province of China)",
+            "title": "TW"
+          },
+          {
+            "const": "TZ",
+            "description": "Tanzania, the United Republic of",
+            "title": "TZ"
+          },
+          {
+            "const": "UA",
+            "description": "Ukraine",
+            "title": "UA"
+          },
+          {
+            "const": "UG",
+            "description": "Uganda",
+            "title": "UG"
+          },
+          {
+            "const": "UM",
+            "description": "United States Minor Outlying Islands (the)",
+            "title": "UM"
+          },
+          {
+            "const": "US",
+            "description": "United States of America (the)",
+            "title": "US"
+          },
+          {
+            "const": "UY",
+            "description": "Uruguay",
+            "title": "UY"
+          },
+          {
+            "const": "UZ",
+            "description": "Uzbekistan",
+            "title": "UZ"
+          },
+          {
+            "const": "VA",
+            "description": "Holy See (the)",
+            "title": "VA"
+          },
+          {
+            "const": "VC",
+            "description": "Saint Vincent and the Grenadines",
+            "title": "VC"
+          },
+          {
+            "const": "VE",
+            "description": "Venezuela (Bolivarian Republic of)",
+            "title": "VE"
+          },
+          {
+            "const": "VG",
+            "description": "Virgin Islands (British)",
+            "title": "VG"
+          },
+          {
+            "const": "VI",
+            "description": "Virgin Islands (U.S.)",
+            "title": "VI"
+          },
+          {
+            "const": "VN",
+            "description": "Viet Nam",
+            "title": "VN"
+          },
+          {
+            "const": "VU",
+            "description": "Vanuatu",
+            "title": "VU"
+          },
+          {
+            "const": "WF",
+            "description": "Wallis and Futuna",
+            "title": "WF"
+          },
+          {
+            "const": "WS",
+            "description": "Samoa",
+            "title": "WS"
+          },
+          {
+            "const": "YE",
+            "description": "Yemen",
+            "title": "YE"
+          },
+          {
+            "const": "YT",
+            "description": "Mayotte",
+            "title": "YT"
+          },
+          {
+            "const": "ZA",
+            "description": "South Africa",
+            "title": "ZA"
+          },
+          {
+            "const": "ZM",
+            "description": "Zambia",
+            "title": "ZM"
+          },
+          {
+            "const": "ZW",
+            "description": "Zimbabwe",
+            "title": "ZW"
+          }
         ],
         "type": "string"
       },
@@ -1381,11 +4853,27 @@
     },
     "StudyDeidentificationMethodType": {
       "description": "General description of the de-identification method. Maps to DUOplus3.",
-      "enum": [
-        "Automatic",
-        "Manual",
-        "Not Applicable",
-        "Semiautomatic"
+      "oneOf": [
+        {
+          "const": "Automatic",
+          "description": "Operating with minimal human intervention; independent of external control.",
+          "title": "Automatic"
+        },
+        {
+          "const": "Manual",
+          "description": "Of or related to the hands; reference to a method, process, task, or activity being done by hand (as opposed as being performed with the assistance of automation or other supportive means).",
+          "title": "Manual"
+        },
+        {
+          "const": "Not Applicable",
+          "description": "Determination of a value is not relevant in the current context.",
+          "title": "Not Applicable"
+        },
+        {
+          "const": "Semiautomatic",
+          "description": "Of or related to a method or process performed using a combination of manual and automatic means.",
+          "title": "Semiautomatic"
+        }
       ],
       "title": "Study Deidentification Method Type"
     },
@@ -1401,11 +4889,27 @@
     },
     "StudyIndexDate": {
       "description": "The reference event associated with timepoints in this study. One of Diagnosis Date, Enrollment Date, Collection Date, or Birth Date.",
-      "enum": [
-        "Birth Date",
-        "Collection Date",
-        "Diagnosis Date",
-        "Enrollment Date"
+      "oneOf": [
+        {
+          "const": "Birth Date",
+          "description": "The calendar date on which a person was born.",
+          "title": "Birth Date"
+        },
+        {
+          "const": "Collection Date",
+          "description": "The date on which the sample or data was collected.",
+          "title": "Collection Date"
+        },
+        {
+          "const": "Diagnosis Date",
+          "description": "The date on which a diagnosis of disease was made.",
+          "title": "Diagnosis Date"
+        },
+        {
+          "const": "Enrollment Date",
+          "description": "The date a subject is formally enrolled in a study.",
+          "title": "Enrollment Date"
+        }
       ],
       "title": "Study Index Date"
     },
