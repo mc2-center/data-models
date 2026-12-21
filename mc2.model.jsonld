@@ -81734,6 +81734,9 @@
                     "@id": "bts:CaliforniaInstituteofTechnology"
                 },
                 {
+                    "@id": "bts:CaseWesternReserveUniversity"
+                },
+                {
                     "@id": "bts:ChildrensHospitalofPhiladelphia"
                 },
                 {
@@ -81842,6 +81845,9 @@
                     "@id": "bts:SalkInstituteforBiologicalStudies"
                 },
                 {
+                    "@id": "bts:SanfordResearch"
+                },
+                {
                     "@id": "bts:St.JudeChildren'sResearchHospital"
                 },
                 {
@@ -81927,6 +81933,9 @@
                 },
                 {
                     "@id": "bts:UniversityofPittsburgh"
+                },
+                {
+                    "@id": "bts:UniversityofRochester"
                 },
                 {
                     "@id": "bts:UniversityofSouthernCalifornia"
@@ -82049,6 +82058,9 @@
                     "@id": "bts:Cornell"
                 },
                 {
+                    "@id": "bts:CWRU"
+                },
+                {
                     "@id": "bts:DFCI"
                 },
                 {
@@ -82133,6 +82145,9 @@
                     "@id": "bts:RockefellerUniversity"
                 },
                 {
+                    "@id": "bts:Sanford"
+                },
+                {
                     "@id": "bts:SBU"
                 },
                 {
@@ -82215,6 +82230,9 @@
                 },
                 {
                     "@id": "bts:UPenn"
+                },
+                {
+                    "@id": "bts:URochester"
                 },
                 {
                     "@id": "bts:USC"
@@ -82684,6 +82702,24 @@
             },
             "sms:IsTemplate": "sms:false",
             "sms:displayName": "California Institute of Technology",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
+            "@id": "bts:CaseWesternReserveUniversity",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "CaseWesternReserveUniversity",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:GrantInstitutionName"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "Case Western Reserve University",
             "sms:required": "sms:false",
             "sms:validationRules": []
         },
@@ -83351,6 +83387,24 @@
             "sms:validationRules": []
         },
         {
+            "@id": "bts:SanfordResearch",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "SanfordResearch",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:GrantInstitutionName"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "Sanford Research",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
             "@id": "bts:St.JudeChildren'sResearchHospital",
             "@type": "rdfs:Class",
             "rdfs:comment": "TBD",
@@ -83872,6 +83926,24 @@
             },
             "sms:IsTemplate": "sms:false",
             "sms:displayName": "University of Pittsburgh",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
+            "@id": "bts:UniversityofRochester",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "UniversityofRochester",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:GrantInstitutionName"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "University of Rochester",
             "sms:required": "sms:false",
             "sms:validationRules": []
         },
@@ -84440,6 +84512,24 @@
             "sms:validationRules": []
         },
         {
+            "@id": "bts:CWRU",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "CWRU",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:GrantInstitutionAlias"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "CWRU",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
             "@id": "bts:DFCI",
             "@type": "rdfs:Class",
             "rdfs:comment": "TBD",
@@ -84832,6 +84922,24 @@
             },
             "sms:IsTemplate": "sms:false",
             "sms:displayName": "Purdue",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
+            "@id": "bts:Sanford",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "Sanford",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:GrantInstitutionAlias"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "Sanford",
             "sms:required": "sms:false",
             "sms:validationRules": []
         },
@@ -85318,6 +85426,24 @@
             },
             "sms:IsTemplate": "sms:false",
             "sms:displayName": "UPenn",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
+            "@id": "bts:URochester",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "URochester",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:GrantInstitutionAlias"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "URochester",
             "sms:required": "sms:false",
             "sms:validationRules": []
         },
@@ -93600,6 +93726,9 @@
                     "@id": "bts:Org.california-institute-of-technology"
                 },
                 {
+                    "@id": "bts:Org.case-western-reserve-university"
+                },
+                {
                     "@id": "bts:Org.childrens-hospital-of-philadelphia"
                 },
                 {
@@ -93705,6 +93834,9 @@
                     "@id": "bts:Org.salk-institute-for-biological-studies"
                 },
                 {
+                    "@id": "bts:Org.sanford-research"
+                },
+                {
                     "@id": "bts:Org.st-jude-children-s-research-hospital"
                 },
                 {
@@ -93790,6 +93922,9 @@
                 },
                 {
                     "@id": "bts:Org.university-of-pittsburgh"
+                },
+                {
+                    "@id": "bts:Org.university-of-rochester"
                 },
                 {
                     "@id": "bts:Org.university-of-southern-california"
@@ -95358,6 +95493,24 @@
             "sms:validationRules": []
         },
         {
+            "@id": "bts:Org.case-western-reserve-university",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "Org.case-western-reserve-university",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:InstitutionId"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "org.case-western-reserve-university",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
             "@id": "bts:Org.childrens-hospital-of-philadelphia",
             "@type": "rdfs:Class",
             "rdfs:comment": "TBD",
@@ -95988,6 +96141,24 @@
             "sms:validationRules": []
         },
         {
+            "@id": "bts:Org.sanford-research",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "Org.sanford-research",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:InstitutionId"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "org.sanford-research",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
             "@id": "bts:Org.st-jude-children-s-research-hospital",
             "@type": "rdfs:Class",
             "rdfs:comment": "TBD",
@@ -96506,6 +96677,24 @@
             },
             "sms:IsTemplate": "sms:false",
             "sms:displayName": "org.university-of-pittsburgh",
+            "sms:required": "sms:false",
+            "sms:validationRules": []
+        },
+        {
+            "@id": "bts:Org.university-of-rochester",
+            "@type": "rdfs:Class",
+            "rdfs:comment": "TBD",
+            "rdfs:label": "Org.university-of-rochester",
+            "rdfs:subClassOf": [
+                {
+                    "@id": "bts:InstitutionId"
+                }
+            ],
+            "schema:isPartOf": {
+                "@id": "http://schema.biothings.io"
+            },
+            "sms:IsTemplate": "sms:false",
+            "sms:displayName": "org.university-of-rochester",
             "sms:required": "sms:false",
             "sms:validationRules": []
         },

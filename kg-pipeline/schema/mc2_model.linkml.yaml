@@ -12056,6 +12056,8 @@ enums:
         meaning: ROR:04b6nzv94
       California Institute of Technology:
         meaning: ROR:05dxps055
+      Case Western Reserve University:
+        meaning: ROR:051fd9666
       Childrens Hospital of Philadelphia:
         meaning: ROR:01z7r7q48
       City Of Hope:
@@ -12127,6 +12129,8 @@ enums:
         meaning: ROR:049ncjx51
       Salk Institute for Biological Studies:
         meaning: ROR:03xez1567
+      Sanford Research:
+        meaning: ROR:00sfn8y78
       St. Jude Children's Research Hospital:
         meaning: ROR:02r3e0967
       Stanford University:
@@ -12185,6 +12189,8 @@ enums:
         meaning: ROR:00b30xv10
       University of Pittsburgh:
         meaning: ROR:01an3r305
+      University of Rochester:
+        meaning: ROR:022kthw22
       University of Southern California:
         meaning: ROR:03taz7m60
       University of Texas MD Anderson Cancer Center:
@@ -12253,6 +12259,8 @@ enums:
         meaning: ROR:00hj8s172
       Cornell:
         meaning: ROR:05bnh6r87
+      CWRU:
+        meaning: ROR:051fd9666
       DFCI:
         meaning: ROR:02jzgtq86
       Dartmouth:
@@ -12308,6 +12316,8 @@ enums:
         meaning: ROR:02dqehb95
       Rockefeller University:
         meaning: ROR:0420db125
+      Sanford:
+        meaning: ROR:00sfn8y78
       SBU:
         meaning: ROR:05qghxh33
       Sage:
@@ -12364,6 +12374,8 @@ enums:
         meaning: ROR:03r8z3t63
       UPenn:
         meaning: ROR:00b30xv10
+      URochester:
+        meaning: ROR:022kthw22
       USC:
         meaning: ROR:03taz7m60
       UT Austin:
@@ -13300,6 +13312,8 @@ enums:
         meaning: ROR:04b6nzv94
       org.california-institute-of-technology:
         meaning: ROR:05dxps055
+      org.case-western-reserve-university:
+        meaning: ROR:051fd9666
       org.childrens-hospital-of-philadelphia:
         meaning: ROR:01z7r7q48
       org.city-of-hope:
@@ -13370,6 +13384,8 @@ enums:
         meaning: ROR:049ncjx51
       org.salk-institute-for-biological-studies:
         meaning: ROR:03xez1567
+      org.sanford-research:
+        meaning: ROR:00sfn8y78
       org.st-jude-children-s-research-hospital:
         meaning: ROR:02r3e0967
       org.stanford-university:
@@ -13428,6 +13444,8 @@ enums:
         meaning: ROR:00b30xv10
       org.university-of-pittsburgh:
         meaning: ROR:01an3r305
+      org.university-of-rochester:
+        meaning: ROR:022kthw22
       org.university-of-southern-california:
         meaning: ROR:03taz7m60
       org.university-of-texas-md-anderson-cancer-center:
