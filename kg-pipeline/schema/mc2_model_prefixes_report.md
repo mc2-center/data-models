@@ -42,7 +42,7 @@ Patched `schema/mc2_model.linkml.yaml` — added 50 prefixes derived from real `
 | OMIT | `http://purl.obolibrary.org/obo/OMIT_` | 1/1 |
 | PMID | `https://pubmed.ncbi.nlm.nih.gov/` | 33/34 ⚠️ 1 row(s) had an unrelated Ontology Url, excluded from the vote |
 | PRIDE | `http://purl.obolibrary.org/obo/PRIDE_` | 2/2 |
-| ROR | `https://ror.org/` | 270/270 |
+| ROR | `https://ror.org/` | 279/279 |
 | SIO | `http://semanticscience.org/resource/SIO_` | 2/2 |
 | SNOMED | `http://snomed.info/id/` | 10/10 |
 | SWO | `http://www.ebi.ac.uk/swo/SWO_` | 49/51 ⚠️ 2 row(s) had an unrelated Ontology Url, excluded from the vote |

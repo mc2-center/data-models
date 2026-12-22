@@ -10,6 +10,7 @@ org.boston-medical-center,,,,FALSE,,Institution Id,,ROR,,,ROR:010b9wj87,https://
 org.boston-university,,,,FALSE,,Institution Id,,ROR,,,ROR:05qwgg493,https://ror.org/05qwgg493,,Boston University
 org.brigham-and-womens-hospital,,,,FALSE,,Institution Id,,ROR,,,ROR:04b6nzv94,https://ror.org/04b6nzv94,,Brigham and Womens Hospital
 org.california-institute-of-technology,,,,FALSE,,Institution Id,,ROR,,,ROR:05dxps055,https://ror.org/05dxps055,,California Institute of Technology
+org.case-western-reserve-university,,,,FALSE,,Institution Id,,ROR,,,ROR:051fd9666,https://ror.org/051fd9666,,Case Western Reserve University
 org.childrens-hospital-of-philadelphia,,,,FALSE,,Institution Id,,ROR,,,ROR:01z7r7q48,https://ror.org/01z7r7q48,,Childrens Hospital of Philadelphia
 org.city-of-hope,,,,FALSE,,Institution Id,,ROR,,,ROR:00w6g5w60,https://ror.org/00w6g5w60,,City Of Hope
 org.clemson-university,,,,FALSE,,Institution Id,,ROR,,,ROR:037s24f05,https://ror.org/037s24f05,,Clemson University
@@ -45,6 +46,7 @@ org.purdue-university,,,,FALSE,,Institution Id,,ROR,,,ROR:02dqehb95,https://ror.
 org.rockefeller-university,,,,FALSE,,Institution Id,,ROR,,,ROR:0420db125,https://ror.org/0420db125,,Rockefeller University
 org.sage-bionetworks,,,,FALSE,,Institution Id,,ROR,,,ROR:049ncjx51,https://ror.org/049ncjx51,,Sage Bionetworks
 org.salk-institute-for-biological-studies,,,,FALSE,,Institution Id,,ROR,,,ROR:03xez1567,https://ror.org/03xez1567,,Salk Institute for Biological Studies
+org.sanford-research,,,,FALSE,,Institution Id,,ROR,,,ROR:00sfn8y78,https://ror.org/00sfn8y78,,Sanford Research
 org.st-jude-children-s-research-hospital,,,,FALSE,,Institution Id,,ROR,,,ROR:02r3e0967,https://ror.org/02r3e0967,,St. Jude Children's Research Hospital
 org.stanford-university,,,,FALSE,,Institution Id,,ROR,,,ROR:00f54p054,https://ror.org/00f54p054,,Stanford University
 org.stony-brook-university,,,,FALSE,,Institution Id,,ROR,,,ROR:05qghxh33,https://ror.org/05qghxh33,,Stony Brook University
@@ -74,6 +76,7 @@ org.university-of-new-south-wales,,,,FALSE,,Institution Id,,ROR,,,ROR:03r8z3t63,
 org.university-of-north-carolina-at-chapel-hill,,,,FALSE,,Institution Id,,ROR,,,ROR:0130frc33,https://ror.org/0130frc33,,University of North Carolina at Chapel Hill
 org.university-of-pennsylvania,,,,FALSE,,Institution Id,,ROR,,,ROR:00b30xv10,https://ror.org/00b30xv10,,University of Pennsylvania
 org.university-of-pittsburgh,,,,FALSE,,Institution Id,,ROR,,,ROR:01an3r305,https://ror.org/01an3r305,,University of Pittsburgh
+org.university-of-rochester,,,,FALSE,,Institution Id,,ROR,,,ROR:022kthw22,https://ror.org/022kthw22,,University of Rochester
 org.university-of-southern-california,,,,FALSE,,Institution Id,,ROR,,,ROR:03taz7m60,https://ror.org/03taz7m60,,University of Southern California
 org.university-of-texas-md-anderson-cancer-center,,,,FALSE,,Institution Id,,ROR,,,ROR:04twxam07,https://ror.org/04twxam07,,University of Texas MD Anderson Cancer Center
 org.university-of-texas-southwestern-medical-center,,,,FALSE,,Institution Id,,ROR,,,ROR:05byvp690,https://ror.org/05byvp690,,University of Texas Southwestern Medical Center
